@@ -1,4 +1,18 @@
 import os, sys, time, json, base64, io, gc, subprocess, shutil, traceback, glob, math, urllib.request
+
+class LiveLogger:
+    def __init__(self, path):
+        self.term = sys.stdout
+        self.log = open(path, "w", buffering=1)  # buffering=1 escribe línea por línea al instante
+    def write(self, msg):
+        self.term.write(msg)
+        self.log.write(msg)
+    def flush(self):
+        self.term.flush()
+        self.log.flush()
+
+sys.stdout = sys.stderr = LiveLogger("/content/run.log")
+
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 # ==============================================================================
