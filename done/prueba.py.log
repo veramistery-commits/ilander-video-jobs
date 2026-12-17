@@ -1,0 +1,20 @@
+PyTorch: 2.14.1+cu130 CUDA: True
+GPU: Tesla T4 | VRAM: 14.56 GB
+>> git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git /content/ComfyUI
+>> git clone --depth 1 https://github.com/city96/ComfyUI-GGUF.git /content/ComfyUI/custom_nodes/ComfyUI-GGUF
+>> /usr/bin/python3 -m pip install -q -r /content/ComfyUI/requirements.txt
+>> /usr/bin/python3 -m pip install -q gguf huggingface_hub imageio[ffmpeg] transformers scipy
+
+--- STDERR ---
+Cloning into '/content/ComfyUI'...
+Cloning into '/content/ComfyUI/custom_nodes/ComfyUI-GGUF'...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/content/prueba.py", line 339, in <module>
+    seed_png = prepare_seed_image(input_dir / "start.png")
+  File "/content/prueba.py", line 108, in prepare_seed_image
+    img = Image.open(tmp).convert("RGB")
+          ~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/PIL/Image.py", line 3730, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file '/content/wan22_p15_fixed/seed_dl.png'
