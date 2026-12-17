@@ -1,0 +1,118 @@
+{
+ "stages": {
+  "audit": {
+   "free_tmp_gb": 252.9,
+   "profile": {
+    "gpu": "Tesla T4",
+    "vram_gb": 15.64,
+    "is_t4": true,
+    "quant": "Q4_K_M",
+    "frames_per_act": 81,
+    "gen_fps": 16,
+    "out_fps": 30,
+    "steps": 4,
+    "budget_per_act": 2700,
+    "comfy_flags": [
+     "--lowvram"
+    ]
+   }
+  },
+  "setup": {
+   "ok": true
+  },
+  "download": {
+   "quant": "Q4_K_M",
+   "free_tmp_gb": 250.6,
+   "gguf_high": "Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",
+   "gguf_low": "Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf",
+   "gguf_gb": 19.3,
+   "te_gb": 6.74,
+   "vae_gb": 0.25,
+   "dl_te_vae_s": 22.0,
+   "lora_s": 12.3
+  },
+  "p15_act1": {
+   "gen_s": 1020.2,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/p15_act1_00001_.mp4"
+   ],
+   "measure": {
+    "duration": 5.062,
+    "mb": 1.18,
+    "ssim_still_first": 1.0,
+    "size": [
+     480,
+     832
+    ],
+    "ssim_still_mid": 0.525
+   }
+  },
+  "p15_act2": {
+   "gen_s": 1000.2,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/p15_act2_00001_.mp4"
+   ],
+   "measure": {
+    "duration": 5.062,
+    "mb": 1.11,
+    "ssim_still_first": 0.343,
+    "size": [
+     480,
+     832
+    ],
+    "ssim_still_mid": 0.274
+   }
+  },
+  "p15_act3": {
+   "gen_s": 960.2,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/p15_act3_00001_.mp4"
+   ],
+   "measure": {
+    "duration": 5.062,
+    "mb": 1.33,
+    "ssim_still_first": 0.269,
+    "size": [
+     480,
+     832
+    ],
+    "ssim_still_mid": 0.13
+   }
+  },
+  "audio": {
+   "load_s": 37.9,
+   "gen_s": 47.4,
+   "sample_rate": 32000,
+   "seconds": 16.44,
+   "path": "/content/out/p15_audio.wav"
+  }
+ },
+ "chain": {
+  "clips": [
+   "/content/out/p15_act1.mp4",
+   "/content/out/p15_act2.mp4",
+   "/content/out/p15_act3.mp4"
+  ],
+  "gen_s": 2985
+ },
+ "final": {
+  "file": "/content/out/p15_720.mp4",
+  "duration_s": 16.0,
+  "mb": 6.35,
+  "sheet": "/content/out/p15_sheet.jpg",
+  "ssim_final": {
+   "duration": 16.0,
+   "mb": 6.35,
+   "ssim_still_first": 0.979,
+   "size": [
+    720,
+    1280
+   ],
+   "ssim_still_mid": 0.25,
+   "ssim_still_last": 0.2
+  }
+ }
+}
