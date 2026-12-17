@@ -1,0 +1,82 @@
+{
+ "stages": {
+  "audit": {
+   "free_tmp_gb": 253.0,
+   "free_root_gb": 253.0,
+   "gpus": 1,
+   "gpu_total_gb": 15.64,
+   "torch": "2.14.1+cu130"
+  },
+  "setup": {
+   "ok": true
+  },
+  "download": {
+   "quant": "Q4_K_M",
+   "free_tmp_gb": 250.6,
+   "gguf_high": "Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",
+   "gguf_low": "Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf",
+   "gguf_gb": 19.3,
+   "te_gb": 6.74,
+   "vae_gb": 0.25,
+   "dl2_s": 21.5,
+   "lora_mb": [
+    1227,
+    1227
+   ],
+   "lora_s": 13.9
+  },
+  "p14_shot": {
+   "gen_s": 3500.6,
+   "status": "success",
+   "completed": true,
+   "files": [
+    "/tmp/ComfyUI/output/p14_shot_00001_.mp4"
+   ],
+   "measure": {
+    "duration": 5.042,
+    "mb": 1.46,
+    "ssim_still_first": 0.999,
+    "size": [
+     480,
+     832
+    ],
+    "ssim_still_mid": 0.631,
+    "ssim_still_last": 0.919
+   }
+  },
+  "audio": {
+   "load_s": 41.3,
+   "gen_s": 21.5,
+   "sample_rate": 32000,
+   "seconds": 4.98,
+   "mb": 0.32,
+   "path": "/content/out/p9_jazz.wav"
+  }
+ },
+ "chain": {
+  "clips": [
+   "/content/out/p14_shot.mp4"
+  ],
+  "gen_s": 3502
+ },
+ "final": {
+  "file": "/content/out/p14_final.mp4",
+  "video_s": 5.042,
+  "audio": true,
+  "final_s": 4.98,
+  "mb": 1.41,
+  "sheet": "/content/out/p14_sheet.jpg",
+  "ssim_still": {
+   "duration": 4.98,
+   "mb": 1.41,
+   "ssim_still_first": 0.999,
+   "size": [
+    480,
+    832
+   ],
+   "ssim_still_mid": 0.639
+  },
+  "up_720": "/content/out/p14_720.mp4",
+  "up_s": 4.992
+ }
+}
