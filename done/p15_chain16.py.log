@@ -1,0 +1,1090 @@
+[    4.3s] === p15: 16s 3-act chained video + audio, Wan2.2 I2V-A14B GGUF ===
+[    4.3s] free GB / 252.9
+[    4.3s] free GB /tmp 252.9
+[    4.3s] free GB /content/out 252.9
+[    4.6s] GPU PROFILE: {"gpu": "Tesla T4", "vram_gb": 15.64, "is_t4": true, "quant": "Q4_K_M", "frames_per_act": 81, "gen_fps": 16, "out_fps": 30, "steps": 4, "budget_per_act": 2700, "comfy_flags": ["--lowvram"]}
+[    4.6s] --- STAGE A: ComfyUI + GGUF node ---
+[    4.6s] $ git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git /tmp/ComfyUI 
+[    6.0s] $ /usr/bin/python3 -m pip install -q -r ...
+[   38.0s] $ git clone --depth 1 https://github.com/city96/ComfyUI-GGUF.git /tmp/ComfyUI/custom_nodes/ComfyUI-GGUF 
+[   38.2s] $ /usr/bin/python3 -m pip install -q gguf 
+[   39.9s] comfy tree ok
+[   39.9s] --- STAGE B: model download ---
+[   40.2s] quant Q4_K_M with 250.6 GB free
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   0%|          |  0.00B / 9.65GB            [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes:           |  0.00B            
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes:           | 28.8kB            
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes:           | 6.85MB, 2.86kB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes:           | 15.4MB,  677kB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes:           | 25.5MB, 1.51MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes:           | 49.3MB, 2.49MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes:           | 74.4MB, 4.79MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 1         |  108MB, 7.20MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   1%|          | 53.8MB / 9.65GB            [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 1         |  136MB, 12.1MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   1%|          | 59.3MB / 9.65GB, 5.10MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 1         |  175MB, 13.9MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 2         |  200MB, 15.8MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 2         |  222MB, 19.1MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 2         |  245MB, 20.7MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   1%|1         |  123MB / 9.65GB, 5.17MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   3%|2         |  256MB / 9.65GB, 10.9MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 2         |  262MB, 22.0MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 2         |  278MB, 22.2MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 3         |  298MB, 23.5MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 3         |  315MB, 25.2MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 3         |  348MB, 27.4MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   4%|3         |  340MB / 9.65GB, 24.9MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 3         |  366MB, 29.0MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 4         |  390MB, 31.1MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 4         |  409MB, 32.0MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 4         |  429MB, 33.5MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 4         |  458MB, 35.0MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   4%|4         |  423MB / 9.65GB, 30.5MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 4         |  482MB, 37.3MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 5         |  515MB, 40.4MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 5         |  556MB, 42.6MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   5%|5         |  494MB / 9.65GB, 35.3MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 6         |  583MB, 44.3MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 6         |  621MB, 46.3MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   6%|5         |  565MB / 9.65GB, 40.1MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 6         |  665MB, 49.3MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 7         |  707MB, 52.7MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   7%|7         |  711MB / 9.65GB, 45.7MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 7         |  748MB, 57.4MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 8         |  780MB, 58.2MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   8%|7         |  768MB / 9.65GB, 57.8MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 8         |  813MB, 60.4MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 8         |  847MB, 62.9MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:   9%|8         |  854MB / 9.65GB, 60.8MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 9         |  885MB, 66.2MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: 9         |  936MB, 68.0MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  10%|9         |  926MB / 9.65GB, 67.3MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #         |  970MB, 70.1MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #         |  999MB, 72.4MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #         | 1.03GB, 74.3MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #         | 1.06GB, 76.2MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #1        | 1.10GB, 78.1MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #2        | 1.17GB, 83.6MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #2        | 1.21GB, 87.2MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  11%|#         | 1.03GB / 9.65GB, 70.6MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  12%|#1        | 1.14GB / 9.65GB, 73.9MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  13%|#2        | 1.21GB / 9.65GB, 82.8MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #2        | 1.25GB, 88.0MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #3        | 1.30GB, 88.7MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #3        | 1.35GB, 91.8MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #4        | 1.40GB, 95.3MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #4        | 1.44GB, 99.9MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #5        | 1.49GB,  101MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #5        | 1.53GB,  104MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #6        | 1.59GB,  107MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  14%|#4        | 1.37GB / 9.65GB, 86.1MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #7        | 1.66GB,  113MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  15%|#5        | 1.49GB / 9.65GB, 94.4MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  17%|#6        | 1.60GB / 9.65GB,  103MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #7        | 1.71GB,  116MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #8        | 1.77GB,  118MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #8        | 1.80GB,  120MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #9        | 1.85GB,  122MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #9        | 1.89GB,  125MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##        | 1.94GB,  127MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  18%|#7        | 1.73GB / 9.65GB,  115MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  19%|#9        | 1.83GB / 9.65GB,  116MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##        | 2.02GB,  132MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  20%|##        | 1.97GB / 9.65GB,  124MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##1       | 2.09GB,  136MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  21%|##1       | 2.06GB / 9.65GB,  135MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##2       | 2.16GB,  140MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##2       | 2.22GB,  143MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  23%|##2       | 2.21GB / 9.65GB,  143MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##3       | 2.26GB,  145MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##3       | 2.31GB,  145MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##4       | 2.35GB,  147MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##4       | 2.41GB,  149MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##5       | 2.48GB,  152MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##6       | 2.57GB,  159MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##7       | 2.65GB,  163MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##8       | 2.74GB,  168MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##8       | 2.79GB,  170MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  24%|##3       | 2.29GB / 9.65GB,  145MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  25%|##5       | 2.42GB / 9.65GB,  138MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  26%|##6       | 2.52GB / 9.65GB,  147MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##9       | 2.89GB,  174MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  27%|##7       | 2.65GB / 9.65GB,  154MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###       | 2.94GB,  176MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  29%|##8       | 2.77GB / 9.65GB,  163MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###1      | 3.01GB,  179MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###2      | 3.09GB,  185MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###2      | 3.18GB,  189MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###3      | 3.24GB,  191MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  30%|##9       | 2.88GB / 9.65GB,  172MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###4      | 3.36GB,  196MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  31%|###       | 2.98GB / 9.65GB,  170MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###5      | 3.42GB,  201MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###6      | 3.49GB,  204MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  32%|###2      | 3.12GB / 9.65GB,  181MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###6      | 3.55GB,  207MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  34%|###3      | 3.28GB / 9.65GB,  186MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###7      | 3.62GB,  211MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###8      | 3.72GB,  217MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  36%|###5      | 3.44GB / 9.65GB,  196MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ###9      | 3.82GB,  221MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  37%|###6      | 3.56GB / 9.65GB,  203MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####      | 3.89GB,  224MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  38%|###8      | 3.67GB / 9.65GB,  211MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####      | 3.95GB,  228MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####1     | 4.04GB,  233MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####2     | 4.15GB,  236MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  39%|###9      | 3.80GB / 9.65GB,  216MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####3     | 4.21GB,  238MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  40%|####      | 3.90GB / 9.65GB,  219MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####4     | 4.28GB,  241MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####5     | 4.34GB,  245MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####5     | 4.42GB,  248MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####6     | 4.50GB,  252MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####7     | 4.58GB,  256MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####8     | 4.66GB,  261MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ####9     | 4.74GB,  265MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #####     | 4.85GB,  270MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #####1    | 4.96GB,  275MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #####2    | 5.09GB,  280MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #####3    | 5.18GB,  283MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #####5    | 5.32GB,  291MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #####6    | 5.44GB,  297MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #####7    | 5.53GB,  299MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #####8    | 5.62GB,  304MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #####9    | 5.78GB,  311MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  42%|####1     | 4.03GB / 9.65GB,  197MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ######    | 5.88GB,  315MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  43%|####2     | 4.13GB / 9.65GB,  199MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  44%|####4     | 4.26GB / 9.65GB,  205MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ######2   | 6.01GB,  323MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  45%|####5     | 4.36GB / 9.65GB,  213MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  47%|####6     | 4.51GB / 9.65GB,  219MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ######3   | 6.11GB,  327MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  48%|####8     | 4.64GB / 9.65GB,  229MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ######4   | 6.23GB,  331MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ######5   | 6.35GB,  333MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  50%|####9     | 4.82GB / 9.65GB,  240MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ######6   | 6.43GB,  336MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ######7   | 6.52GB,  340MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  51%|#####1    | 4.95GB / 9.65GB,  247MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ######8   | 6.61GB,  344MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  53%|#####2    | 5.11GB / 9.65GB,  250MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #######   | 6.76GB,  351MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  55%|#####4    | 5.28GB / 9.65GB,  264MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #######1  | 6.93GB,  358MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #######2  | 7.02GB,  362MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  56%|#####5    | 5.40GB / 9.65GB,  268MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #######4  | 7.16GB,  368MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #######6  | 7.34GB,  374MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #######7  | 7.44GB,  379MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #######8  | 7.53GB,  384MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #######9  | 7.72GB,  391MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ########1 | 7.88GB,  399MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ########3 | 8.05GB,  404MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ########4 | 8.15GB,  408MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ########5 | 8.24GB,  413MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ########6 | 8.38GB,  419MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ########8 | 8.55GB,  423MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ########9 | 8.65GB,  427MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ######### | 8.76GB,  432MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #########1| 8.87GB,  437MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #########3| 9.03GB,  444MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  58%|#####7    | 5.57GB / 9.65GB,  270MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #########5| 9.22GB,  450MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  58%|#####8    | 5.63GB / 9.65GB,  240MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  60%|######    | 5.80GB / 9.65GB,  242MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #########7| 9.41GB,  458MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #########8| 9.50GB,  461MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  62%|######2   | 6.03GB / 9.65GB,  256MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: #########9| 9.61GB,  468MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  64%|######4   | 6.19GB / 9.65GB,  270MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  66%|######5   | 6.33GB / 9.65GB,  276MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  66%|######6   | 6.41GB / 9.65GB,  278MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  67%|######7   | 6.49GB / 9.65GB,  282MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  70%|######9   | 6.72GB / 9.65GB,  290MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  71%|#######1  | 6.87GB / 9.65GB,  302MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  73%|#######2  | 7.01GB / 9.65GB,  305MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  74%|#######4  | 7.18GB / 9.65GB,  273MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  76%|#######6  | 7.34GB / 9.65GB,  273MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  77%|#######7  | 7.48GB / 9.65GB,  283MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  79%|#######9  | 7.64GB / 9.65GB,  291MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  81%|########  | 7.80GB / 9.65GB,  303MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  82%|########2 | 7.92GB / 9.65GB,  306MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  83%|########3 | 8.03GB / 9.65GB,  312MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  85%|########4 | 8.17GB / 9.65GB,  320MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  86%|########6 | 8.32GB / 9.65GB,  323MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  88%|########7 | 8.49GB / 9.65GB,  326MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  89%|########8 | 8.56GB / 9.65GB,  307MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  89%|########9 | 8.61GB / 9.65GB,  305MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  90%|######### | 8.71GB / 9.65GB,  297MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  92%|#########1| 8.85GB / 9.65GB,  295MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  93%|#########3| 9.02GB / 9.65GB,  303MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file:  95%|#########5| 9.18GB / 9.65GB,  313MB/s  [A
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file: 100%|##########| 9.65GB / 9.65GB,  322MB/s  [A
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##########| 9.65GB,  442MB/s  
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): downloading bytes: ##########| 9.65GB,  442MB/s  
+
+HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K(…): reconstructing file: 100%|##########| 9.65GB / 9.65GB,  338MB/s  
+
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:   0%|          |  0.00B / 9.65GB            [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes:           |  0.00B            
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes:           | 18.5MB            
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: 1         |  152MB,   ???B/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: 3         |  319MB, 15.0MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: 5         |  488MB, 31.4MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: 6         |  669MB, 47.7MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: 8         |  844MB, 65.0MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #         | 1.01GB, 81.5MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #2        | 1.25GB,  110MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:   3%|3         |  335MB / 9.65GB            [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #5        | 1.46GB,  128MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #7        | 1.67GB,  146MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #8        | 1.79GB,  153MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ##1       | 2.05GB,  173MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ##3       | 2.27GB,  194MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ##4       | 2.39GB,  202MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  10%|#         |  982MB / 9.65GB, 32.4MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ##6       | 2.60GB,  220MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  11%|#         | 1.04GB / 9.65GB, 90.2MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ##8       | 2.72GB,  232MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  12%|#1        | 1.14GB / 9.65GB, 94.2MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ##9       | 2.84GB,  239MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  12%|#2        | 1.20GB / 9.65GB,  102MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  13%|#3        | 1.27GB / 9.65GB, 92.6MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  15%|#4        | 1.44GB / 9.65GB, 94.1MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  16%|#5        | 1.51GB / 9.65GB,  108MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  17%|#7        | 1.67GB / 9.65GB,  113MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  19%|#8        | 1.83GB / 9.65GB,  123MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  20%|##        | 1.97GB / 9.65GB,  136MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  23%|##2       | 2.18GB / 9.65GB,  152MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  24%|##3       | 2.29GB / 9.65GB,  162MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  25%|##4       | 2.41GB / 9.65GB,  170MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  26%|##6       | 2.52GB / 9.65GB,  178MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  27%|##7       | 2.65GB / 9.65GB,  186MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###       | 2.93GB,  152MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  27%|##7       | 2.65GB / 9.65GB,  189MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###       | 2.93GB, 74.8MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###       | 2.93GB, 74.8MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  28%|##8       | 2.72GB / 9.65GB,  189MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###       | 2.93GB, 45.9MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  28%|##8       | 2.72GB / 9.65GB, 54.4MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###       | 2.93GB, 15.9MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###       | 2.93GB, 15.9MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###       | 2.93GB, 12.7MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###       | 2.98GB, 9.87MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###1      | 3.00GB, 11.2MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###1      | 3.02GB, 13.0MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###1      | 3.04GB, 13.8MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###1      | 3.08GB, 15.2MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###2      | 3.12GB, 17.5MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###2      | 3.16GB, 20.1MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  28%|##8       | 2.73GB / 9.65GB, 54.4MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###3      | 3.20GB, 23.0MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###3      | 3.24GB, 27.1MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###3      | 3.27GB, 28.2MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###4      | 3.32GB, 30.5MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###4      | 3.37GB, 32.6MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###5      | 3.42GB, 35.8MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###6      | 3.48GB, 41.1MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###6      | 3.54GB, 43.9MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###7      | 3.60GB, 47.5MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###7      | 3.64GB, 49.8MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###8      | 3.69GB, 51.8MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###8      | 3.73GB, 55.1MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###9      | 3.78GB, 57.7MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ###9      | 3.85GB, 62.3MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####      | 3.92GB, 66.9MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####1     | 3.98GB, 69.6MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####1     | 4.04GB, 73.0MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####2     | 4.11GB, 75.1MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####3     | 4.16GB, 79.2MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####3     | 4.22GB, 82.2MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####4     | 4.29GB, 88.0MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####5     | 4.37GB, 91.3MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####5     | 4.42GB, 94.8MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####6     | 4.51GB, 97.0MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####7     | 4.55GB,  100MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####7     | 4.59GB,  102MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####8     | 4.66GB,  106MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####8     | 4.72GB,  109MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####9     | 4.77GB,  110MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ####9     | 4.81GB,  113MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####     | 4.89GB,  115MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####1    | 4.95GB,  120MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####1    | 5.01GB,  123MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####2    | 5.09GB,  129MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####3    | 5.17GB,  132MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####4    | 5.22GB,  135MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####4    | 5.26GB,  135MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####4    | 5.31GB,  138MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####5    | 5.40GB,  142MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####6    | 5.46GB,  144MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####7    | 5.52GB,  147MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####7    | 5.58GB,  150MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####8    | 5.65GB,  154MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #####9    | 5.71GB,  157MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######    | 5.82GB,  163MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######1   | 5.91GB,  168MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######1   | 5.97GB,  170MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######2   | 6.03GB,  173MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######3   | 6.11GB,  177MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######3   | 6.18GB,  179MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######4   | 6.25GB,  182MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######5   | 6.35GB,  189MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######6   | 6.42GB,  191MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######7   | 6.48GB,  192MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######7   | 6.54GB,  195MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######8   | 6.65GB,  198MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######   | 6.76GB,  205MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######1  | 6.88GB,  213MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######2  | 6.96GB,  215MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######2  | 7.02GB,  215MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  28%|##8       | 2.73GB / 9.65GB, 10.1MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  28%|##8       | 2.74GB / 9.65GB, 10.1MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.05GB, 99.1MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.05GB, 99.1MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  29%|##9       | 2.80GB / 9.65GB, 3.72MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.06GB, 72.9MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  29%|##9       | 2.80GB / 9.65GB, 6.31MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.06GB, 25.6MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.06GB, 25.6MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  30%|##9       | 2.86GB / 9.65GB, 6.31MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.06GB, 21.5MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.10GB, 17.5MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.12GB, 19.4MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  30%|##9       | 2.86GB / 9.65GB, 5.57MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.13GB, 12.1MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  30%|##9       | 2.88GB / 9.65GB, 5.57MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.13GB, 12.1MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  32%|###1      | 3.04GB / 9.65GB, 1.10MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######3  | 7.14GB, 3.45kB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######4  | 7.17GB,  624kB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  33%|###3      | 3.21GB / 9.65GB, 17.3MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######4  | 7.22GB, 2.90MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  35%|###4      | 3.34GB / 9.65GB, 23.7MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######5  | 7.28GB, 6.18MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  36%|###5      | 3.43GB / 9.65GB, 32.2MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######6  | 7.36GB, 10.5MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######7  | 7.47GB, 16.0MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  37%|###7      | 3.58GB / 9.65GB, 43.4MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######8  | 7.56GB, 23.4MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######9  | 7.66GB, 29.7MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  38%|###8      | 3.67GB / 9.65GB, 53.2MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ########  | 7.76GB, 35.9MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  39%|###9      | 3.81GB / 9.65GB, 58.0MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ########1 | 7.85GB, 46.1MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ########2 | 7.96GB, 52.5MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ########3 | 8.03GB, 57.1MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  40%|####      | 3.90GB / 9.65GB, 62.7MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  42%|####1     | 4.03GB / 9.65GB, 46.9MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  43%|####3     | 4.19GB / 9.65GB, 55.8MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ########4 | 8.12GB, 42.1MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ########4 | 8.19GB, 45.1MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  46%|####5     | 4.42GB / 9.65GB, 70.9MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ########5 | 8.28GB, 49.1MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ########6 | 8.38GB, 55.6MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  47%|####7     | 4.58GB / 9.65GB, 86.3MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ########7 | 8.49GB, 61.6MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ########9 | 8.61GB, 68.9MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  49%|####8     | 4.71GB / 9.65GB, 95.0MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ######### | 8.71GB, 80.1MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #########1| 8.82GB, 86.0MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  50%|####9     | 4.82GB / 9.65GB, 98.2MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #########2| 8.92GB, 92.0MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  51%|#####1    | 4.96GB / 9.65GB,  107MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  52%|#####2    | 5.03GB / 9.65GB,  112MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #########3| 9.05GB, 98.2MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  54%|#####3    | 5.17GB / 9.65GB,  120MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #########4| 9.14GB,  106MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #########5| 9.20GB,  107MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  55%|#####5    | 5.33GB / 9.65GB,  124MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #########6| 9.34GB,  113MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  56%|#####6    | 5.41GB / 9.65GB,  137MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #########7| 9.42GB,  119MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #########8| 9.48GB,  123MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  57%|#####7    | 5.51GB / 9.65GB,  137MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #########9| 9.57GB,  129MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  58%|#####7    | 5.57GB / 9.65GB,  142MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  58%|#####8    | 5.63GB / 9.65GB,  144MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: #######9  | 9.65GB,  133MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  59%|#####9    | 5.74GB / 9.65GB,  147MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  60%|######    | 5.80GB / 9.65GB,  151MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  61%|######    | 5.86GB / 9.65GB,  154MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  63%|######3   | 6.09GB / 9.65GB,  157MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  65%|######4   | 6.26GB / 9.65GB,  150MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  67%|######6   | 6.42GB / 9.65GB,  160MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  68%|######7   | 6.56GB / 9.65GB,  170MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  70%|######9   | 6.72GB / 9.65GB,  182MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  72%|#######1  | 6.95GB / 9.65GB,  189MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  74%|#######3  | 7.10GB / 9.65GB,  202MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  75%|#######5  | 7.25GB / 9.65GB,  208MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  76%|#######6  | 7.34GB / 9.65GB,  211MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  77%|#######6  | 7.41GB / 9.65GB,  216MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  77%|#######7  | 7.47GB / 9.65GB,  214MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  78%|#######8  | 7.56GB / 9.65GB,  212MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  79%|#######9  | 7.64GB / 9.65GB,  214MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  80%|#######9  | 7.69GB / 9.65GB,  218MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  81%|########  | 7.80GB / 9.65GB,  219MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  81%|########1 | 7.86GB / 9.65GB,  223MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  82%|########2 | 7.93GB / 9.65GB,  224MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  83%|########3 | 8.02GB / 9.65GB,  226MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  84%|########3 | 8.10GB / 9.65GB,  230MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  85%|########4 | 8.16GB / 9.65GB,  232MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  86%|########5 | 8.26GB / 9.65GB,  235MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  86%|########6 | 8.33GB / 9.65GB,  243MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  87%|########6 | 8.39GB / 9.65GB,  242MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  88%|########7 | 8.49GB / 9.65GB,  243MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  89%|########8 | 8.55GB / 9.65GB,  246MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  89%|########9 | 8.63GB / 9.65GB,  247MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  90%|######### | 8.72GB / 9.65GB,  250MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  91%|######### | 8.78GB / 9.65GB,  251MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  92%|#########1| 8.86GB / 9.65GB,  253MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  93%|#########2| 8.95GB / 9.65GB,  256MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  93%|#########3| 9.01GB / 9.65GB,  257MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  94%|#########4| 9.08GB / 9.65GB,  258MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  95%|#########5| 9.18GB / 9.65GB,  260MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file:  96%|#########6| 9.31GB / 9.65GB,  262MB/s  [A
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file: 100%|##########| 9.65GB / 9.65GB,  266MB/s  [A
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ##########| 9.65GB,  133MB/s  
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): downloading bytes: ##########| 9.65GB,  133MB/s  
+
+LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M(…): reconstructing file: 100%|##########| 9.65GB / 9.65GB,  273MB/s  
+[  358.4s] gguf ok 19.3 GB in 318.2 s
+
+
+split_files/text_encoders/umt5_xxl_fp8_e(…): reconstructing file:   0%|          |  0.00B / 6.74GB            [A
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes:           |  0.00B            
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: 1         |  104MB            
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: 3         |  245MB,   ???B/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: 6         |  406MB, 24.2MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: 8         |  587MB, 39.9MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #1        |  758MB, 57.3MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #3        |  925MB, 73.5MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #6        | 1.09GB, 89.1MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #8        | 1.26GB,  105MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ##1       | 1.43GB,  120MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ##3       | 1.60GB,  135MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ##6       | 1.77GB,  150MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ##8       | 1.94GB,  165MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ###1      | 2.11GB,  180MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ###3      | 2.28GB,  195MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ###6      | 2.45GB,  209MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ###8      | 2.62GB,  223MB/s  
+
+split_files/text_encoders/umt5_xxl_fp8_e(…): reconstructing file:   1%|          | 67.0MB / 6.74GB            [A
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ####3     | 2.96GB,  251MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ####6     | 3.13GB,  265MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ####9     | 3.34GB,  284MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #####2    | 3.54GB,  293MB/s  
+
+split_files/text_encoders/umt5_xxl_fp8_e(…): reconstructing file:   4%|3         |  268MB / 6.74GB, 6.35MB/s  [A
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #####5    | 3.71GB,  308MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #####8    | 3.91GB,  322MB/s  
+
+split_files/text_encoders/umt5_xxl_fp8_e(…): reconstructing file:   7%|6         |  469MB / 6.74GB, 24.9MB/s  [A
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ######    | 4.09GB,  337MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ######4   | 4.33GB,  361MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ######8   | 4.59GB,  374MB/s  
+
+split_files/text_encoders/umt5_xxl_fp8_e(…): reconstructing file:  17%|#6        | 1.14GB / 6.74GB, 43.1MB/s  [A
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #######   | 4.73GB,  383MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #######3  | 4.93GB,  375MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #######5  | 5.09GB,  383MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #######7  | 5.22GB,  394MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #######9  | 5.36GB,  407MB/s  
+
+split_files/text_encoders/umt5_xxl_fp8_e(…): reconstructing file:  41%|####      | 2.75GB / 6.74GB,  100MB/s  [A
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ########1 | 5.51GB,  284MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ########3 | 5.66GB,  292MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ########6 | 5.83GB,  302MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ########9 | 6.02GB,  314MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #########2| 6.20GB,  327MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #########4| 6.38GB,  339MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #########7| 6.55GB,  351MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: #########9| 6.71GB,  360MB/s  
+
+split_files/text_encoders/umt5_xxl_fp8_e(…): reconstructing file:  65%|######4   | 4.36GB / 6.74GB,  199MB/s  [A
+
+split_files/text_encoders/umt5_xxl_fp8_e(…): reconstructing file:  89%|########8 | 5.97GB / 6.74GB,  275MB/s  [A
+
+split_files/text_encoders/umt5_xxl_fp8_e(…): reconstructing file: 100%|##########| 6.74GB / 6.74GB,  329MB/s  [A
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ##########| 6.74GB,  326MB/s  
+split_files/text_encoders/umt5_xxl_fp8_e(…): downloading bytes: ##########| 6.74GB,  326MB/s  
+
+split_files/text_encoders/umt5_xxl_fp8_e(…): reconstructing file: 100%|##########| 6.74GB / 6.74GB,  296MB/s  
+
+
+split_files/vae/wan_2.1_vae.safetensors: reconstructing file:   0%|          |  0.00B /  254MB            [A
+split_files/vae/wan_2.1_vae.safetensors: downloading bytes:           |  0.00B            
+split_files/vae/wan_2.1_vae.safetensors: downloading bytes: 3         | 8.03MB            
+split_files/vae/wan_2.1_vae.safetensors: downloading bytes: #1        | 30.2MB,   ???B/s  
+split_files/vae/wan_2.1_vae.safetensors: downloading bytes: ##6       | 68.1MB, 2.99MB/s  
+split_files/vae/wan_2.1_vae.safetensors: downloading bytes: ####8     |  124MB, 6.70MB/s  
+split_files/vae/wan_2.1_vae.safetensors: downloading bytes: ######9   |  176MB, 12.1MB/s  
+
+split_files/vae/wan_2.1_vae.safetensors: reconstructing file:  26%|##6       | 67.1MB /  254MB            [A
+
+split_files/vae/wan_2.1_vae.safetensors: reconstructing file:  79%|#######9  |  201MB /  254MB, 6.57MB/s  [A
+split_files/vae/wan_2.1_vae.safetensors: downloading bytes: ########8 |  225MB, 20.7MB/s  
+
+split_files/vae/wan_2.1_vae.safetensors: reconstructing file: 100%|##########|  254MB /  254MB, 19.5MB/s  [A
+split_files/vae/wan_2.1_vae.safetensors: downloading bytes: ##########|  226MB, 21.3MB/s  
+split_files/vae/wan_2.1_vae.safetensors: downloading bytes: ##########|  226MB, 21.3MB/s  
+
+split_files/vae/wan_2.1_vae.safetensors: reconstructing file: 100%|##########|  254MB /  254MB, 24.4MB/s  
+
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file:   0%|          |  0.00B / 1.23GB            [A
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes:           |  0.00B            
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file:   0%|          |  131kB / 1.23GB            [A
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: 5         | 63.0MB            
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: #8        |  224MB, 6.23MB/s  
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file:   2%|2         | 25.1MB / 1.23GB, 12.9kB/s  [A
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ###       |  373MB, 22.1MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ####2     |  526MB, 36.4MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: #####3    |  660MB, 51.0MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ######5   |  804MB, 63.6MB/s  
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file:   5%|5         | 67.0MB / 1.23GB, 2.47MB/s  [A
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: #######7  |  949MB, 77.0MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ########9 | 1.10GB, 99.7MB/s  
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file:  49%|####9     |  604MB / 1.23GB, 6.44MB/s  [A
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file: 100%|##########| 1.23GB / 1.23GB, 57.1MB/s  [A
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ##########| 1.16GB,  103MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ##########| 1.16GB,  103MB/s  
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file: 100%|##########| 1.23GB / 1.23GB,  111MB/s  
+
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file:   0%|          |  0.00B / 1.23GB            [A
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes:           |  0.00B            
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes:           | 36.0kB            
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: 7         | 93.2MB,   ???B/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: #8        |  233MB, 9.23MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ###1      |  383MB, 22.9MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ####2     |  525MB, 37.5MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: #####4    |  668MB, 51.1MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ######6   |  814MB, 64.6MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: #######9  |  972MB, 78.1MB/s  
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file:   5%|5         | 67.0MB / 1.23GB            [A
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: #########2| 1.14GB,  105MB/s  
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file:  33%|###2      |  402MB / 1.23GB, 6.49MB/s  [A
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file: 100%|##########| 1.23GB / 1.23GB, 38.6MB/s  [A
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ##########| 1.16GB,  107MB/s  
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): downloading bytes: ##########| 1.16GB,  107MB/s  
+
+Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-(…): reconstructing file: 100%|##########| 1.23GB / 1.23GB,  109MB/s  
+[  392.7s] all models ready in /tmp/ComfyUI
+[  392.8s] seed image from base64: (480, 832)
+[  393.0s] --- STAGE C: start ComfyUI ---
+[  417.0s] server up after 24 s
+[  417.3s] submitting p15_act1 (81f @ 16fps, 4 steps, img=start.png, budget=2700s)
+[  597.3s] still running p15_act1 180.0 s
+[  777.4s] still running p15_act1 360.1 s
+[  957.4s] still running p15_act1 540.1 s
+[ 1137.4s] still running p15_act1 720.1 s
+[ 1317.4s] still running p15_act1 900.1 s
+[ 1437.5s] done p15_act1 in 1020.2 s -> ['/tmp/ComfyUI/output/p15_act1_00001_.mp4']
+[ 1439.0s] p15_act1 metrics: {"duration": 5.062, "mb": 1.18, "ssim_still_first": 1.0, "size": [480, 832], "ssim_still_mid": 0.525}
+[ 1439.4s] last_frame PNG start_act2.png ok
+[ 1439.4s] submitting p15_act2 (81f @ 16fps, 4 steps, img=start_act2.png, budget=2700s)
+[ 1619.4s] still running p15_act2 180.0 s
+[ 1799.4s] still running p15_act2 360.1 s
+[ 1979.4s] still running p15_act2 540.1 s
+[ 2159.5s] still running p15_act2 720.1 s
+[ 2339.5s] still running p15_act2 900.1 s
+[ 2439.5s] done p15_act2 in 1000.2 s -> ['/tmp/ComfyUI/output/p15_act2_00001_.mp4']
+[ 2440.4s] p15_act2 metrics: {"duration": 5.062, "mb": 1.11, "ssim_still_first": 0.343, "size": [480, 832], "ssim_still_mid": 0.274}
+[ 2440.7s] last_frame PNG start_act3.png ok
+[ 2440.7s] submitting p15_act3 (81f @ 16fps, 4 steps, img=start_act3.png, budget=2700s)
+[ 2620.7s] still running p15_act3 180.0 s
+[ 2800.7s] still running p15_act3 360.1 s
+[ 2980.8s] still running p15_act3 540.1 s
+[ 3160.8s] still running p15_act3 720.1 s
+[ 3340.8s] still running p15_act3 900.1 s
+[ 3400.8s] done p15_act3 in 960.2 s -> ['/tmp/ComfyUI/output/p15_act3_00001_.mp4']
+[ 3402.0s] p15_act3 metrics: {"duration": 5.062, "mb": 1.33, "ssim_still_first": 0.269, "size": [480, 832], "ssim_still_mid": 0.13}
+[ 3402.0s] Total video acts: 3 GPU time: 2985 s
+[ 3403.4s] comfy stopped cleanly
+[ 3411.3s] padded to target 16.0 s with 0.938 s of tail
+[ 3419.9s] --- STAGE D: MusicGen-medium (16.0s -> 825 tokens) ---
+
+preprocessor_config.json:   0%|          | 0.00/275 [00:00<?, ?B/s]
+preprocessor_config.json: 100%|##########| 275/275 [00:00<00:00, 1.77MB/s]
+
+config.json:   0%|          | 0.00/7.87k [00:00<?, ?B/s]
+config.json: 100%|##########| 7.87k/7.87k [00:00<00:00, 23.3MB/s]
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 2048. This may result in unexpected behavior.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 2048. This may result in unexpected behavior.
+
+tokenizer_config.json:   0%|          | 0.00/2.37k [00:00<?, ?B/s]
+tokenizer_config.json: 100%|##########| 2.37k/2.37k [00:00<00:00, 10.0MB/s]
+
+
+spiece.model: reconstructing file:   0%|          |  0.00B /  792kB            [A
+spiece.model: downloading bytes:           |  0.00B            
+
+spiece.model: reconstructing file: 100%|##########|  792kB /  792kB            [A
+spiece.model: downloading bytes: ######5   |  516kB            
+spiece.model: downloading bytes: ##########|  516kB, 51.1kB/s  
+spiece.model: downloading bytes: ##########|  516kB, 51.1kB/s  
+
+spiece.model: reconstructing file: 100%|##########|  792kB /  792kB, 78.4kB/s  
+
+tokenizer.json:   0%|          | 0.00/2.42M [00:00<?, ?B/s]
+tokenizer.json: 100%|##########| 2.42M/2.42M [00:00<00:00, 49.2MB/s]
+
+special_tokens_map.json:   0%|          | 0.00/2.20k [00:00<?, ?B/s]
+special_tokens_map.json: 100%|##########| 2.20k/2.20k [00:00<00:00, 9.28MB/s]
+
+
+pytorch_model.bin: reconstructing file:   0%|          |  0.00B / 8.04GB            [A
+pytorch_model.bin: downloading bytes:           |  0.00B            
+pytorch_model.bin: downloading bytes:           | 3.65MB            
+pytorch_model.bin: downloading bytes: 1         |  121MB,  361kB/s  
+pytorch_model.bin: downloading bytes: 3         |  243MB, 11.9MB/s  
+pytorch_model.bin: downloading bytes: 4         |  358MB, 23.8MB/s  
+pytorch_model.bin: downloading bytes: 5         |  465MB, 34.9MB/s  
+pytorch_model.bin: downloading bytes: 7         |  582MB, 45.0MB/s  
+pytorch_model.bin: downloading bytes: 8         |  698MB, 56.0MB/s  
+pytorch_model.bin: downloading bytes: #         |  819MB, 66.7MB/s  
+pytorch_model.bin: downloading bytes: #1        |  931MB, 77.8MB/s  
+
+pytorch_model.bin: reconstructing file:   2%|1         |  134MB / 8.04GB            [A
+pytorch_model.bin: downloading bytes: #3        | 1.05GB, 87.9MB/s  
+pytorch_model.bin: downloading bytes: #4        | 1.20GB, 98.2MB/s  
+pytorch_model.bin: downloading bytes: #6        | 1.32GB,  111MB/s  
+pytorch_model.bin: downloading bytes: #7        | 1.45GB,  122MB/s  
+pytorch_model.bin: downloading bytes: #9        | 1.57GB,  133MB/s  
+pytorch_model.bin: downloading bytes: ##1       | 1.69GB,  143MB/s  
+pytorch_model.bin: downloading bytes: ##3       | 1.91GB,  163MB/s  
+pytorch_model.bin: downloading bytes: ##6       | 2.12GB,  180MB/s  
+pytorch_model.bin: downloading bytes: ##8       | 2.31GB,  195MB/s  
+pytorch_model.bin: downloading bytes: ###       | 2.49GB,  208MB/s  
+pytorch_model.bin: downloading bytes: ###3      | 2.66GB,  221MB/s  
+
+pytorch_model.bin: reconstructing file:  13%|#3        | 1.07GB / 8.04GB, 12.9MB/s  [A
+pytorch_model.bin: downloading bytes: ###5      | 2.85GB,  233MB/s  
+pytorch_model.bin: downloading bytes: ###7      | 3.02GB,  246MB/s  
+pytorch_model.bin: downloading bytes: ###8      | 3.11GB,  251MB/s  
+pytorch_model.bin: downloading bytes: ###9      | 3.20GB,  257MB/s  
+pytorch_model.bin: downloading bytes: ####1     | 3.30GB,  263MB/s  
+pytorch_model.bin: downloading bytes: ####2     | 3.39GB,  269MB/s  
+
+pytorch_model.bin: reconstructing file:  18%|#8        | 1.47GB / 8.04GB, 97.6MB/s  [A
+pytorch_model.bin: downloading bytes: ####3     | 3.49GB,  275MB/s  
+pytorch_model.bin: downloading bytes: ####4     | 3.61GB,  286MB/s  
+pytorch_model.bin: downloading bytes: ####6     | 3.71GB,  288MB/s  
+pytorch_model.bin: downloading bytes: ####7     | 3.80GB,  294MB/s  
+
+pytorch_model.bin: reconstructing file:  38%|###8      | 3.08GB / 8.04GB,  128MB/s  [A
+pytorch_model.bin: downloading bytes: ####8     | 3.88GB,  247MB/s  
+pytorch_model.bin: downloading bytes: ####9     | 3.96GB,  216MB/s  
+pytorch_model.bin: downloading bytes: #####     | 4.04GB,  221MB/s  
+pytorch_model.bin: downloading bytes: #####1    | 4.15GB,  226MB/s  
+pytorch_model.bin: downloading bytes: #####3    | 4.27GB,  234MB/s  
+pytorch_model.bin: downloading bytes: #####4    | 4.37GB,  241MB/s  
+pytorch_model.bin: downloading bytes: #####5    | 4.48GB,  248MB/s  
+pytorch_model.bin: downloading bytes: #####7    | 4.59GB,  254MB/s  
+pytorch_model.bin: downloading bytes: #####8    | 4.71GB,  262MB/s  
+pytorch_model.bin: downloading bytes: #####9    | 4.82GB,  269MB/s  
+
+pytorch_model.bin: reconstructing file:  58%|#####8    | 4.69GB / 8.04GB,  222MB/s  [A
+pytorch_model.bin: downloading bytes: ######2   | 4.99GB,  217MB/s  
+pytorch_model.bin: downloading bytes: ######3   | 5.09GB,  221MB/s  
+pytorch_model.bin: downloading bytes: ######4   | 5.19GB,  227MB/s  
+pytorch_model.bin: downloading bytes: ######5   | 5.28GB,  233MB/s  
+pytorch_model.bin: downloading bytes: ######7   | 5.39GB,  243MB/s  
+
+pytorch_model.bin: reconstructing file:  78%|#######8  | 6.30GB / 8.04GB,  283MB/s  [A
+
+pytorch_model.bin: reconstructing file:  98%|#########8| 7.91GB / 8.04GB,  318MB/s  [A
+
+pytorch_model.bin: reconstructing file: 100%|##########| 8.04GB / 8.04GB,  359MB/s  [A
+pytorch_model.bin: downloading bytes: ##########| 5.39GB,  243MB/s  
+pytorch_model.bin: downloading bytes: ##########| 5.39GB,  243MB/s  
+
+pytorch_model.bin: reconstructing file: 100%|##########| 8.04GB / 8.04GB,  363MB/s  
+
+
+model.safetensors: reconstructing file:   0%|          |  0.00B / 8.04GB            [A
+model.safetensors: downloading bytes:           |  0.00B            
+
+
+Loading weights:   0%|          | 0/996 [00:00<?, ?it/s][A[A
+model.safetensors: downloading bytes: 2         |  172MB            
+
+
+Loading weights:  14%|#4        | 143/996 [00:00<00:00, 1266.78it/s][A[A
+model.safetensors: downloading bytes: 3         |  260MB, 16.9MB/s  
+model.safetensors: downloading bytes: 3         |  321MB, 25.3MB/s  
+
+
+Loading weights:  27%|##7       | 270/996 [00:00<00:00, 762.25it/s] [A[A
+model.safetensors: downloading bytes: 5         |  424MB, 34.9MB/s  
+
+
+Loading weights:  36%|###5      | 357/996 [00:00<00:00, 679.83it/s][A[A
+
+
+Loading weights:  43%|####3     | 430/996 [00:00<00:00, 680.55it/s][A[A
+model.safetensors: downloading bytes: 6         |  525MB, 44.8MB/s  
+
+
+Loading weights:  50%|#####     | 501/996 [00:00<00:00, 657.11it/s][A[A
+
+
+Loading weights:  57%|#####7    | 569/996 [00:00<00:00, 640.80it/s][A[A
+model.safetensors: downloading bytes: 7         |  633MB, 53.7MB/s  
+
+
+Loading weights:  64%|######3   | 634/996 [00:00<00:00, 621.15it/s][A[A
+model.safetensors: downloading bytes: 8         |  693MB, 58.7MB/s  
+
+
+Loading weights:  70%|######9   | 697/996 [00:01<00:00, 615.87it/s][A[A
+model.safetensors: downloading bytes: 9         |  753MB, 63.9MB/s  
+
+
+Loading weights:  77%|#######6  | 763/996 [00:01<00:00, 625.79it/s][A[A
+model.safetensors: downloading bytes: #         |  819MB, 69.1MB/s  
+
+
+Loading weights:  83%|########2 | 826/996 [00:01<00:00, 596.09it/s][A[A
+model.safetensors: downloading bytes: #1        |  887MB, 74.6MB/s  
+model.safetensors: downloading bytes: #1        |  950MB, 80.4MB/s  
+
+
+Loading weights:  89%|########8 | 886/996 [00:01<00:00, 579.40it/s][A[A
+
+
+Loading weights: 100%|#########9| 994/996 [00:01<00:00, 717.18it/s]
+model.safetensors: downloading bytes: #2        | 1.03GB, 85.6MB/s  [A[A
+Loading weights: 100%|##########| 996/996 [00:01<00:00, 675.76it/s]
+
+model.safetensors: downloading bytes: #4        | 1.13GB, 92.5MB/s  
+model.safetensors: downloading bytes: #5        | 1.23GB,  101MB/s  
+model.safetensors: downloading bytes: #6        | 1.32GB,  109MB/s  
+model.safetensors: downloading bytes: #7        | 1.43GB,  117MB/s  
+model.safetensors: downloading bytes: #9        | 1.55GB,  126MB/s  
+model.safetensors: downloading bytes: ##        | 1.66GB,  136MB/s  
+model.safetensors: downloading bytes: ##2       | 1.78GB,  145MB/s  
+model.safetensors: downloading bytes: ##4       | 1.99GB,  162MB/s  
+model.safetensors: downloading bytes: ##7       | 2.19GB,  178MB/s  
+model.safetensors: downloading bytes: ##8       | 2.29GB,  186MB/s  
+
+
+generation_config.json:   0%|          | 0.00/224 [00:00<?, ?B/s][A[A
+generation_config.json: 100%|##########| 224/224 [00:00<00:00, 475kB/s]
+
+model.safetensors: downloading bytes: ###1      | 2.51GB,  201MB/s  
+model.safetensors: downloading bytes: ###2      | 2.62GB,  210MB/s  
+model.safetensors: downloading bytes: ###4      | 2.74GB,  218MB/s  
+
+model.safetensors: reconstructing file:   2%|2         |  201MB / 8.04GB            [A
+model.safetensors: downloading bytes: ###7      | 3.00GB,  227MB/s  
+
+model.safetensors: reconstructing file:  15%|#5        | 1.25GB / 8.04GB, 18.1MB/s  [A
+model.safetensors: downloading bytes: ###9      | 3.17GB,  230MB/s  
+
+model.safetensors: reconstructing file:  17%|#7        | 1.41GB / 8.04GB,  109MB/s  [A
+model.safetensors: downloading bytes: ####1     | 3.30GB,  236MB/s  
+model.safetensors: downloading bytes: ####2     | 3.46GB,  245MB/s  
+
+model.safetensors: reconstructing file:  19%|#9        | 1.56GB / 8.04GB,  120MB/s  [A
+model.safetensors: downloading bytes: ####5     | 3.62GB,  254MB/s  
+model.safetensors: downloading bytes: ####6     | 3.71GB,  259MB/s  
+model.safetensors: downloading bytes: ####8     | 3.87GB,  269MB/s  
+
+model.safetensors: reconstructing file:  21%|##1       | 1.72GB / 8.04GB,  129MB/s  [A
+model.safetensors: downloading bytes: ####9     | 3.95GB,  273MB/s  
+model.safetensors: downloading bytes: #####     | 4.03GB,  278MB/s  
+model.safetensors: downloading bytes: #####1    | 4.12GB,  286MB/s  
+
+model.safetensors: reconstructing file:  23%|##3       | 1.88GB / 8.04GB,  138MB/s  [A
+model.safetensors: downloading bytes: #####2    | 4.19GB,  285MB/s  
+
+model.safetensors: reconstructing file:  25%|##5       | 2.03GB / 8.04GB,  147MB/s  [A
+
+model.safetensors: reconstructing file:  27%|##7       | 2.19GB / 8.04GB,  136MB/s  [A
+model.safetensors: downloading bytes: #####2    | 4.26GB,  279MB/s  
+model.safetensors: downloading bytes: #####3    | 4.31GB,  245MB/s  
+
+model.safetensors: reconstructing file:  29%|##9       | 2.35GB / 8.04GB,  148MB/s  [A
+model.safetensors: downloading bytes: #####4    | 4.37GB,  247MB/s  
+model.safetensors: downloading bytes: #####5    | 4.45GB,  250MB/s  
+
+model.safetensors: reconstructing file:  32%|###1      | 2.54GB / 8.04GB,  159MB/s  [A
+model.safetensors: downloading bytes: #####6    | 4.51GB,  255MB/s  
+model.safetensors: downloading bytes: #####7    | 4.59GB,  258MB/s  
+model.safetensors: downloading bytes: #####7    | 4.66GB,  264MB/s  
+
+model.safetensors: reconstructing file:  34%|###3      | 2.73GB / 8.04GB,  172MB/s  [A
+
+model.safetensors: reconstructing file:  36%|###5      | 2.89GB / 8.04GB,  181MB/s  [A
+model.safetensors: downloading bytes: #####9    | 4.79GB,  262MB/s  
+model.safetensors: downloading bytes: ######    | 4.83GB,  241MB/s  
+
+model.safetensors: reconstructing file:  38%|###7      | 3.05GB / 8.04GB,  173MB/s  [A
+
+model.safetensors: reconstructing file:  40%|###9      | 3.20GB / 8.04GB,  183MB/s  [A
+model.safetensors: downloading bytes: ######1   | 4.93GB,  244MB/s  
+model.safetensors: downloading bytes: ######2   | 5.00GB,  246MB/s  
+model.safetensors: downloading bytes: ######3   | 5.07GB,  250MB/s  
+
+model.safetensors: reconstructing file:  42%|####1     | 3.37GB / 8.04GB,  194MB/s  [A
+model.safetensors: downloading bytes: ######4   | 5.18GB,  255MB/s  
+
+model.safetensors: reconstructing file:  44%|####3     | 3.52GB / 8.04GB,  203MB/s  [A
+model.safetensors: downloading bytes: ######5   | 5.23GB,  259MB/s  
+
+model.safetensors: reconstructing file:  46%|####5     | 3.68GB / 8.04GB,  210MB/s  [A
+model.safetensors: downloading bytes: ######5   | 5.29GB,  260MB/s  
+model.safetensors: downloading bytes: ######6   | 5.35GB,  259MB/s  
+
+model.safetensors: reconstructing file:  48%|####7     | 3.84GB / 8.04GB,  219MB/s  [A
+
+model.safetensors: reconstructing file:  50%|####9     | 4.00GB / 8.04GB,  228MB/s  [A
+model.safetensors: downloading bytes: ######7   | 5.39GB,  256MB/s  
+
+model.safetensors: reconstructing file:  52%|#####1    | 4.16GB / 8.04GB,  236MB/s  [A
+
+model.safetensors: reconstructing file:  54%|#####4    | 4.35GB / 8.04GB,  241MB/s  [A
+
+model.safetensors: reconstructing file:  56%|#####6    | 4.52GB / 8.04GB,  246MB/s  [A
+
+model.safetensors: reconstructing file:  58%|#####8    | 4.69GB / 8.04GB,  252MB/s  [A
+
+model.safetensors: reconstructing file:  62%|######2   | 5.00GB / 8.04GB,  255MB/s  [A
+
+model.safetensors: reconstructing file:  64%|######4   | 5.16GB / 8.04GB,  236MB/s  [A
+
+model.safetensors: reconstructing file:  66%|######6   | 5.32GB / 8.04GB,  246MB/s  [A
+
+model.safetensors: reconstructing file:  68%|######8   | 5.48GB / 8.04GB,  255MB/s  [A
+
+model.safetensors: reconstructing file:  70%|#######   | 5.64GB / 8.04GB,  265MB/s  [A
+
+model.safetensors: reconstructing file:  72%|#######2  | 5.80GB / 8.04GB,  270MB/s  [A
+
+model.safetensors: reconstructing file:  74%|#######4  | 5.96GB / 8.04GB,  278MB/s  [A
+
+model.safetensors: reconstructing file:  76%|#######6  | 6.12GB / 8.04GB,  286MB/s  [A
+
+model.safetensors: reconstructing file:  78%|#######8  | 6.28GB / 8.04GB,  292MB/s  [A
+
+model.safetensors: reconstructing file:  80%|#######9  | 6.43GB / 8.04GB,  295MB/s  [A
+
+model.safetensors: reconstructing file:  82%|########2 | 6.62GB / 8.04GB,  298MB/s  [A
+
+model.safetensors: reconstructing file:  85%|########4 | 6.80GB / 8.04GB,  299MB/s  [A
+
+model.safetensors: reconstructing file:  87%|########6 | 6.96GB / 8.04GB,  303MB/s  [A
+
+model.safetensors: reconstructing file:  89%|########8 | 7.12GB / 8.04GB,  306MB/s  [A
+
+model.safetensors: reconstructing file:  90%|######### | 7.27GB / 8.04GB,  307MB/s  [A
+
+model.safetensors: reconstructing file:  92%|#########2| 7.43GB / 8.04GB,  309MB/s  [A
+
+model.safetensors: reconstructing file:  94%|#########4| 7.59GB / 8.04GB,  312MB/s  [A
+
+model.safetensors: reconstructing file:  95%|#########5| 7.64GB / 8.04GB,  315MB/s  [A
+
+model.safetensors: reconstructing file:  96%|#########5| 7.70GB / 8.04GB,  316MB/s  [A
+
+model.safetensors: reconstructing file:  96%|#########6| 7.75GB / 8.04GB,  316MB/s  [A
+
+model.safetensors: reconstructing file:  97%|#########7| 7.81GB / 8.04GB,  317MB/s  [A
+
+model.safetensors: reconstructing file:  98%|#########7| 7.87GB / 8.04GB,  317MB/s  [A
+
+model.safetensors: reconstructing file:  98%|#########8| 7.92GB / 8.04GB,  319MB/s  [A
+
+model.safetensors: reconstructing file: 100%|##########| 8.04GB / 8.04GB,  318MB/s  [A
+model.safetensors: downloading bytes: ##########| 5.39GB,  254MB/s  
+model.safetensors: downloading bytes: ##########| 5.39GB,  254MB/s  
+
+model.safetensors: reconstructing file: 100%|##########| 8.04GB / 8.04GB,  320MB/s  
+[ 3505.2s] audio ok {"load_s": 37.9, "gen_s": 47.4, "sample_rate": 32000, "seconds": 16.44, "path": "/content/out/p15_audio.wav"}
+[ 3513.5s] padded to target 16.0 s with 0.938 s of tail
+[ 3525.6s] FINAL DELIVERABLE: {"file": "/content/out/p15_720.mp4", "duration_s": 16.0, "mb": 6.35, "sheet": "/content/out/p15_sheet.jpg", "ssim_final": {"duration": 16.0, "mb": 6.35, "ssim_still_first": 0.979, "size": [720, 1280], "ssim_still_mid": 0.25, "ssim_still_last": 0.2}}
+[ 3525.6s] === DONE in 3526 s ===
+
+--- STDERR ---
