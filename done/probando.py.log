@@ -1,0 +1,22 @@
+PyTorch: 2.14.1+cu130 CUDA: True
+GPU: Tesla T4 | VRAM: 14.56 GB
+>> git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git /content/ComfyUI
+>> git clone --depth 1 https://github.com/city96/ComfyUI-GGUF.git /content/ComfyUI/custom_nodes/ComfyUI-GGUF
+>> /usr/bin/python3 -m pip install -q -r /content/ComfyUI/requirements.txt
+>> /usr/bin/python3 -m pip install -q gguf huggingface_hub imageio[ffmpeg] transformers scipy
+[Audit imagen] Dif. fila max=51.60 en y=255 (mediana=3.65)
+AVISO: Se detectó un posible corte horizontal en y=255. Revisa la imagen semilla.
+
+=== Generando act1 usando start.png ===
+
+--- STDERR ---
+Cloning into '/content/ComfyUI'...
+Cloning into '/content/ComfyUI/custom_nodes/ComfyUI-GGUF'...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/content/probando.py", line 347, in <module>
+    wf = build_workflow(files, curr_img.name, act["prompt"], act["seed"], act["name"])
+  File "/content/probando.py", line 185, in build_workflow
+    "7": {"class_type": "CLIPLoader", "inputs": {"clip_name": files["umt5_xxl_fp8_e4m3fn_scaled.safetensors"], "type": "wan"}},
+                                                              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'umt5_xxl_fp8_e4m3fn_scaled.safetensors'
