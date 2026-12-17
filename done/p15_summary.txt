@@ -1,0 +1,27 @@
+fin: 2026-12-17T16:47:34Z
+elapsed_s: 3526
+{
+ "file": "/content/out/p15_720.mp4",
+ "duration_s": 16.0,
+ "mb": 6.35,
+ "sheet": "/content/out/p15_sheet.jpg",
+ "ssim_final": {
+  "duration": 16.0,
+  "mb": 6.35,
+  "ssim_still_first": 0.979,
+  "size": [
+   720,
+   1280
+  ],
+  "ssim_still_mid": 0.25,
+  "ssim_still_last": 0.2
+ }
+}
+{
+ "clips": [
+  "/content/out/p15_act1.mp4",
+  "/content/out/p15_act2.mp4",
+  "/content/out/p15_act3.mp4"
+ ],
+ "gen_s": 2985
+}
