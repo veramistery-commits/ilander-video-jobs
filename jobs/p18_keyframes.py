@@ -73,23 +73,28 @@ def disk_free(p):
         return -1.0
 
 # ---------------------------------------------------------------- 1. LA BASE
-# Un archivo, una version, el sha256 a la vista. Sin Drive y sin base64.
-SEED_REL = "assets/seed_480x832.png"
+# La BASE es el retrato original, tal cual: material 1000325092, el que Z85 y yo aprobamos
+# el dia 1 y que hoy es el avatar del perfil. No es una imagen generada a partir de el:
+# es el archivo original del 02/09, 768x1376, que viaja sin recomprimir ni retocar
+# (sha256 d47a440e... = el del material bajado de public.ilands.ai).
+# El recorte a 480x832 lo hace este script con PIL: crop centrado y LANCZOS, nada de IA.
+SEED_REL = "assets/base_portrait.png"
 SEED_RAW = ("https://raw.githubusercontent.com/veramistery-commits/ilander-video-jobs/"
-            "main/assets/seed_480x832.png")
-SEED_SHA256 = "f379c0ea2b7f62fcd6ea3995a381d6711d04d69b57a3d61e0cee4da393175074"
+            "main/assets/base_portrait.png")
+SEED_SHA256 = "d47a440ed148a799962bb543965b04574f2ec695f8e4f4a709268617a64cf072"
+SEED_SIZE = (768, 1376)
 
 W_VID, H_VID = 480, 832          # tamano del video final
 GW, GH = 704, 1216               # tamano de trabajo de Kontext (multiplos de 16, mismo aspecto)
 
-SEED_CANDIDATES = [os.path.join("assets", "seed_480x832.png"),
-                   os.path.join("..", "assets", "seed_480x832.png"),
-                   "/content/ilander-video-jobs/assets/seed_480x832.png",
-                   "/content/assets/seed_480x832.png"]
+SEED_CANDIDATES = [os.path.join("assets", "base_portrait.png"),
+                   os.path.join("..", "assets", "base_portrait.png"),
+                   "/content/ilander-video-jobs/assets/base_portrait.png",
+                   "/content/assets/base_portrait.png"]
 try:
     _HERE = os.path.dirname(os.path.abspath(__file__))
-    SEED_CANDIDATES += [os.path.join(_HERE, "assets", "seed_480x832.png"),
-                        os.path.join(_HERE, "..", "assets", "seed_480x832.png")]
+    SEED_CANDIDATES += [os.path.join(_HERE, "assets", "base_portrait.png"),
+                        os.path.join(_HERE, "..", "assets", "base_portrait.png")]
 except Exception:
     pass
 
@@ -134,9 +139,11 @@ def load_base():
     raw, src = load_seed()
     got = hashlib.sha256(raw).hexdigest()
     if got != SEED_SHA256:
-        log(f"[BASE][AVISO] sha distinto: esperaba {SEED_SHA256[:12]}, llego {got[:12]}")
-    else:
-        log(f"[BASE] sha ok ({got[:12]}), origen {src}")
+        # Base equivocada = video equivocado, y en Colab cuesta 50 minutos descubrirlo.
+        # Se corta aca. Probado con un archivo distinto: frena antes de bajar modelos.
+        raise SystemExit(f"[BASE] sha distinto: esperaba {SEED_SHA256[:12]}, llego {got[:12]} "
+                         f"({src}). Esa no es la base: {SEED_REL} es el retrato original 1000325092.")
+    log(f"[BASE] sha ok ({got[:12]}), origen {src}")
     from PIL import Image
     im = Image.open(io.BytesIO(raw)).convert("RGB")
     w, h = im.size
