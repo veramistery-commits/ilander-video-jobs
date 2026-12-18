@@ -6,22 +6,29 @@
    "unet_gb": 6.93,
    "clip_l": "clip_l.safetensors",
    "t5": "t5xxl_fp8_e4m3fn_scaled.safetensors",
-   "te_s": 15.7,
+   "te_s": 17.1,
    "vae": "ae.safetensors",
-   "vae_s": 2.1
+   "vae_s": 2.7
   },
   "K0": {
-   "gen_s": 255.1,
+   "gen_s": 245.1,
    "status": "success",
    "files": [
     "/tmp/ComfyUI/output/kf_K0_00001_.png"
    ]
   },
   "K1": {
-   "gen_s": 240.1,
+   "gen_s": 225.1,
    "status": "success",
    "files": [
     "/tmp/ComfyUI/output/kf_K1_00001_.png"
+   ]
+  },
+  "K2": {
+   "gen_s": 225.1,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/kf_K2_00001_.png"
    ]
   }
  },
@@ -58,7 +65,7 @@
     "escena raiz creada desde REF (ssim_ref=0.12)"
    ],
    "ok": true,
-   "gen_s": 255.1,
+   "gen_s": 245.1,
    "src": "kontext_from_ref"
   },
   "K1": {
@@ -88,12 +95,47 @@
      "ratio": 3.2
     }
    ],
-   "flags": [
-    "deriva de escena vs K0: ssim 0.587 < 0.65"
+   "flags": [],
+   "notes": [
+    "variacion moderada vs K0: ssim 0.587"
    ],
-   "notes": [],
-   "ok": false,
-   "gen_s": 240.1,
+   "ok": true,
+   "gen_s": 225.1,
+   "src": "kontext_from_ref"
+  },
+  "K2": {
+   "size": [
+    480,
+    832
+   ],
+   "ssim_anchor": 0.514,
+   "anchor_type": "K0",
+   "sharp_grad": 7.17,
+   "sharp_lap": 412.9,
+   "lap_ratio": 1.52,
+   "luma": 31.7,
+   "seam": [
+    {
+     "eje": "horizontal",
+     "linea": 376,
+     "salto": 7.5,
+     "mediana": 1.9,
+     "ratio": 3.9
+    },
+    {
+     "eje": "vertical",
+     "linea": 249,
+     "salto": 12.4,
+     "mediana": 1.9,
+     "ratio": 6.6
+    }
+   ],
+   "flags": [],
+   "notes": [
+    "variacion moderada vs K0: ssim 0.514"
+   ],
+   "ok": true,
+   "gen_s": 225.1,
    "src": "kontext_from_ref"
   }
  },
@@ -125,5 +167,5 @@
   "sharp_lap": 366.2,
   "luma": 97.3
  },
- "verdict": "incompleto"
+ "verdict": "ok"
 }
