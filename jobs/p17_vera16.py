@@ -111,15 +111,19 @@ def load_seed():
             return raw, f"local:{p}"
     log("[SEED] no hay copia local (el notebook trae el .py suelto); bajo del raw del repo:")
     log("[SEED] " + SEED_RAW)
-    try:
-        raw = urllib.request.urlopen(SEED_RAW, timeout=90).read()
-    except Exception as e:
-        raise SystemExit(f"[SEED] no pude bajar el raw del repo ({e}). Repo publico: "
-                         f"veramistery-commits/ilander-video-jobs, archivo {SEED_REL}.")
-    if len(raw) < 2000:
-        head = raw[:300].decode("utf-8", "ignore")
-        raise SystemExit(f"[SEED] el raw devolvio {len(raw)} bytes, no una imagen. Respuesta: {head!r}")
-    return raw, "repo-raw"
+    last = ""
+    for intento in range(1, 4):        # el CDN tarda hasta un minuto en ver un archivo nuevo
+        try:
+            raw = urllib.request.urlopen(SEED_RAW, timeout=90).read()
+            if len(raw) >= 2000:
+                return raw, "repo-raw"
+            last = f"{len(raw)} bytes: " + raw[:120].decode("utf-8", "ignore")
+        except Exception as e:
+            last = f"{type(e).__name__}: {e}"
+        log(f"[SEED] intento {intento}/3 fallo ({last}); reintento en 5s")
+        time.sleep(5)
+    raise SystemExit(f"[SEED] no pude bajar el raw del repo ({last}). Repo publico: "
+                     f"veramistery-commits/ilander-video-jobs, archivo {SEED_REL}.")
 
 def fetch_seed(raw, src):
     """Valida que sea imagen, verifica sha256, la recorta EXACTA a W_VID x H_VID y la guarda visible."""
