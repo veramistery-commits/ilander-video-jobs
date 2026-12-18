@@ -1,0 +1,44 @@
+{
+ "base": "kf/K0.png",
+ "size": [
+  480,
+  832
+ ],
+ "gen_fps": 16,
+ "frames_per_clip": 81,
+ "clips": [],
+ "kf": {
+  "K0": {
+   "size": [
+    480,
+    832
+   ],
+   "ssim_base": 1.0,
+   "flags": [],
+   "ok": true,
+   "sharp_grad": 8.82,
+   "sharp_lap": 366.2,
+   "src": "base"
+  },
+  "K1": {
+   "size": [
+    480,
+    832
+   ],
+   "ssim_base": -0.073,
+   "sharp_grad": 9.33,
+   "sharp_lap": 545.0,
+   "lap_ratio": 1.49,
+   "luma": 43.0,
+   "flags": [
+    "deriva: ssim -0.073 < 0.60"
+   ],
+   "notes": [],
+   "ok": false,
+   "gen_s": 220.1,
+   "src": "kontext"
+  }
+ },
+ "verdict": "incompleto",
+ "grid": "/content/out/kf_grid.jpg"
+}
