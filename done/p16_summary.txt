@@ -1,4 +1,27 @@
-fin: 2026-12-18T12:27:26Z
-elapsed_s: 5
-{}
-{}
+fin: 2026-12-18T13:53:29Z
+elapsed_s: 3170
+{
+ "file": "/content/out/p16_720.mp4",
+ "duration_s": 16.0,
+ "mb": 4.44,
+ "sheet": "/content/out/p16_sheet.jpg",
+ "ssim_final": {
+  "duration": 16.0,
+  "mb": 4.44,
+  "ssim_still_first": 0.982,
+  "size": [
+   720,
+   1280
+  ],
+  "ssim_still_mid": 0.712,
+  "ssim_still_last": 0.632
+ }
+}
+{
+ "clips": [
+  "/content/out/p16_act1.mp4",
+  "/content/out/p16_act2.mp4",
+  "/content/out/p16_act3.mp4"
+ ],
+ "gen_s": 2795
+}
