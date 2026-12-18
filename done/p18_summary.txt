@@ -1,4 +1,5 @@
-fin: 2026-12-18T16:36:28Z
-elapsed_s: 79
-verdict: error
-K0: ssim=1.0 sharp=None ok=True []
+fin: 2026-12-18T16:52:09Z
+elapsed_s: 317
+verdict: incompleto
+K0: ssim=1.0 lap=366.2 (x1.0) ok=True []
+K1: ssim=-0.073 lap=545.0 (x1.49) ok=False ['deriva: ssim -0.073 < 0.60']
