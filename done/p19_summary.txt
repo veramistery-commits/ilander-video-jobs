@@ -1,0 +1,4 @@
+fin: 2026-12-18T16:11:16Z
+elapsed_s: 341
+verdict: error
+K0: ssim=1.0 lap=366.2 (x1.0) ok=True []
