@@ -1,5 +1,6 @@
 {
- "base": "kf/K0.png",
+ "ref_identity": "ref_identity.png",
+ "scene_root": "kf/K0.png",
  "size": [
   480,
   832
@@ -13,30 +14,38 @@
     480,
     832
    ],
-   "ssim_base": 1.0,
+   "ssim_anchor": 0.12,
+   "anchor_type": "ref",
+   "sharp_grad": 7.52,
+   "sharp_lap": 272.4,
+   "lap_ratio": 0.74,
+   "luma": 32.0,
    "flags": [],
+   "notes": [
+    "escena raiz creada desde REF (ssim_ref=0.12)"
+   ],
    "ok": true,
-   "sharp_grad": 8.82,
-   "sharp_lap": 366.2,
-   "src": "base"
+   "gen_s": 255.1,
+   "src": "kontext_from_ref"
   },
   "K1": {
    "size": [
     480,
     832
    ],
-   "ssim_base": -0.073,
-   "sharp_grad": 9.33,
-   "sharp_lap": 545.0,
-   "lap_ratio": 1.49,
-   "luma": 43.0,
+   "ssim_anchor": 0.587,
+   "anchor_type": "K0",
+   "sharp_grad": 8.14,
+   "sharp_lap": 354.0,
+   "lap_ratio": 1.3,
+   "luma": 31.8,
    "flags": [
-    "deriva: ssim -0.073 < 0.60"
+    "deriva de escena vs K0: ssim 0.587 < 0.65"
    ],
    "notes": [],
    "ok": false,
-   "gen_s": 220.1,
-   "src": "kontext"
+   "gen_s": 240.1,
+   "src": "kontext_from_ref"
   }
  },
  "verdict": "incompleto",
