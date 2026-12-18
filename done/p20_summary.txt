@@ -1,0 +1,7 @@
+fin: 2026-12-18T19:16:04Z
+elapsed_s: 3213
+smoke: ssim_last_vs_end=0.898 frames=9
+p20_seg1: gen_s=830.1 frames=85 ssim_last_vs_end=0.96 ssim_first_vs_last=0.578 face=0.544 ssim_last_vs_K0=0.577 err=None
+p20_seg2: gen_s=860.1 frames=85 ssim_last_vs_end=0.974 ssim_first_vs_last=0.453 face=0.634 ssim_last_vs_K0=0.502 err=None
+p20_seg3: gen_s=840.1 frames=85 ssim_last_vs_end=0.948 ssim_first_vs_last=0.472 face=0.638 ssim_last_vs_K0=0.948 err=None
+final: 16.0s frames=480 duration_ok=True ssim_final_last_vs_K0=0.983
