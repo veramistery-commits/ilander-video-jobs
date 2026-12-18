@@ -1,5 +1,5 @@
-fin: 2026-12-18T16:52:09Z
-elapsed_s: 317
+fin: 2026-12-18T17:39:21Z
+elapsed_s: 592
 verdict: incompleto
-K0: ssim=1.0 lap=366.2 (x1.0) ok=True []
-K1: ssim=-0.073 lap=545.0 (x1.49) ok=False ['deriva: ssim -0.073 < 0.60']
+K0: ssim_ref=0.12 lap=272.4 (x0.74) ok=True []
+K1: ssim_K0=0.587 lap=354.0 (x1.3) ok=False ['deriva de escena vs K0: ssim 0.587 < 0.65']
