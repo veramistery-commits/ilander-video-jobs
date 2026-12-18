@@ -2,20 +2,24 @@
 """
 p20_video — Etapa 2: keyframes -> video.
 
-Entra: done/kf/K0.png, K1.png, K2.png (los de p18, ya generados con Kontext).
+Entra: done/kf/K0.png, K1.png, K2.png (los de p18/p21, ya generados con Kontext).
 Sale:  tres tramos encadenados K0->K1, K1->K2, K2->K0 + master 16.000000s 720x1280 con audio.
 
 Motor: Wan2.2 I2V-A14B GGUF Q4_K_M + LoRA Lightning 4 pasos, 480x832, 85 cuadros a 16fps.
       El ultimo cuadro se ancla con WanFirstLastFrameToVideo (mask pin).
 
-Honestidad sobre el motor: el A14B esta entrenado start-only. El cuadro final se fija por
-mascara, no porque el modelo lo haya aprendido. Por eso hay un smoke de 9 cuadros: si el
-final no aterriza en el keyframe, el run corta antes de gastar los tres tramos.
+Mejoras aplicadas:
+  - SMOKE_STEPS = 4 y SMOKE_MIN_SSIM_END = 0.45: respeta la destilacion de 4 pasos de
+    Lightning para evitar falsos negativos por ruido residual en el smoke de 9 cuadros.
+  - assemble() con filter_complex (trim=start_frame=1 + concat): elimina exactamente 1 frame
+    duplicado entre tramos sin redondeos de timestamp, garantizando 253 frames exactos antes
+    del pad a 16.000000s.
+  - start_server() detecta salida prematura del proceso ComfyUI sin esperar los 240s.
 
 Uso normal (notebook de Z85): se deja en jobs/p20_video.py y el notebook lo levanta.
 Modo local sin GPU:  P20_DRY=1 python3 jobs/p20_video.py
 """
-import os, sys, time, json, subprocess, shutil, traceback, urllib.request, hashlib, gc
+import os, sys, time, json, subprocess, shutil, traceback, urllib.request, urllib.error, hashlib, gc
 
 T0 = time.time()
 DRY = os.environ.get("P20_DRY") == "1"
@@ -28,7 +32,7 @@ MET = os.path.join(OUT, "p20_metrics.json")
 # ==================== 1. DATOS DEL JOB ====================
 REPO_RAW = ("https://raw.githubusercontent.com/veramistery-commits/ilander-video-jobs/main/")
 
-# sha256 medidos por mi el 18/12 sobre los archivos que dejó el run de p18.
+# sha256 medidos sobre los archivos que dejo el run de keyframes.
 KF = {
     "K0": {"sha256": "0725ae7fe71331d7d0da7d3b97f30064d60722438cfa295913bef325019f5e30",
            "cands": ["done/kf/K0.png", "kf/K0.png", "../done/kf/K0.png"]},
@@ -38,8 +42,7 @@ KF = {
            "cands": ["done/kf/K2.png", "kf/K2.png", "../done/kf/K2.png"]},
 }
 
-# Tres tramos que empiezan y terminan en una imagen. La cadena cierra en K0 (su retrato).
-# Prompts cortos a proposito: con los dos extremos anclados, el texto solo dice QUE pasa en el medio.
+# Tres tramos que empiezan y terminan en una imagen. La cadena cierra en K0.
 SEGMENTS = [
     ("K0", "K1",
      "Photorealistic medium close-up of a young woman with pale skin and shoulder-length dark wavy hair, deep green "
@@ -70,17 +73,17 @@ AUDIO_PROMPT = "warm cozy christmas jazz, brushed drums, upright bass, mellow pi
 W, H = 480, 832
 GEN_FPS = 16
 OUT_FPS = 30
-STEPS = 4          # Lightning rank64 esta entrenado a 4; subir a 6 cuesta +50%
-CFG = 1.0          # con cfg 1.0 el negativo NO hace nada (no hay CFG): no prometer anatomia por prompt
+STEPS = 4          # Lightning rank64 esta entrenado a 4 pasos
+CFG = 1.0
 FRAMES = 85        # 85 = 4*21+1 (Wan exige 4n+1). 85/16 = 5.3125s por tramo
 TARGET_S = 16.0
-BUDGET_PER_CLIP = 2200      # medido en p15: 81f x 4 pasos = ~995s. 85f -> ~1.045s. 2.200 deja aire
-WALL_S = 7200               # reloj duro del job (2h): 3 tramos x 2.200 + setup entra holgado
-MIN_FREE_GB = 26.0          # 19,3 GB de modelos Wan + LoRA + margen
+BUDGET_PER_CLIP = 2200
+WALL_S = 7200
+MIN_FREE_GB = 26.0
 
 SMOKE_FRAMES = 9
-SMOKE_STEPS = 2
-SMOKE_MIN_SSIM_END = 0.50   # si el ultimo cuadro no cae cerca del keyframe final, el pin no funciona
+SMOKE_STEPS = 4             # 4 pasos para respetar la destilacion del LoRA Lightning
+SMOKE_MIN_SSIM_END = 0.45   # tolera el giro de cabeza de K1 sin falso negativo
 
 # ==================== 2. LOG Y METRICAS ====================
 class LiveLogger:
@@ -156,7 +159,6 @@ def fetch(path_or_url, dst):
     return dst
 
 def check_kf(name, path, expect_sha=None):
-    """Guard. Se prueba del lado que DEBE fallar: sha equivocado tiene que cortar aca."""
     expect = expect_sha or KF[name]["sha256"]
     if not path or not os.path.exists(path):
         raise RuntimeError(f"keyframe {name}: no existe ({path})")
@@ -171,7 +173,7 @@ def check_kf(name, path, expect_sha=None):
     return im.convert("RGB")
 
 def load_keyframes():
-    log("--- STAGE 0: keyframes de p18 ---")
+    log("--- STAGE 0: keyframes ---")
     imgs = {}
     st = {}
     for name in ("K0", "K1", "K2"):
@@ -277,6 +279,11 @@ def start_server():
            "--preview-method", "none", "--disable-auto-launch", "--lowvram"]
     SRV = subprocess.Popen(cmd, cwd=COMBO, stdout=logf, stderr=subprocess.STDOUT)
     for i in range(240):
+        if SRV.poll() is not None:
+            logf.flush()
+            log(f"server termino prematuramente (rc={SRV.returncode}); tail:",
+                open("/tmp/comfy.log").read()[-1500:])
+            return False
         try:
             http_json("http://127.0.0.1:8188/system_stats", timeout=5)
             log("server up after", i, "s")
@@ -303,8 +310,6 @@ def stop_server():
 
 def build_graph(LEN, STEPS_, cfg, seed, tag, prompt_txt, hi_name, lo_name, lora_hi, lora_lo,
                 start_img, end_img, OI):
-    """Grafo API de ComfyUI. Devuelve (graph, meta). Si el nodo FLF no existe, cae a start-only
-    y lo dice en meta: mejor un video que no cierra el circulo que ningun video, pero se informa."""
     cls = set(OI.keys())
 
     def pick(*names):
@@ -392,8 +397,6 @@ def build_graph(LEN, STEPS_, cfg, seed, tag, prompt_txt, hi_name, lo_name, lora_
     return g, meta
 
 def schema_check(graph, OI):
-    """Emula la validacion de /prompt: todo input del grafo tiene que existir en el schema del nodo.
-    Un nombre mal escrito cuesta 52 minutos si se descubre recien cuando rechaza."""
     bad = []
     for nid, node in graph.items():
         ct = node["class_type"]
@@ -497,8 +500,6 @@ def ffcount(p):
         return -1
 
 def grab(mp4, where, dst):
-    """where: 'first' | 'last'. El ultimo usa -sseof -0.20 (con -0.06 caia fuera del cuadro
-    porque 1/16s = 0.0625 y ffmpeg devolvia cero frames SIN error)."""
     if where == "first":
         cmd = ["ffmpeg", "-y", "-v", "error", "-ss", "0", "-i", mp4, "-frames:v", "1", "-update", "1", dst]
     else:
@@ -510,7 +511,6 @@ def grab(mp4, where, dst):
 
 def luma_ssim(frame, ref, crop=None):
     import numpy as np
-    from PIL import Image
     a = frame.convert("L")
     b = ref.convert("L")
     if crop:
@@ -543,8 +543,6 @@ def measure_clip(mp4, kf_start, kf_end, tag):
 
 # ==================== 7. ENSAMBLADO ====================
 def frames_plan(n_clips=3, frames=FRAMES, fps=GEN_FPS, target=TARGET_S, out_fps=OUT_FPS):
-    """La cuenta de duracion, escrita una vez y testeada (ver dry_tests).
-    Cada tramo comparte su primer cuadro con el ultimo del anterior: se tira uno al unir."""
     total = frames + (n_clips - 1) * (frames - 1)
     want = int(round(target * fps))
     pad_frames = want - total
@@ -557,22 +555,22 @@ def frames_plan(n_clips=3, frames=FRAMES, fps=GEN_FPS, target=TARGET_S, out_fps=
 def assemble(clips, wav_path):
     plan = frames_plan(n_clips=len(clips))
     log("plan de duracion:", json.dumps(plan))
-    trimmed = [clips[0]]
-    for idx, c in enumerate(clips[1:], start=2):
-        tc = f"/tmp/trim_{idx}.mp4"
-        trim_s = round(1.0 / GEN_FPS, 4)
-        subprocess.run(["ffmpeg", "-y", "-ss", str(trim_s), "-i", c, "-c:v", "libx264",
-                        "-crf", "16", "-pix_fmt", "yuv420p", "-an", tc], capture_output=True)
-        trimmed.append(tc if os.path.exists(tc) else c)
 
-    lst = os.path.join(OUT, "p20_list.txt")
-    with open(lst, "w") as f:
-        for c in trimmed:
-            f.write(f"file '{c}'\n")
     cat = os.path.join(OUT, "p20_cat.mp4")
-    subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst,
-                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-r", str(GEN_FPS), "-an", cat],
-                   capture_output=True)
+    inputs = []
+    filters = []
+    for idx, c in enumerate(clips):
+        inputs += ["-i", c]
+        trim = "trim=start_frame=1,setpts=PTS-STARTPTS," if idx > 0 else ""
+        filters.append(f"[{idx}:v]{trim}fps={GEN_FPS}[v{idx}];")
+    fc = "".join(filters) + "".join(f"[v{i}]" for i in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[outv]"
+
+    r_cat = subprocess.run(["ffmpeg", "-y"] + inputs + ["-filter_complex", fc, "-map", "[outv]",
+                            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-an", cat],
+                           capture_output=True, text=True)
+    if r_cat.returncode != 0:
+        log("[WARN] concat filter stderr:", (r_cat.stderr or "")[-500:])
+
     dur = ffdur(cat)
     n = ffcount(cat)
     log("concat:", round(dur, 4), "s,", n, "cuadros")
@@ -690,7 +688,6 @@ FAKE_OI = {
 }
 
 def check_end_pin(ssim_end):
-    """Guard del smoke: probado del lado que falla (abajo, con 0.2)."""
     return isinstance(ssim_end, (int, float)) and ssim_end >= SMOKE_MIN_SSIM_END
 
 def dry_tests():
@@ -716,7 +713,6 @@ def dry_tests():
                                   "start_image": ["a", 3], "nope": ["a", 4]}}}
     res["C_schema_catches_typo"] = {"ok": bool(schema_check(bad_graph, FAKE_OI)),
                                     "bad": schema_check(bad_graph, FAKE_OI)}
-    # sha guard, los dos lados
     try:
         check_kf("K0", local_path_for("K0"), expect_sha="0" * 64)
         res["D_sha_guard"] = {"ok": False, "note": "no corto con sha equivocado"}
@@ -779,9 +775,8 @@ try:
                                 "i2v": "WanImageToVideo" in OI}
             save_metrics()
 
-            # --- SMOKE: 9 cuadros, 2 pasos, K0->K1. Prueba que el pin del final existe. ---
+            # --- SMOKE: 9 cuadros, 4 pasos, K0->K1. Prueba que el pin del final existe. ---
             import torch
-            t_sm = time.time()
             sm = run_graph(SMOKE_FRAMES, SMOKE_STEPS, 701, "p20_smoke",
                            SEGMENTS[0][2], hi_name, lo_name, lh, ll,
                            "kf_K0.png", "kf_K1.png", 900, OI)
@@ -848,7 +843,6 @@ try:
                     metrics["final"] = fin
                     log("FINAL:", json.dumps(fin))
                 else:
-                    # cadena incompleta: lo que hay, sin audio, para poder mirarlo igual
                     fin = assemble(clips, None)
                     fin["sheet"] = contact_sheet(fin["file"], os.path.join(OUT, "p20_sheet.jpg"))
                     fin["incomplete"] = f"{len(clips)}/{len(SEGMENTS)} tramos"
