@@ -1,0 +1,21 @@
+{
+ "stages": {
+  "audit": {
+   "free_tmp_gb": 252.9,
+   "profile": {
+    "gpu": "Tesla T4",
+    "vram_gb": 15.64,
+    "is_t4": true,
+    "quant": "Q4_K_M",
+    "frames_per_act": 81,
+    "gen_fps": 16,
+    "out_fps": 30,
+    "steps": 4,
+    "budget_per_act": 2700,
+    "comfy_flags": [
+     "--lowvram"
+    ]
+   }
+  }
+ }
+}
