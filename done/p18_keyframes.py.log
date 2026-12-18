@@ -1,199 +1,27 @@
 [    0.0s] [BASE] no hay copia local; bajo del raw del repo
-[    0.5s] [BASE] sha ok (d47a440ed148), origen repo-raw
-[    0.7s] base horizontal: salto max 6.9 en linea 318 (mediana 3.6)
-[    0.7s] base vertical: salto max 9.5 en linea 368 (mediana 4.6)
-[    0.9s] base lista: (480, 832) gradiente 8.82 laplaciano 366.2 luma 97.3
-[    4.8s] --- STAGE A: ComfyUI + GGUF node ---
-[    4.8s] $ git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git ...
-[    7.3s] $ /usr/bin/python3 -m pip install -q ...
-[   36.9s] $ git clone --depth 1 https://github.com/city96/ComfyUI-GGUF.git ...
-[   37.7s] $ /usr/bin/python3 -m pip install -q ...
-[   40.0s] comfy tree ok
+[    0.4s] [BASE] sha ok (d47a440ed148), origen repo-raw
+[    0.6s] base horizontal: salto max 6.9 en linea 318 (mediana 3.6)
+[    0.6s] base vertical: salto max 9.5 en linea 368 (mediana 4.6)
+[    0.8s] base lista: (480, 832) gradiente 8.82 laplaciano 366.2 luma 97.3
+[    2.4s] --- STAGE A: ComfyUI + GGUF node ---
+[    2.4s] $ /usr/bin/python3 -m pip install -q ...
+[    4.0s] $ /usr/bin/python3 -m pip install -q ...
+[    5.3s] comfy tree ok
 /usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
   warnings.warn(
-[   40.4s] --- STAGE B: modelos de Kontext ---
-[   40.4s] libre en /tmp: 250.6 GB
+[    5.5s] --- STAGE B: modelos de Kontext ---
+[    5.5s] libre en /tmp: 238.3 GB
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   0%|          |  0.00B / 6.93GB            [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes:           |  0.00B            
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   0%|          | 31.7kB / 6.93GB            [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes:           | 16.5MB            
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes:           | 48.6MB, 1.59MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 1         | 78.2MB, 4.65MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 2         |  139MB, 7.44MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 2         |  205MB, 13.2MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   3%|2         |  201MB / 6.93GB, 3.05kB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 4         |  288MB, 23.5MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   4%|3         |  268MB / 6.93GB, 19.1MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 5         |  375MB, 29.9MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 6         |  458MB, 34.5MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 8         |  570MB, 46.7MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   6%|5         |  402MB / 6.93GB, 25.2MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 9         |  651MB, 51.6MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   7%|6         |  470MB / 6.93GB, 36.6MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #1        |  773MB, 62.9MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #2        |  859MB, 68.9MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  10%|9         |  671MB / 6.93GB, 42.5MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #4        | 1.01GB, 81.4MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  12%|#1        |  805MB / 6.93GB, 59.9MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #6        | 1.14GB, 93.5MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #8        | 1.28GB,  104MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  15%|#5        | 1.04GB / 6.93GB, 71.0MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##        | 1.44GB,  115MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  16%|#6        | 1.14GB / 6.93GB, 90.1MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##2       | 1.59GB,  126MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  19%|#9        | 1.34GB / 6.93GB, 97.4MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##4       | 1.71GB,  134MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##6       | 1.81GB,  143MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##8       | 1.98GB,  157MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##9       | 2.07GB,  164MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ###2      | 2.23GB,  176MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  24%|##3       | 1.64GB / 6.93GB,  114MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ###3      | 2.35GB,  181MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ###5      | 2.49GB,  190MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ###8      | 2.67GB,  208MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ####1     | 2.87GB,  219MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ####2     | 2.97GB,  227MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ####4     | 3.07GB,  234MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ####6     | 3.20GB,  241MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ####8     | 3.33GB,  250MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ####9     | 3.44GB,  259MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #####2    | 3.65GB,  273MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #####4    | 3.78GB,  280MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #####7    | 3.97GB,  293MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ######    | 4.17GB,  305MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ######2   | 4.31GB,  312MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ######4   | 4.44GB,  322MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ######7   | 4.69GB,  337MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ######9   | 4.82GB,  346MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  29%|##9       | 2.03GB / 6.93GB,  133MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #######3  | 5.07GB,  359MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #######5  | 5.21GB,  369MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #######7  | 5.35GB,  378MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #######9  | 5.49GB,  386MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ########1 | 5.63GB,  395MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ########3 | 5.77GB,  403MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ########5 | 5.93GB,  411MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ########8 | 6.14GB,  429MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  39%|###9      | 2.72GB / 6.93GB,  141MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #########1| 6.35GB,  434MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #########3| 6.50GB,  439MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #########5| 6.63GB,  448MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #########7| 6.77GB,  454MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #########9| 6.91GB,  466MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  48%|####8     | 3.35GB / 6.93GB,  188MB/s  [A
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  55%|#####4    | 3.81GB / 6.93GB,  200MB/s  [A
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  61%|######    | 4.20GB / 6.93GB,  230MB/s  [A
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  68%|######7   | 4.69GB / 6.93GB,  251MB/s  [A
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  75%|#######4  | 5.19GB / 6.93GB,  268MB/s  [A
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  82%|########1 | 5.67GB / 6.93GB,  264MB/s  [A
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  90%|########9 | 6.22GB / 6.93GB,  289MB/s  [A
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  97%|#########6| 6.70GB / 6.93GB,  296MB/s  [A
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file: 100%|##########| 6.93GB / 6.93GB,  296MB/s  [A
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##########| 6.91GB,  459MB/s  
-flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##########| 6.91GB,  459MB/s  
-
-flux1-kontext-dev-Q4_K_M.gguf: reconstructing file: 100%|##########| 6.93GB / 6.93GB,  309MB/s  
-[   61.2s] kontext flux1-kontext-dev-Q4_K_M.gguf 6.93 GB en 20.8 s
-
-
-clip_l.safetensors: reconstructing file:   0%|          |  0.00B /  246MB            [A
-clip_l.safetensors: downloading bytes:           |  0.00B            
-clip_l.safetensors: downloading bytes:           | 1.30MB            
-
-clip_l.safetensors: reconstructing file:   0%|          | 74.6kB /  246MB            [A
-clip_l.safetensors: downloading bytes: #9        | 48.4MB,  126kB/s  
-
-clip_l.safetensors: reconstructing file:  10%|#         | 25.1MB /  246MB, 7.22kB/s  [A
-clip_l.safetensors: downloading bytes: ####5     |  113MB, 4.69MB/s  
-clip_l.safetensors: downloading bytes: ######8   |  168MB, 10.8MB/s  
-
-clip_l.safetensors: reconstructing file:  27%|##7       | 66.9MB /  246MB, 2.42MB/s  [A
-clip_l.safetensors: downloading bytes: #########6|  237MB, 18.9MB/s  
-
-clip_l.safetensors: reconstructing file: 100%|##########|  246MB /  246MB, 6.39MB/s  [A
-clip_l.safetensors: downloading bytes: ##########|  246MB, 23.0MB/s  
-clip_l.safetensors: downloading bytes: ##########|  246MB, 23.0MB/s  
-
-clip_l.safetensors: reconstructing file: 100%|##########|  246MB /  246MB, 23.3MB/s  
-
-
-t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:   0%|          |  0.00B / 5.16GB            [A
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes:           |  0.00B            
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: 1         | 64.1MB            
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: 4         |  207MB, 6.21MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: 7         |  390MB, 19.9MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #1        |  591MB, 37.4MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #5        |  797MB, 56.3MB/s  
-
-t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:   1%|1         | 67.1MB / 5.16GB            [A
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #9        | 1.00GB, 88.4MB/s  
-
-t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:   5%|4         |  256MB / 5.16GB, 6.41MB/s  [A
-
-t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:  10%|#         |  527MB / 5.16GB, 24.2MB/s  [A
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ##3       | 1.20GB, 94.3MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ##7       | 1.42GB,  109MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ###1      | 1.63GB,  128MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ###5      | 1.85GB,  146MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ####      | 2.08GB,  165MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ####7     | 2.43GB,  200MB/s  
-
-t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:  20%|#9        | 1.02GB / 5.16GB, 49.4MB/s  [A
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #####3    | 2.77GB,  229MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #####7    | 2.97GB,  242MB/s  
-
-t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:  23%|##3       | 1.20GB / 5.16GB, 91.3MB/s  [A
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ######4   | 3.31GB,  271MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ######7   | 3.50GB,  284MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #######4  | 3.84GB,  312MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ########1 | 4.19GB,  337MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ########7 | 4.53GB,  362MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #########4| 4.86GB,  386MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #########9| 5.15GB,  408MB/s  
-
-t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:  55%|#####4    | 2.81GB / 5.16GB,  105MB/s  [A
-
-t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:  86%|########5 | 4.42GB / 5.16GB,  197MB/s  [A
-
-t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file: 100%|##########| 5.16GB / 5.16GB,  268MB/s  [A
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ##########| 5.15GB,  412MB/s  
-t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ##########| 5.15GB,  412MB/s  
-
-t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file: 100%|##########| 5.16GB / 5.16GB,  309MB/s  
+[    5.8s] kontext flux1-kontext-dev-Q4_K_M.gguf 6.93 GB en 0.3 s
 httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'https://huggingface.co/black-forest-labs/FLUX.1-schnell/resolve/main/ae.safetensors'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
 
 The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "/content/p18_keyframes.py", line 608, in <module>
+  File "/content/p18_keyframes.py", line 602, in <module>
     dl = stage_download()
-  File "/content/p18_keyframes.py", line 347, in stage_download
+  File "/content/p18_keyframes.py", line 341, in stage_download
     hf_hub_download(VAE_REPO, "ae.safetensors", local_dir=os.path.join(COMBO, "models", "vae"))
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
@@ -211,10 +39,10 @@ Traceback (most recent call last):
     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py", line 1953, in _raise_on_head_call_error
     raise head_call_error
-huggingface_hub.errors.GatedRepoError: 401 Client Error. (Request ID: Root=1-6b254d15-228e788753f5c89b6dda4023;e1378da4-7a58-41ab-a7e9-28da929087eb)
+huggingface_hub.errors.GatedRepoError: 401 Client Error. (Request ID: Root=1-6b254e26-5befb99e2554fe123e812b3e;284a55ec-8fa0-4f69-a6b7-f7c0da89a162)
 
 Cannot access gated repo for url https://huggingface.co/black-forest-labs/FLUX.1-schnell/resolve/main/ae.safetensors.
 Access to model black-forest-labs/FLUX.1-schnell is restricted. You must have access to it and be authenticated to access it. Please log in.
-[   78.6s] === FIN en 79 s ===
+[    6.5s] === FIN en 7 s ===
 
 --- STDERR ---
