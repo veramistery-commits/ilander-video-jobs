@@ -1,0 +1,90 @@
+[    0.0s] [BASE] no hay copia local; bajo del raw del repo
+[    0.4s] [BASE] sha ok (d47a440ed148), origen repo-raw
+[    0.6s] base horizontal: salto max 6.9 en linea 318 (mediana 3.6)
+[    0.6s] base vertical: salto max 9.5 en linea 368 (mediana 4.6)
+[    0.8s] base lista: (480, 832) gradiente 8.82 laplaciano 366.2 luma 97.3
+[    6.4s] --- STAGE A: ComfyUI + GGUF node ---
+[    6.4s] $ git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git ...
+[    9.2s] $ /usr/bin/python3 -m pip install -q ...
+[   53.9s] $ git clone --depth 1 https://github.com/city96/ComfyUI-GGUF.git ...
+[   54.7s] $ /usr/bin/python3 -m pip install -q ...
+[   56.7s] comfy tree ok
+[   57.1s] --- STAGE B: modelos de Kontext ---
+[   57.1s] libre en /tmp: 250.6 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   0%|          |  0.00B / 6.93GB            [Aflux1-kontext-dev-Q4_K_M.gguf: downloading bytes:           |  0.00B            flux1-kontext-dev-Q4_K_M.gguf: downloading bytes:           | 16.8MB            
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   0%|          | 31.7kB / 6.93GB            [Aflux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 2         |  150MB, 1.61MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 4         |  327MB, 14.3MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: 7         |  534MB, 31.0MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #         |  756MB, 50.3MB/s  
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   1%|1         | 75.5MB / 6.93GB, 3.02kB/s  [Aflux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #3        |  964MB, 70.8MB/s  
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   2%|1         |  134MB / 6.93GB, 7.11MB/s  [A
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:   4%|3         |  268MB / 6.93GB, 12.6MB/s  [Aflux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #8        | 1.30GB,  105MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##3       | 1.64GB,  134MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##8       | 1.98GB,  162MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ###3      | 2.31GB,  191MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ###5      | 2.48GB,  204MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ###8      | 2.66GB,  219MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ####      | 2.84GB,  233MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ####3     | 3.02GB,  247MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ####8     | 3.36GB,  274MB/s  
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  16%|#6        | 1.14GB / 6.93GB, 25.0MB/s  [Aflux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #####2    | 3.67GB,  300MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #####5    | 3.87GB,  310MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #####8    | 4.04GB,  325MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ######    | 4.22GB,  338MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ######3   | 4.40GB,  351MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ######6   | 4.58GB,  363MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ######8   | 4.76GB,  376MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #######3  | 5.09GB,  400MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #######8  | 5.43GB,  423MB/s  
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  25%|##5       | 1.76GB / 6.93GB,  101MB/s  [Aflux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ########  | 5.61GB,  434MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ########3 | 5.79GB,  446MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ########8 | 6.13GB,  469MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ######### | 6.30GB,  479MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #########5| 6.63GB,  501MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: #########9| 6.90GB,  519MB/s  
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  34%|###4      | 2.38GB / 6.93GB,  146MB/s  [A
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  44%|####3     | 3.05GB / 6.93GB,  168MB/s  [A
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  53%|#####2    | 3.64GB / 6.93GB,  211MB/s  [A
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  58%|#####7    | 3.99GB / 6.93GB,  213MB/s  [A
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  64%|######4   | 4.46GB / 6.93GB,  236MB/s  [A
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  70%|#######   | 4.87GB / 6.93GB,  263MB/s  [A
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  78%|#######8  | 5.43GB / 6.93GB,  278MB/s  [A
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  86%|########6 | 5.97GB / 6.93GB,  269MB/s  [A
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  93%|#########3| 6.45GB / 6.93GB,  301MB/s  [A
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file:  99%|#########9| 6.88GB / 6.93GB,  313MB/s  [Aflux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##########| 6.91GB,  517MB/s  flux1-kontext-dev-Q4_K_M.gguf: downloading bytes: ##########| 6.91GB,  517MB/s  
+flux1-kontext-dev-Q4_K_M.gguf: reconstructing file: 100%|##########| 6.93GB / 6.93GB,  319MB/s  
+[   77.2s] kontext flux1-kontext-dev-Q4_K_M.gguf 6.93 GB en 20.1 s
+
+clip_l.safetensors: reconstructing file:   0%|          |  0.00B /  246MB            [Aclip_l.safetensors: downloading bytes:           |  0.00B            
+clip_l.safetensors: reconstructing file:   0%|          | 74.6kB /  246MB            [Aclip_l.safetensors: downloading bytes: 1         | 3.09MB            clip_l.safetensors: downloading bytes: ##2       | 56.0MB,  300kB/s  clip_l.safetensors: downloading bytes: #####8    |  143MB, 5.42MB/s  
+clip_l.safetensors: reconstructing file:  27%|##7       | 66.9MB /  246MB, 7.24kB/s  [Aclip_l.safetensors: downloading bytes: ########5 |  212MB, 13.8MB/s  
+clip_l.safetensors: reconstructing file: 100%|##########|  246MB /  246MB, 6.44MB/s  [Aclip_l.safetensors: downloading bytes: ##########|  246MB, 23.1MB/s  clip_l.safetensors: downloading bytes: ##########|  246MB, 23.1MB/s  
+clip_l.safetensors: reconstructing file: 100%|##########|  246MB /  246MB, 23.4MB/s  
+
+t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:   0%|          |  0.00B / 5.16GB            [At5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes:           |  0.00B            t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: 1         | 79.0MB            t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: 4         |  228MB, 7.58MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: 7         |  406MB, 21.8MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #1        |  591MB, 38.6MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #5        |  780MB, 55.8MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #8        |  965MB, 73.3MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ##2       | 1.15GB, 90.1MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ##5       | 1.34GB,  106MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ##9       | 1.52GB,  123MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ###3      | 1.71GB,  140MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ###6      | 1.90GB,  156MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ####      | 2.08GB,  172MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ####4     | 2.28GB,  188MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ####7     | 2.47GB,  204MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #####1    | 2.65GB,  220MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #####8    | 3.03GB,  250MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ######2   | 3.22GB,  265MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ######9   | 3.59GB,  294MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #######3  | 3.78GB,  309MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #######6  | 3.96GB,  323MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ########  | 4.15GB,  337MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ########7 | 4.52GB,  365MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: #########3| 4.81GB,  390MB/s  
+t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:  19%|#9        | 1.00GB / 5.16GB            [A
+t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:  51%|#####     | 2.61GB / 5.16GB, 89.7MB/s  [A
+t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file:  81%|########  | 4.15GB / 5.16GB,  196MB/s  [A
+t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file: 100%|##########| 5.16GB / 5.16GB,  262MB/s  [At5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ##########| 4.90GB,  394MB/s  t5xxl_fp8_e4m3fn_scaled.safetensors: downloading bytes: ##########| 4.90GB,  394MB/s  
+t5xxl_fp8_e4m3fn_scaled.safetensors: reconstructing file: 100%|##########| 5.16GB / 5.16GB,  275MB/s  
+[   97.2s] [VAE] fallo Kijai/flux-fp8: 404 Client Error. (Request ID: Root=1-6b255a30-03013d1541f664026f9d2852;b19f061d-2a8e-4665-a811-08f2d93198fe)
+
+Entry Not Found for url: https://huggingface.co/Kijai/flux-fp8/resolve/main/ae.safetensors.
+
+split_files/vae/ae.safetensors: reconstructing file:   0%|          |  0.00B /  335MB            [Asplit_files/vae/ae.safetensors: downloading bytes:           |  0.00B            split_files/vae/ae.safetensors: downloading bytes: #3        | 44.6MB            split_files/vae/ae.safetensors: downloading bytes: ###       |  104MB, 4.33MB/s  split_files/vae/ae.safetensors: downloading bytes: #####2    |  178MB, 10.0MB/s  split_files/vae/ae.safetensors: downloading bytes: #######4  |  249MB, 17.0MB/s  
+split_files/vae/ae.safetensors: reconstructing file:  20%|##        | 67.1MB /  335MB            [A
+split_files/vae/ae.safetensors: reconstructing file:  60%|######    |  201MB /  335MB, 6.44MB/s  [Asplit_files/vae/ae.safetensors: downloading bytes: #########2|  312MB, 27.7MB/s  
+split_files/vae/ae.safetensors: reconstructing file: 100%|##########|  335MB /  335MB, 19.2MB/s  [Asplit_files/vae/ae.safetensors: downloading bytes: ##########|  319MB, 29.2MB/s  split_files/vae/ae.safetensors: downloading bytes: ##########|  319MB, 29.2MB/s  
+split_files/vae/ae.safetensors: reconstructing file: 100%|##########|  335MB /  335MB, 31.2MB/s  
+[  100.4s] text encoders + vae listos en 23.2 s
+[  100.8s] GPU: Tesla T4 15.64 GB flags ['--normalvram']
+[  101.2s] base para Kontext: /tmp/ComfyUI/input/kf_base.png (704, 1216)
+[  101.2s] --- STAGE C: ComfyUI ---
+[  341.4s] server no arranco; cola del log: d]
+               [--disable-dynamic-vram] [--enable-dynamic-vram] [--fast-disk]
+               [--disable-fast-disk] [--disable-cuda-graphs]
+               [--disable-comfy-compiler] [--assert-graph-breaks]
+               [--force-non-blocking]
+               [--default-hashing-function {md5,sha1,sha256,sha512}]
+               [--disable-smart-memory] [--deterministic] [--fast [FAST ...]]
+               [--debug-hang] [--disable-pinned-memory] [--mmap-torch-files]
+               [--disable-mmap] [--dont-print-server] [--disable-product-tips]
+               [--quick-test-for-ci] [--windows-standalone-build]
+               [--disable-metadata] [--disable-all-custom-nodes]
+               [--whitelist-custom-nodes WHITELIST_CUSTOM_NODES [WHITELIST_CUSTOM_NODES ...]]
+               [--disabled-nodes-config PATH] [--disable-partner-nodes]
+               [--offline] [--disable-api-nodes] [--multi-user]
+               [--verbose [LEVEL FILE ...]] [--log-stdout]
+               [--front-end-version FRONT_END_VERSION]
+               [--front-end-root FRONT_END_ROOT]
+               [--user-directory USER_DIRECTORY]
+               [--models-directory MODELS_DIRECTORY]
+               [--enable-compress-response-body]
+               [--comfy-api-base COMFY_API_BASE] [--database-url DATABASE_URL]
+               [--enable-assets] [--disable-assets] [--enable-asset-hashing]
+               [--feature-flag KEY[=VALUE]] [--list-feature-flags]
+main.py: error: unrecognized arguments: --normalvram
+
+Traceback (most recent call last):
+  File "/content/p19_keyframe.py", line 642, in <module>
+    raise RuntimeError("ComfyUI no arranco")
+RuntimeError: ComfyUI no arranco
+[  341.4s] === FIN en 341 s ===
