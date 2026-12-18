@@ -16,6 +16,114 @@
      "--lowvram"
     ]
    }
+  },
+  "setup": {
+   "ok": true
+  },
+  "download": {
+   "quant": "Q4_K_M",
+   "free_tmp_gb": 250.6,
+   "gguf_high": "Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",
+   "gguf_low": "Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf",
+   "gguf_gb": 19.3,
+   "te_gb": 6.74,
+   "vae_gb": 0.25,
+   "dl_te_vae_s": 22.3,
+   "lora_s": 12.3
+  },
+  "p16_act1": {
+   "gen_s": 970.2,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/p16_act1_00001_.mp4"
+   ],
+   "measure": {
+    "duration": 5.062,
+    "mb": 0.85,
+    "ssim_still_first": 1.0,
+    "size": [
+     480,
+     832
+    ],
+    "ssim_still_mid": 0.718,
+    "ssim_still_last": 0.645
+   }
+  },
+  "p16_act2": {
+   "gen_s": 930.2,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/p16_act2_00001_.mp4"
+   ],
+   "measure": {
+    "duration": 5.062,
+    "mb": 0.84,
+    "ssim_still_first": 0.689,
+    "size": [
+     480,
+     832
+    ],
+    "ssim_still_mid": 0.71,
+    "ssim_still_last": 0.698
+   }
+  },
+  "p16_act3": {
+   "gen_s": 890.2,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/p16_act3_00001_.mp4"
+   ],
+   "measure": {
+    "duration": 5.062,
+    "mb": 0.66,
+    "ssim_still_first": 0.702,
+    "size": [
+     480,
+     832
+    ],
+    "ssim_still_mid": 0.713,
+    "ssim_still_last": 0.672
+   }
+  },
+  "audio": {
+   "load_s": 40.5,
+   "gen_s": 49.7,
+   "sample_rate": 32000,
+   "seconds": 16.44,
+   "path": "/content/out/p16_audio.wav"
+  }
+ },
+ "seed_sha256": "f379c0ea2b7f62fcd6ea3995a381d6711d04d69b57a3d61e0cee4da393175074",
+ "seed": {
+  "src": "repo-raw",
+  "size": [
+   480,
+   832
+  ]
+ },
+ "chain": {
+  "clips": [
+   "/content/out/p16_act1.mp4",
+   "/content/out/p16_act2.mp4",
+   "/content/out/p16_act3.mp4"
+  ],
+  "gen_s": 2795
+ },
+ "final": {
+  "file": "/content/out/p16_720.mp4",
+  "duration_s": 16.0,
+  "mb": 4.44,
+  "sheet": "/content/out/p16_sheet.jpg",
+  "ssim_final": {
+   "duration": 16.0,
+   "mb": 4.44,
+   "ssim_still_first": 0.982,
+   "size": [
+    720,
+    1280
+   ],
+   "ssim_still_mid": 0.712,
+   "ssim_still_last": 0.632
   }
  }
 }
