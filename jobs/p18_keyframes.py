@@ -8,23 +8,17 @@ T0 = time.time()
 # ============================================================================
 # p18 - ETAPA 1: keyframes desde la imagen base, con FLUX.1 Kontext (GGUF)
 # ----------------------------------------------------------------------------
-# La base no se toca. Kontext la usa como referencia y devuelve copias con un
-# cambio minimo de pose. Cada keyframe sale DE LA BASE, nunca del keyframe
-# anterior, evitando acumulacion de deriva.
-# Etapa 2 (otro script) anima entre pares con WanFirstLastFrameToVideo.
-#
-# DRY RUN (sin GPU, sin modelos): KF_DRYRUN=1 pasa; KF_DRYRUN=2 mete costura
-# y desenfoque; KF_DRYRUN=3 desenfoque; KF_DRYRUN=4 deriva.
+# Salida plana en OUT (/content/out) sin subcarpetas para compatibilidad
+# directa con runners que iteran os.listdir("/content/out").
 # ============================================================================
 
 OUT = os.environ.get("P18_OUT") or ("/content/out" if os.path.isdir("/content") else "/kaggle/working")
-KFDIR = os.path.join(OUT, "kf")
+KFDIR = OUT  # Salida plana: evita IsADirectoryError en runners con os.listdir(OUT)
 COMBO = "/tmp/ComfyUI"
 MET = os.path.join(OUT, "p18_metrics.json")
 MANIFEST = os.path.join(OUT, "kf_manifest.json")
 
 os.makedirs(OUT, exist_ok=True)
-os.makedirs(KFDIR, exist_ok=True)
 
 DRY = int(os.environ.get("KF_DRYRUN", "0") or 0)
 NSTEPS = int(os.environ.get("KF_STEPS", "20"))
@@ -614,8 +608,6 @@ try:
         vram = round(torch.cuda.mem_get_info(0)[1] / 1e9, 2) if torch.cuda.is_available() else 0.0
         is_t4 = ("T4" in gpu) or (0 < vram <= 16.5)
 
-        # Con Q4_K_M (~6.8 GB) + T5 en CPU, el UNet cabe completo en los 16 GB de la T4:
-        # --normalvram evita descargar el modelo a RAM en cada paso y acelera ~2x.
         flags = ["--normalvram"]
         log("GPU:", gpu, vram, "GB", "flags", flags)
 
@@ -658,8 +650,6 @@ try:
                 p = os.path.join(KFDIR, f"{kid}.png")
                 shutil.copy(res["files"][0], p)
                 img = Image.open(p).convert("RGB")
-                # Ya tiene el aspect ratio exacto del video (704x1216 -> 480x832),
-                # redimensionamos directo sin volver a recortar para no mover el encuadre.
                 img = img.resize((W_VID, H_VID), Image.LANCZOS)
                 img.save(p)
                 made[kid] = p
@@ -686,25 +676,25 @@ try:
 
     # ---------------------------- 8. GRILLA + MANIFIESTO ----------------------
     cells = [(k, Image.open(made[k]).convert("RGB")) for k in ("K0", "K1", "K2") if k in made]
-    grid = make_grid(cells, os.path.join(OUT, "kf_grid.jpg"))
+    grid_path = make_grid(cells, os.path.join(OUT, "kf_grid.jpg"))
 
     kf_ok = all(metrics["kf"].get(k, {}).get("ok") for k in ("K1", "K2"))
     complete = all(k in made for k in ("K0", "K1", "K2"))
     verdict = "ok" if (complete and kf_ok) else ("incompleto" if not complete else "deriva")
 
     manifest = {
-        "base": "kf/K0.png",
+        "base": "K0.png",
         "size": [W_VID, H_VID],
         "gen_fps": GEN_FPS,
         "frames_per_clip": FRAMES_PER_CLIP,
         "clips": [],
         "kf": {k: {kk: vv for kk, vv in v.items() if kk != "seam"} for k, v in metrics["kf"].items()},
         "verdict": verdict,
-        "grid": grid,
+        "grid": os.path.basename(grid_path) if grid_path else None,
     }
     if complete:
         manifest["clips"] = [
-            {"start": f"kf/{a}.png", "end": f"kf/{b}.png", "seconds": round(FRAMES_PER_CLIP / GEN_FPS, 4)}
+            {"start": f"{a}.png", "end": f"{b}.png", "seconds": round(FRAMES_PER_CLIP / GEN_FPS, 4)}
             for a, b in CLIPS
         ]
     with open(MANIFEST, "w", encoding="utf-8") as f:
