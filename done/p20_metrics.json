@@ -1,0 +1,191 @@
+{
+ "stages": {
+  "setup": {
+   "ok": true
+  },
+  "download": {
+   "quant": "Q4_K_M",
+   "free_tmp_gb": 250.6,
+   "gguf_high": "Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",
+   "gguf_low": "Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf",
+   "gguf_gb": 19.3,
+   "te_gb": 6.74,
+   "vae_gb": 0.25,
+   "dl_te_vae_s": 43.0,
+   "lora_s": 26.2
+  },
+  "p20_seg1": {
+   "gen_s": 830.1,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/p20_seg1_00001_.mp4"
+   ],
+   "meta": {
+    "cond_node": "WanFirstLastFrameToVideo",
+    "end_wired": true,
+    "frames": 85,
+    "steps": 4
+   },
+   "measure": {
+    "duration": 5.3125,
+    "frames": 85,
+    "mb": 1.4,
+    "size": [
+     480,
+     832
+    ],
+    "ssim_first_vs_start": 1.0,
+    "ssim_last_vs_end": 0.96,
+    "ssim_first_vs_last": 0.578,
+    "ssim_face_first_vs_last": 0.544,
+    "ssim_last_vs_K0": 0.577
+   }
+  },
+  "p20_seg2": {
+   "gen_s": 860.1,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/p20_seg2_00001_.mp4"
+   ],
+   "meta": {
+    "cond_node": "WanFirstLastFrameToVideo",
+    "end_wired": true,
+    "frames": 85,
+    "steps": 4
+   },
+   "measure": {
+    "duration": 5.3125,
+    "frames": 85,
+    "mb": 1.29,
+    "size": [
+     480,
+     832
+    ],
+    "ssim_first_vs_start": 1.0,
+    "ssim_last_vs_end": 0.974,
+    "ssim_first_vs_last": 0.453,
+    "ssim_face_first_vs_last": 0.634,
+    "ssim_last_vs_K0": 0.502
+   }
+  },
+  "p20_seg3": {
+   "gen_s": 840.1,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/p20_seg3_00001_.mp4"
+   ],
+   "meta": {
+    "cond_node": "WanFirstLastFrameToVideo",
+    "end_wired": true,
+    "frames": 85,
+    "steps": 4
+   },
+   "measure": {
+    "duration": 5.3125,
+    "frames": 85,
+    "mb": 1.25,
+    "size": [
+     480,
+     832
+    ],
+    "ssim_first_vs_start": 1.0,
+    "ssim_last_vs_end": 0.948,
+    "ssim_first_vs_last": 0.472,
+    "ssim_face_first_vs_last": 0.638,
+    "ssim_last_vs_K0": 0.948
+   }
+  },
+  "audio": {
+   "load_s": 43.5,
+   "gen_s": 48.5,
+   "sample_rate": 32000,
+   "seconds": 16.44,
+   "path": "/content/out/p20_audio.wav"
+  }
+ },
+ "kf": {
+  "K0": {
+   "src": "raw",
+   "sha256": "0725ae7fe71331d7d0da7d3b97f30064d60722438cfa295913bef325019f5e30",
+   "size": [
+    480,
+    832
+   ]
+  },
+  "K1": {
+   "src": "raw",
+   "sha256": "fdd5ba1dd82dd454d88ae8be96797882c417267c2bdf0312017b0ecd9b89da67",
+   "size": [
+    480,
+    832
+   ]
+  },
+  "K2": {
+   "src": "raw",
+   "sha256": "ccedf8495318384166f21c7348fd52bf146e01f7dc2f46ae850d4182727692b0",
+   "size": [
+    480,
+    832
+   ]
+  }
+ },
+ "nodes": {
+  "flf": true,
+  "i2v": true
+ },
+ "smoke": {
+  "gen_s": 120.0,
+  "status": "success",
+  "files": [
+   "/tmp/ComfyUI/output/p20_smoke_00001_.mp4"
+  ],
+  "meta": {
+   "cond_node": "WanFirstLastFrameToVideo",
+   "end_wired": true,
+   "frames": 9,
+   "steps": 4
+  },
+  "measure": {
+   "duration": 0.5625,
+   "frames": 9,
+   "mb": 0.18,
+   "size": [
+    480,
+    832
+   ],
+   "ssim_first_vs_start": 1.0,
+   "ssim_last_vs_end": 0.898,
+   "ssim_first_vs_last": 0.586,
+   "ssim_face_first_vs_last": 0.551,
+   "ssim_last_vs_K0": 0.584
+  }
+ },
+ "chain": {
+  "clips": [
+   "/content/out/p20_seg1.mp4",
+   "/content/out/p20_seg2.mp4",
+   "/content/out/p20_seg3.mp4"
+  ]
+ },
+ "final": {
+  "file": "/content/out/p20_720.mp4",
+  "duration_s": 16.0,
+  "frames": 480,
+  "mb": 6.82,
+  "duration_ok": true,
+  "plan": {
+   "frames_per_clip": 85,
+   "clips": 3,
+   "frames_after_concat": 253,
+   "target_frames": 256,
+   "pad_frames": 3,
+   "pad_s": 0.1875,
+   "concat_s": 15.8125,
+   "target_s": 16.0,
+   "out_frames": 480,
+   "ok": true
+  },
+  "sheet": "/content/out/p20_sheet.jpg",
+  "ssim_final_last_vs_K0": 0.983
+ }
+}
