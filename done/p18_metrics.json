@@ -1,5 +1,23 @@
 {
- "stages": {},
+ "stages": {
+  "download": {
+   "quant": "Q4_K_M",
+   "unet": "flux1-kontext-dev-Q4_K_M.gguf",
+   "unet_gb": 6.93,
+   "clip_l": "clip_l.safetensors",
+   "t5": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+   "te_s": 15.7,
+   "vae": "ae.safetensors",
+   "vae_s": 2.3
+  },
+  "K1": {
+   "gen_s": 220.1,
+   "status": "success",
+   "files": [
+    "/tmp/ComfyUI/output/kf_K1_00001_.png"
+   ]
+  }
+ },
  "kf": {
   "K0": {
    "size": [
@@ -12,6 +30,40 @@
    "sharp_grad": 8.82,
    "sharp_lap": 366.2,
    "src": "base"
+  },
+  "K1": {
+   "size": [
+    480,
+    832
+   ],
+   "ssim_base": -0.073,
+   "sharp_grad": 9.33,
+   "sharp_lap": 545.0,
+   "lap_ratio": 1.49,
+   "luma": 43.0,
+   "seam": [
+    {
+     "eje": "horizontal",
+     "linea": 469,
+     "salto": 7.5,
+     "mediana": 2.8,
+     "ratio": 2.7
+    },
+    {
+     "eje": "vertical",
+     "linea": 283,
+     "salto": 15.1,
+     "mediana": 3.1,
+     "ratio": 4.8
+    }
+   ],
+   "flags": [
+    "deriva: ssim -0.073 < 0.60"
+   ],
+   "notes": [],
+   "ok": false,
+   "gen_s": 220.1,
+   "src": "kontext"
   }
  },
  "base": {
@@ -42,6 +94,5 @@
   "sharp_lap": 366.2,
   "luma": 97.3
  },
- "fatal": "nsors\", local_dir=os.path.join(COMBO, \"models\", \"vae\"))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py\", line 89, in _inner_fn\n    return fn(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_http.py\", line 266, in _inner\n    return fn(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1026, in hf_hub_download\n    return _hf_hub_download_to_local_dir(\n        # Destination\n    ...<16 lines>...\n        dry_run=dry_run,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1421, in _hf_hub_download_to_local_dir\n    _raise_on_head_call_error(head_call_error, force_download, local_files_only)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1953, in _raise_on_head_call_error\n    raise head_call_error\nhuggingface_hub.errors.GatedRepoError: 401 Client Error. (Request ID: Root=1-6b25610b-280eaaaa5857826666f3fbe5;29b62285-5bc3-40d7-a1ec-16cc97101a5e)\n\nCannot access gated repo for url https://huggingface.co/black-forest-labs/FLUX.1-schnell/resolve/main/ae.safetensors.\nAccess to model black-forest-labs/FLUX.1-schnell is restricted. You must have access to it and be authenticated to access it. Please log in.\n",
- "verdict": "error"
+ "verdict": "incompleto"
 }
