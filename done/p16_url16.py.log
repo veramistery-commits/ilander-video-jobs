@@ -1,0 +1,9 @@
+[    4.2s] === p15: 16s 3-act chained video + audio, Wan2.2 I2V-A14B GGUF ===
+[    4.2s] free GB / 252.9
+[    4.2s] free GB /tmp 252.9
+[    4.2s] free GB /content/out 252.9
+[    4.5s] GPU PROFILE: {"gpu": "Tesla T4", "vram_gb": 15.64, "is_t4": true, "quant": "Q4_K_M", "frames_per_act": 81, "gen_fps": 16, "out_fps": 30, "steps": 4, "budget_per_act": 2700, "comfy_flags": ["--lowvram"]}
+[    4.5s] === DONE in 5 s ===
+[SEED] STILL_URL vacia. Pega arriba el link de Drive del archivo semilla (compartido como 'cualquiera con el enlace') y volve a correr.
+
+--- STDERR ---
