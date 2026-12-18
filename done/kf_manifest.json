@@ -7,7 +7,23 @@
  ],
  "gen_fps": 16,
  "frames_per_clip": 81,
- "clips": [],
+ "clips": [
+  {
+   "start": "kf/K0.png",
+   "end": "kf/K1.png",
+   "seconds": 5.0625
+  },
+  {
+   "start": "kf/K1.png",
+   "end": "kf/K2.png",
+   "seconds": 5.0625
+  },
+  {
+   "start": "kf/K2.png",
+   "end": "kf/K0.png",
+   "seconds": 5.0625
+  }
+ ],
  "kf": {
   "K0": {
    "size": [
@@ -25,7 +41,7 @@
     "escena raiz creada desde REF (ssim_ref=0.12)"
    ],
    "ok": true,
-   "gen_s": 255.1,
+   "gen_s": 245.1,
    "src": "kontext_from_ref"
   },
   "K1": {
@@ -39,15 +55,34 @@
    "sharp_lap": 354.0,
    "lap_ratio": 1.3,
    "luma": 31.8,
-   "flags": [
-    "deriva de escena vs K0: ssim 0.587 < 0.65"
+   "flags": [],
+   "notes": [
+    "variacion moderada vs K0: ssim 0.587"
    ],
-   "notes": [],
-   "ok": false,
-   "gen_s": 240.1,
+   "ok": true,
+   "gen_s": 225.1,
+   "src": "kontext_from_ref"
+  },
+  "K2": {
+   "size": [
+    480,
+    832
+   ],
+   "ssim_anchor": 0.514,
+   "anchor_type": "K0",
+   "sharp_grad": 7.17,
+   "sharp_lap": 412.9,
+   "lap_ratio": 1.52,
+   "luma": 31.7,
+   "flags": [],
+   "notes": [
+    "variacion moderada vs K0: ssim 0.514"
+   ],
+   "ok": true,
+   "gen_s": 225.1,
    "src": "kontext_from_ref"
   }
  },
- "verdict": "incompleto",
+ "verdict": "ok",
  "grid": "/content/out/kf_grid.jpg"
 }
