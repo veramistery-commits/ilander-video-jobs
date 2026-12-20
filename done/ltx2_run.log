@@ -1,16 +1,23 @@
-=== LTX2 PROBE start 2026-12-20T18:16:56Z dry= False ===
+=== LTX2 PROBE start 2026-12-20T18:32:35Z dry= False ===
 ENV {"gpus": [{"name": "NVIDIA A100-SXM4-40GB", "vram_gb": 40.0, "cc": 8.0}], "free_gb": 252.9, "total_gb": 253.1, "sys": "total        used        free      shared  buff/cache   available\nMem:              83           1          79           0           3          81\nPython 3.13.18\nFilesystem      Size  Used Avail Use% Mounted on\noverlay         236G   86M  236G   1% /\noverlay         236G   86M  236G   1% /"}
 plan ampere-fp8-cast · libre 252.9 GB · modelos piden 80.3 GB (el install va aparte)
+ASSET fetched assets/base_portrait.png 1483190 bytes -> /content/ltx2/assets_dl/base_portrait.png
+ASSET fetched done/kf/K0.png 487519 bytes -> /content/ltx2/assets_dl/K0.png
+ASSET fetched done/kf/K1.png 482794 bytes -> /content/ltx2/assets_dl/K1.png
+ASSET fetched done/kf/K2.png 451544 bytes -> /content/ltx2/assets_dl/K2.png
 $ git clone --depth 1 https://github.com/Lightricks/LTX-2.git /content/ltx2/LTX-2
   ok (0.9s)
 $ python3 -m pip install -q uv
-  ok (7.3s)
+  ok (3.5s)
 $ uv sync --frozen
   rc=1 (0.0s) stderr tail:
 error: Unable to find lockfile at `uv.lock`, but `--frozen` was provided. To create a lockfile, run `uv lock` or `uv sync` without the flag.
 
 $ python3 -m pip install -q -e packages/ltx-core -e packages/ltx-pipelines
-  ok (25.7s)
+  ok (23.0s)
 disco ok: 252.5 GB libres, 80.3 GB de modelos
 descargando ['ltx-2-19b-distilled-fp8.safetensors', 'ltx-2-spatial-upscaler-x2-1.0.safetensors', 'text_encoder/model-*.safetensors', 'text_encoder/*.json', 'tokenizer/*']
-fetch {"s": 215, "ckpt_gb": 27.08, "gemma_files": 11, "ok": true, "free_after_gb": 175.6}
+fetch {"s": 271, "ckpt_gb": 27.08, "gemma_files": 11, "ok": true, "free_after_gb": 175.6}
+$ /usr/bin/python3 -m ltx_pipelines.distilled --distilled-checkpoint-path /content/ltx2/models/ltx-2-19b-distilled-fp8.safetensors --gemma-root /content/ltx2/models/text_encoder --spatial-upsampler-path /content/ltx2/models/ltx-2-spatial-upscaler-x2-1.0.safetensors --quantization fp8-cast --offload cpu --prompt Photorealistic vertical medium close-up of a young woman with pale skin and shoulder-length dark wavy hair, wearing a deep green military wool coat with brass buttons over a cream high-coll
+  ok (397.6s)
+smoke 397.6s -> 44.2s/cuadro -> 385 cuadros ≈ 283.5 min
