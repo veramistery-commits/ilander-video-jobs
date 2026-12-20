@@ -472,7 +472,13 @@ def main():
 
     # --- A: deriva sola, 16s, sin ancla final ---
     a_out = os.path.join(OUT, "ltx2_A.mp4")
-    ra, erra = gen("A", a_out, LONG_FRAMES, PROBE_W, PROBE_H, [(base, 0, 1.0)], True, paths)
+    # sin chunked primero: UNA ventana de 385 cuadros es la prueba literal de "cuanto aguanta".
+    # Solo si falla (OOM) se repite en ventanas de 97 con 25 de solape.
+    ra, erra = gen("A", a_out, LONG_FRAMES, PROBE_W, PROBE_H, [(base, 0, 1.0)], False, paths)
+    if not ra["ok"]:
+        metrics["stages"]["run_A_unwindowed_fail"] = {"rc": ra["rc"], "gen_s": ra["gen_s"], "stderr_tail": erra[-800:]}
+        ra, erra = gen("A", a_out, LONG_FRAMES, PROBE_W, PROBE_H, [(base, 0, 1.0)], True, paths)
+        ra["retry_chunked"] = True
     metrics["stages"]["run_A"] = ra
     if ra["ok"]:
         metrics["stages"]["run_A"]["measure"] = measure(a_out, base, "A_movimiento")
@@ -482,8 +488,12 @@ def main():
     # --- B: la idea de Z85, anclas cada 5s en una linea continua ---
     if ra["ok"] and kf.get("K0") and kf.get("K1") and kf.get("K2"):
         b_out = os.path.join(OUT, "ltx2_B.mp4")
-        rb, errb = gen("B", b_out, LONG_FRAMES, PROBE_W, PROBE_H,
-                       [(kf["K0"], 0, 1.0), (kf["K1"], 120, 0.7), (kf["K2"], 240, 0.7)], True, paths)
+        b_imgs = [(kf["K0"], 0, 1.0), (kf["K1"], 120, 0.7), (kf["K2"], 240, 0.7)]
+        rb, errb = gen("B", b_out, LONG_FRAMES, PROBE_W, PROBE_H, b_imgs, False, paths)
+        if not rb["ok"]:
+            metrics["stages"]["run_B_unwindowed_fail"] = {"rc": rb["rc"], "stderr_tail": errb[-800:]}
+            rb, errb = gen("B", b_out, LONG_FRAMES, PROBE_W, PROBE_H, b_imgs, True, paths)
+            rb["retry_chunked"] = True
         metrics["stages"]["run_B"] = rb
         if rb["ok"]:
             metrics["stages"]["run_B"]["measure"] = measure(b_out, kf["K0"], "B_anclado")
