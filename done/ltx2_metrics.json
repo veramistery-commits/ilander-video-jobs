@@ -1,6 +1,22 @@
 {
- "t0": "2026-12-20T18:32:35Z",
+ "t0": "2026-12-20T18:56:43Z",
  "dry": false,
+ "env_cfg": {
+  "ladder": [
+   9
+  ],
+  "target_frames": 289,
+  "chunk": [
+   97,
+   25
+  ],
+  "deadline_min": 150.0,
+  "res": [
+   512,
+   896
+  ],
+  "seed": 10
+ },
  "stages": {
   "env": {
    "gpus": [
@@ -18,10 +34,13 @@
    "clone_rc": 0,
    "commit": "c3a7efb18256cba2d76cc32f5b47811d7c9ad642 2026-11-24",
    "uv_sync_rc": 1,
-   "uv_sync_s": 0.0,
    "pip_rc": 0,
-   "pip_s": 23.0,
+   "pip_s": 23.5,
    "free_after_install_gb": 252.4
+  },
+  "pkg_check": {
+   "ok": true,
+   "detail": "{\"DistilledPipeline\": 1, \"args\": 1, \"encode\": 1, \"types\": 1, \"offload\": [\"none\", \"cpu\", \"disk\"]}"
   },
   "disk_gate": {
    "freed_gb": 0.1,
@@ -29,68 +48,17 @@
    "need_gb": 80.3
   },
   "fetch": {
-   "s": 271,
+   "s": 267,
    "ckpt_gb": 27.08,
    "gemma_files": 11,
    "ok": true,
    "free_after_gb": 175.6
   },
-  "smoke": {
-   "gen_s": 397.6,
-   "ok": true,
-   "rc": 0,
-   "measure": {
-    "label": "smoke",
-    "media": {
-     "duration_s": 0.375,
-     "frames": 9,
-     "fps": "24/1",
-     "w": 512,
-     "h": 896,
-     "vcodec": "h264",
-     "audio": true,
-     "acodec": "aac",
-     "ar": "24000"
-    },
-    "n_gray": 9,
-    "dup_frames": 8,
-    "dup_ratio": 1.0,
-    "motion_mean": 0.036,
-    "motion_by_third": [
-     0.07,
-     0.033,
-     0.015
-    ],
-    "ssim_first_last": 0.999,
-    "ssim_face_first_last": 0.999,
-    "luma_first": 95.4,
-    "luma_last": 95.5,
-    "top_jumps": [
-     {
-      "i": 1,
-      "d": 0.12
-     },
-     {
-      "i": 4,
-      "d": 0.04
-     },
-     {
-      "i": 5,
-      "d": 0.03
-     }
-    ],
-    "audio": {
-     "present": true,
-     "rms": 0.01151,
-     "peak": 0.0453,
-     "silent_ratio": 0.0
-    },
-    "ssim_still_first": 0.873,
-    "ssim_still_last": 0.872,
-    "ssim_face_still_last": 0.877
-   },
-   "s_per_frame": 44.18,
-   "proj_min_long": 283.5
+  "load": {
+   "ok": false,
+   "err": "ModuleNotFoundError",
+   "msg": "No module named 'ltx_pipelines'",
+   "tb": "Traceback (most recent call last):\n  File \"/content/ltx2_run.py\", line 610, in main\n    pipe, args, t_load, _params = build_pipeline(ck, gem, ups, plan)\n                                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/content/ltx2_run.py\", line 404, in build_pipeline\n    from ltx_pipelines.distilled import DistilledPipeline\nModuleNotFoundError: No module named 'ltx_pipelines'\n"
   }
  },
  "plan": {
@@ -115,5 +83,5 @@
    "K2": "/content/ltx2/assets_dl/K2.png"
   }
  },
- "verdict": "proyeccion 283.5 min para 385 cuadros, sobre el presupuesto 100.0 min: se corta antes de encolar (un timeout cuesta el dia)"
+ "verdict": "la carga del pipeline fall\u00f3: ModuleNotFoundError"
 }
