@@ -1,7 +1,5 @@
-fin: 2026-12-20T18:44:15Z
-elapsed_s: 700
-verdict: proyeccion 283.5 min para 385 cuadros, sobre el presupuesto 100.0 min: se corta antes de encolar (un timeout cuesta el dia)
+fin: 2026-12-20T19:02:00Z
+elapsed_s: 317
+verdict: la carga del pipeline falló: ModuleNotFoundError
 plan: {"name": "ampere-fp8-cast", "ckpt": "ltx-2-19b-distilled-fp8.safetensors", "ckpt_gb": 27.1, "quant": "fp8-cast", "offload": "cpu", "need_gb": 80.3}
-smoke: gen_s=397.6 ok=True proj_min=283.5 dur=0.375 frames=9 audio=True dups=8 motion=0.036 ssim_fl=0.999 face_fl=0.999 still_last=0.872
-run_A: gen_s=None ok=None proj_min=None dur=None frames=None audio=None dups=None motion=None ssim_fl=None face_fl=None still_last=None
-run_B: gen_s=None ok=None proj_min=None dur=None frames=None audio=None dups=None motion=None ssim_fl=None face_fl=None still_last=None
+load: ok=False s=None rss_peak_gb=None
