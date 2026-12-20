@@ -1,5 +1,5 @@
-fin: 2026-12-20T19:02:00Z
-elapsed_s: 317
+fin: 2026-12-20T19:28:30Z
+elapsed_s: 302
 verdict: la carga del pipeline falló: ModuleNotFoundError
-plan: {"name": "ampere-fp8-cast", "ckpt": "ltx-2-19b-distilled-fp8.safetensors", "ckpt_gb": 27.1, "quant": "fp8-cast", "offload": "cpu", "need_gb": 80.3}
+plan: {"name": "ampere-fp8-cast-disk", "ckpt": "ltx-2-19b-distilled-fp8.safetensors", "ckpt_gb": 27.1, "quant": "fp8-cast", "offload": "disk", "need_gb": 80.3}
 load: ok=False s=None rss_peak_gb=None
