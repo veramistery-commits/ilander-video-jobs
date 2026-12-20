@@ -114,8 +114,9 @@ def pick_plan(gpus):
     if vram < 24:
         return None   # con menos de 24 GB esto no entra ni con offload; no se baja 50 GB para eso
     if cc >= 10.0:
+        # el borde exacto no cuenta como margen: con 40 clavados, offload en cpu
         return {"name": "blackwell-nvfp4", "ckpt": "ltx-2-19b-distilled-fp4.safetensors", "ckpt_gb": 20.0,
-                "quant": "nvfp4-prequant", "offload": "none" if vram >= 40 else "cpu"}
+                "quant": "nvfp4-prequant", "offload": "none" if vram >= 44 else "cpu"}
     if cc >= 9.0:
         return {"name": "hopper-fp8", "ckpt": "ltx-2-19b-distilled-fp8.safetensors", "ckpt_gb": 27.1,
                 "quant": "fp8-scaled-mm", "offload": "none" if vram >= 60 else "cpu"}
@@ -472,9 +473,16 @@ def main():
 
     # --- A: deriva sola, 16s, sin ancla final ---
     a_out = os.path.join(OUT, "ltx2_A.mp4")
-    # sin chunked primero: UNA ventana de 385 cuadros es la prueba literal de "cuanto aguanta".
-    # Solo si falla (OOM) se repite en ventanas de 97 con 25 de solape.
-    ra, erra = gen("A", a_out, LONG_FRAMES, PROBE_W, PROBE_H, [(base, 0, 1.0)], False, paths)
+    # UNA ventana de 385 cuadros es la prueba literal de "cuanto aguanta", pero solo se intenta
+    # si la placa da margen. Con 40 GB se va directo a ventanas: intentar el largo ahi es pagar
+    # un OOM de media hora para aprender lo que la VRAM ya dice. No es medicion, es decision.
+    vram = (gpu_info() or [{}])[0].get("vram_gb", 0.0)
+    wide_first = vram >= 60
+    metrics["stages"]["window_choice"] = {"vram_gb": vram, "unwindowed_first": wide_first,
+                                         "gemma_fits_in_vram": vram >= GEMMA_GB + plan["ckpt_gb"]}
+    log("VENTANA", json.dumps(metrics["stages"]["window_choice"]))
+    ra, erra = gen("A", a_out, LONG_FRAMES, PROBE_W, PROBE_H, [(base, 0, 1.0)], not wide_first, paths)
+    ra["chunked_first"] = not wide_first
     if not ra["ok"]:
         metrics["stages"]["run_A_unwindowed_fail"] = {"rc": ra["rc"], "gen_s": ra["gen_s"], "stderr_tail": erra[-800:]}
         ra, erra = gen("A", a_out, LONG_FRAMES, PROBE_W, PROBE_H, [(base, 0, 1.0)], True, paths)
@@ -489,7 +497,8 @@ def main():
     if ra["ok"] and kf.get("K0") and kf.get("K1") and kf.get("K2"):
         b_out = os.path.join(OUT, "ltx2_B.mp4")
         b_imgs = [(kf["K0"], 0, 1.0), (kf["K1"], 120, 0.7), (kf["K2"], 240, 0.7)]
-        rb, errb = gen("B", b_out, LONG_FRAMES, PROBE_W, PROBE_H, b_imgs, False, paths)
+        rb, errb = gen("B", b_out, LONG_FRAMES, PROBE_W, PROBE_H, b_imgs, not wide_first, paths)
+        rb["chunked_first"] = not wide_first
         if not rb["ok"]:
             metrics["stages"]["run_B_unwindowed_fail"] = {"rc": rb["rc"], "stderr_tail": errb[-800:]}
             rb, errb = gen("B", b_out, LONG_FRAMES, PROBE_W, PROBE_H, b_imgs, True, paths)
