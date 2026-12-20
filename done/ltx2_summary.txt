@@ -1,0 +1,7 @@
+fin: 2026-12-20T18:21:07Z
+elapsed_s: 250
+verdict: falta assets/base_portrait.png
+plan: {"name": "ampere-fp8-cast", "ckpt": "ltx-2-19b-distilled-fp8.safetensors", "ckpt_gb": 27.1, "quant": "fp8-cast", "offload": "cpu", "need_gb": 80.3}
+smoke: gen_s=None ok=None proj_min=None dur=None frames=None audio=None dups=None motion=None ssim_fl=None face_fl=None still_last=None
+run_A: gen_s=None ok=None proj_min=None dur=None frames=None audio=None dups=None motion=None ssim_fl=None face_fl=None still_last=None
+run_B: gen_s=None ok=None proj_min=None dur=None frames=None audio=None dups=None motion=None ssim_fl=None face_fl=None still_last=None
