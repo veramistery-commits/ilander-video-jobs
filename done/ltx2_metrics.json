@@ -1,0 +1,56 @@
+{
+ "t0": "2026-12-20T18:16:56Z",
+ "dry": false,
+ "stages": {
+  "env": {
+   "gpus": [
+    {
+     "name": "NVIDIA A100-SXM4-40GB",
+     "vram_gb": 40.0,
+     "cc": 8.0
+    }
+   ],
+   "free_gb": 252.9,
+   "total_gb": 253.1,
+   "sys": "total        used        free      shared  buff/cache   available\nMem:              83           1          79           0           3          81\nPython 3.13.18\nFilesystem      Size  Used Avail Use% Mounted on\noverlay         236G   86M  236G   1% /\noverlay         236G   86M  236G   1% /"
+  },
+  "install": {
+   "clone_rc": 0,
+   "commit": "c3a7efb18256cba2d76cc32f5b47811d7c9ad642 2026-11-24",
+   "uv_sync_rc": 1,
+   "uv_sync_s": 0.0,
+   "pip_rc": 0,
+   "pip_s": 25.7,
+   "free_after_install_gb": 252.4
+  },
+  "disk_gate": {
+   "freed_gb": 0.1,
+   "free_gb": 252.5,
+   "need_gb": 80.3
+  },
+  "fetch": {
+   "s": 215,
+   "ckpt_gb": 27.08,
+   "gemma_files": 11,
+   "ok": true,
+   "free_after_gb": 175.6
+  }
+ },
+ "plan": {
+  "name": "ampere-fp8-cast",
+  "ckpt": "ltx-2-19b-distilled-fp8.safetensors",
+  "ckpt_gb": 27.1,
+  "quant": "fp8-cast",
+  "offload": "cpu",
+  "need_gb": 80.3
+ },
+ "assets": {
+  "base": null,
+  "kf": {
+   "K0": null,
+   "K1": null,
+   "K2": null
+  }
+ },
+ "verdict": "falta assets/base_portrait.png"
+}
