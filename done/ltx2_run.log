@@ -1,0 +1,16 @@
+=== LTX2 PROBE start 2026-12-20T18:16:56Z dry= False ===
+ENV {"gpus": [{"name": "NVIDIA A100-SXM4-40GB", "vram_gb": 40.0, "cc": 8.0}], "free_gb": 252.9, "total_gb": 253.1, "sys": "total        used        free      shared  buff/cache   available\nMem:              83           1          79           0           3          81\nPython 3.13.18\nFilesystem      Size  Used Avail Use% Mounted on\noverlay         236G   86M  236G   1% /\noverlay         236G   86M  236G   1% /"}
+plan ampere-fp8-cast · libre 252.9 GB · modelos piden 80.3 GB (el install va aparte)
+$ git clone --depth 1 https://github.com/Lightricks/LTX-2.git /content/ltx2/LTX-2
+  ok (0.9s)
+$ python3 -m pip install -q uv
+  ok (7.3s)
+$ uv sync --frozen
+  rc=1 (0.0s) stderr tail:
+error: Unable to find lockfile at `uv.lock`, but `--frozen` was provided. To create a lockfile, run `uv lock` or `uv sync` without the flag.
+
+$ python3 -m pip install -q -e packages/ltx-core -e packages/ltx-pipelines
+  ok (25.7s)
+disco ok: 252.5 GB libres, 80.3 GB de modelos
+descargando ['ltx-2-19b-distilled-fp8.safetensors', 'ltx-2-spatial-upscaler-x2-1.0.safetensors', 'text_encoder/model-*.safetensors', 'text_encoder/*.json', 'tokenizer/*']
+fetch {"s": 215, "ckpt_gb": 27.08, "gemma_files": 11, "ok": true, "free_after_gb": 175.6}
