@@ -111,6 +111,8 @@ def pick_plan(gpus):
         return None
     g = gpus[0]
     cc, vram = g.get("cc", 0.0), g.get("vram_gb", 0.0)
+    if vram < 24:
+        return None   # con menos de 24 GB esto no entra ni con offload; no se baja 50 GB para eso
     if cc >= 10.0:
         return {"name": "blackwell-nvfp4", "ckpt": "ltx-2-19b-distilled-fp4.safetensors", "ckpt_gb": 20.0,
                 "quant": "nvfp4-prequant", "offload": "none" if vram >= 40 else "cpu"}
@@ -121,9 +123,9 @@ def pick_plan(gpus):
             "quant": "fp8-cast", "offload": "cpu"}
 
 
-GEMMA_GB = 50.2
+GEMMA_GB = 50.2      # un solo juego: shards "model-*-of-00011" (el repo trae dos, el otro son 50 GB de mas)
 UPS_GB = 1.0
-SLACK_GB = 4.0
+SLACK_GB = 2.0
 
 
 def disk_need(plan):
@@ -133,7 +135,8 @@ def disk_need(plan):
 def clean_caches():
     freed = 0
     for p in ["/root/.cache/pip", os.path.expanduser("~/.cache/pip"), "/var/lib/apt/lists",
-              os.path.expanduser("~/.cache/torch")]:
+              os.path.expanduser("~/.cache/torch"), os.path.join(WORK, "uvcache"),
+              os.path.expanduser("~/.cache/uv")]:
         if os.path.isdir(p):
             before = free_gb()[0]
             shutil.rmtree(p, ignore_errors=True)
@@ -153,7 +156,7 @@ def install_code():
                        capture_output=True, text=True).stdout.strip()
     st["commit"] = v
     sh(["python3", "-m", "pip", "install", "-q", "uv"], timeout=600)
-    env = dict(os.environ, UV_LINK_MODE="copy")
+    env = dict(os.environ, UV_LINK_MODE="copy", UV_CACHE_DIR=os.path.join(WORK, "uvcache"))
     p, dt = sh(["uv", "sync", "--frozen"], cwd=CODE, timeout=2400, env=env)
     st["uv_sync_rc"] = p.returncode
     st["uv_sync_s"] = dt
@@ -162,6 +165,8 @@ def install_code():
                      cwd=CODE, timeout=2400)
         st["pip_rc"] = p2.returncode
         st["pip_s"] = dt2
+    shutil.rmtree(os.path.join(WORK, "uvcache"), ignore_errors=True)
+    st["free_after_install_gb"] = free_gb()[0]
     metrics["stages"]["install"] = st
     save()
     return st
@@ -184,6 +189,12 @@ def fetch_models(plan):
     ck = os.path.join(MDIR, plan["ckpt"])
     gem = os.path.join(MDIR, "text_encoder")
     ups = os.path.join(MDIR, "ltx-2-spatial-upscaler-x2-1.0.safetensors")
+    tok = os.path.join(MDIR, "tokenizer")
+    if os.path.isdir(tok) and os.path.isdir(gem):
+        for f in glob.glob(os.path.join(tok, "*")):
+            dst = os.path.join(gem, os.path.basename(f))
+            if not os.path.exists(dst):
+                shutil.copy2(f, dst)
     ok = os.path.isfile(ck) and os.path.isdir(gem) and os.path.isfile(ups)
     st = {"s": round(time.time() - t), "ckpt_gb": round(os.path.getsize(ck) / 1e9, 2) if os.path.isfile(ck) else None,
           "gemma_files": len(glob.glob(os.path.join(gem, "*.safetensors"))), "ok": ok,
@@ -403,24 +414,26 @@ def main():
     need = disk_need(plan)
     metrics["plan"] = dict(plan, need_gb=need)
     fg = env["free_gb"]
-    if fg < need:
-        freed = clean_caches()
-        fg = free_gb()[0]
-        metrics["stages"]["disk_clean"] = {"freed_gb": freed, "free_gb": fg, "need_gb": need}
-        if fg < need:
-            metrics["verdict"] = (f"pared de DISCO, no de GPU: plan {plan['name']} pide {need} GB "
-                                  f"({plan['ckpt_gb']} ckpt + {GEMMA_GB} gemma + {UPS_GB} upscaler + {SLACK_GB} aire) "
-                                  f"y hay {fg} GB libres. No bajo 50 GB para fallar despues.")
-            log("VERDICT:", metrics["verdict"])
-            save()
-            return 3
-    log(f"plan {plan['name']} · libre {fg} GB · necesita {need} GB")
+    log(f"plan {plan['name']} · libre {fg} GB · modelos piden {need} GB (el install va aparte)")
 
     st = install_code()
     if st.get("uv_sync_rc") not in (0, None) and st.get("pip_rc") not in (0, None):
         metrics["verdict"] = "no se pudo instalar ltx-pipelines (uv sync y pip -e fallaron)"
         save()
         return 4
+
+    # el disco se mide DESPUES del install: el venv con torch pesa lo suyo
+    freed = clean_caches()
+    fg = free_gb()[0]
+    metrics["stages"]["disk_gate"] = {"freed_gb": freed, "free_gb": fg, "need_gb": need}
+    if fg < need:
+        metrics["verdict"] = (f"pared de DISCO, no de GPU: plan {plan['name']} pide {need} GB de modelos "
+                              f"({plan['ckpt_gb']} ckpt + {GEMMA_GB} gemma + {UPS_GB} upscaler + {SLACK_GB} aire) "
+                              f"y quedan {fg} GB libres despues del install. No bajo 50 GB para fallar despues.")
+        log("VERDICT:", metrics["verdict"])
+        save()
+        return 3
+    log(f"disco ok: {fg} GB libres, {need} GB de modelos")
 
     paths = fetch_models(plan)
     if paths[0] is None:
