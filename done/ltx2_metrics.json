@@ -1,5 +1,5 @@
 {
- "t0": "2026-12-20T18:56:43Z",
+ "t0": "2026-12-20T19:23:28Z",
  "dry": false,
  "env_cfg": {
   "ladder": [
@@ -28,14 +28,14 @@
    ],
    "free_gb": 252.9,
    "total_gb": 253.1,
-   "sys": "total        used        free      shared  buff/cache   available\nMem:              83           1          79           0           3          81\nPython 3.13.18\nFilesystem      Size  Used Avail Use% Mounted on\noverlay         236G   86M  236G   1% /\noverlay         236G   86M  236G   1% /"
+   "sys": "total        used        free      shared  buff/cache   available\nMem:              83           1          79           0           3          81\nPython 3.13.18\nFilesystem      Size  Used Avail Use% Mounted on\noverlay         236G   87M  236G   1% /\noverlay         236G   87M  236G   1% /"
   },
   "install": {
    "clone_rc": 0,
    "commit": "c3a7efb18256cba2d76cc32f5b47811d7c9ad642 2026-11-24",
    "uv_sync_rc": 1,
    "pip_rc": 0,
-   "pip_s": 23.5,
+   "pip_s": 23.0,
    "free_after_install_gb": 252.4
   },
   "pkg_check": {
@@ -48,7 +48,7 @@
    "need_gb": 80.3
   },
   "fetch": {
-   "s": 267,
+   "s": 253,
    "ckpt_gb": 27.08,
    "gemma_files": 11,
    "ok": true,
@@ -58,15 +58,15 @@
    "ok": false,
    "err": "ModuleNotFoundError",
    "msg": "No module named 'ltx_pipelines'",
-   "tb": "Traceback (most recent call last):\n  File \"/content/ltx2_run.py\", line 610, in main\n    pipe, args, t_load, _params = build_pipeline(ck, gem, ups, plan)\n                                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/content/ltx2_run.py\", line 404, in build_pipeline\n    from ltx_pipelines.distilled import DistilledPipeline\nModuleNotFoundError: No module named 'ltx_pipelines'\n"
+   "tb": "Traceback (most recent call last):\n  File \"/content/ltx2_disk.py\", line 658, in main\n    pipe, args, t_load, _params = build_pipeline(ck, gem, ups, plan)\n                                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/content/ltx2_disk.py\", line 449, in build_pipeline\n    from ltx_pipelines.distilled import DistilledPipeline\nModuleNotFoundError: No module named 'ltx_pipelines'\n"
   }
  },
  "plan": {
-  "name": "ampere-fp8-cast",
+  "name": "ampere-fp8-cast-disk",
   "ckpt": "ltx-2-19b-distilled-fp8.safetensors",
   "ckpt_gb": 27.1,
   "quant": "fp8-cast",
-  "offload": "cpu",
+  "offload": "disk",
   "need_gb": 80.3
  },
  "assets_tried": [
