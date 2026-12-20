@@ -1,21 +1,22 @@
-=== LTX2 RUN start 2026-12-20T18:56:43Z dry= False ===
+=== LTX2 RUN start 2026-12-20T19:23:28Z dry= False ===
 CFG {"ladder": [9], "target_frames": 289, "chunk": [97, 25], "deadline_min": 150.0, "res": [512, 896], "seed": 10}
-ENV {"gpus": [{"name": "NVIDIA A100-SXM4-40GB", "vram_gb": 40.0, "cc": 8.0}], "free_gb": 252.9, "total_gb": 253.1, "sys": "total        used        free      shared  buff/cache   available\nMem:              83           1          79           0           3          81\nPython 3.13.18\nFilesystem      Size  Used Avail Use% Mounted on\noverlay         236G   86M  236G   1% /\noverlay         236G   86M  236G   1% /"}
-plan ampere-fp8-cast · libre 252.9 GB · modelos piden 80.3 GB (el install va aparte)
+ENV {"gpus": [{"name": "NVIDIA A100-SXM4-40GB", "vram_gb": 40.0, "cc": 8.0}], "free_gb": 252.9, "total_gb": 253.1, "sys": "total        used        free      shared  buff/cache   available\nMem:              83           1          79           0           3          81\nPython 3.13.18\nFilesystem      Size  Used Avail Use% Mounted on\noverlay         236G   87M  236G   1% /\noverlay         236G   87M  236G   1% /"}
+plan ampere-fp8-cast-disk · libre 252.9 GB · modelos piden 80.3 GB (el install va aparte)
 ASSET fetched assets/base_portrait.png 1483190 bytes -> /content/ltx2/assets_dl/base_portrait.png
 ASSET fetched done/kf/K0.png 487519 bytes -> /content/ltx2/assets_dl/K0.png
 ASSET fetched done/kf/K1.png 482794 bytes -> /content/ltx2/assets_dl/K1.png
 ASSET fetched done/kf/K2.png 451544 bytes -> /content/ltx2/assets_dl/K2.png
 $ git clone --depth 1 https://github.com/Lightricks/LTX-2.git /content/ltx2/LTX-2
-  ok (0.8s)
+  ok (1.1s)
 $ python3 -m pip install -q uv
-  ok (3.5s)
+  ok (3.2s)
 $ uv sync --frozen
   rc=1 (0.0s) stderr tail:
 error: Unable to find lockfile at `uv.lock`, but `--frozen` was provided. To create a lockfile, run `uv lock` or `uv sync` without the flag.
 
 $ python3 -m pip install -q -e packages/ltx-core -e packages/ltx-pipelines
-  ok (23.5s)
+  ok (23.0s)
 PKG ok {"DistilledPipeline": 1, "args": 1, "encode": 1, "types": 1, "offload": ["none", "cpu", "disk"]}
 descargando ['ltx-2-19b-distilled-fp8.safetensors', 'ltx-2-spatial-upscaler-x2-1.0.safetensors', 'text_encoder/model-*.safetensors', 'text_encoder/*.json', 'tokenizer/*']
-fetch {"s": 267, "ckpt_gb": 27.08, "gemma_files": 11, "ok": true, "free_after_gb": 175.6}
+fetch {"s": 253, "ckpt_gb": 27.08, "gemma_files": 11, "ok": true, "free_after_gb": 175.6}
+LOAD start · offload=disk · quant=fp8-cast · disponible 73.3 GB
