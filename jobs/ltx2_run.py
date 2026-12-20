@@ -91,6 +91,47 @@ def mem_line():
     return p.stdout.strip().replace("\n", " | ")
 
 
+def mem_avail_gb():
+    """MemAvailable de /proc/meminfo: el OOM mira disponible, no libre."""
+    try:
+        with open("/proc/meminfo") as f:
+            for line in f:
+                if line.startswith("MemAvailable:"):
+                    return round(int(line.split()[1]) / 1048576, 1)
+    except Exception:
+        pass
+    return -1.0
+
+
+def start_mem_trail(every=2.0, path=None):
+    """Hilo que deja el rastro de RAM en disco cada 2 s.
+
+    Un SIGKILL no deja traceback ni pasa por el finally, asi que el unico testigo de que la pared
+    fue memoria es este archivo: si el ultimo renglon muestra disponible ~0, lo mato el OOM.
+    """
+    import threading
+    path = path or os.path.join(OUT, "mem.log")
+    state = {"stop": False, "min_avail_gb": None, "rows": 0}
+
+    def loop():
+        while not state["stop"]:
+            a = mem_avail_gb()
+            if a >= 0:
+                m = state["min_avail_gb"]
+                state["min_avail_gb"] = a if m is None else min(m, a)
+                state["rows"] += 1
+                try:
+                    with open(path, "a") as f:
+                        f.write(f"{time.strftime('%H:%M:%S', time.gmtime())} avail_gb {a}\n")
+                except Exception:
+                    pass
+            time.sleep(every)
+
+    th = threading.Thread(target=loop, daemon=True)
+    th.start()
+    return state
+
+
 # ==================== 1. ENTORNO ====================
 def free_gb(path="/content" if os.path.isdir("/content") else "/"):
     try:
@@ -139,8 +180,12 @@ def pick_plan(gpus):
     if cc >= 9.0:
         return {"name": "hopper-fp8", "ckpt": "ltx-2-19b-distilled-fp8.safetensors", "ckpt_gb": 27.1,
                 "quant": "fp8-scaled-mm", "offload": "none" if vram >= 60 else "cpu"}
-    return {"name": "ampere-fp8-cast", "ckpt": "ltx-2-19b-distilled-fp8.safetensors", "ckpt_gb": 27.1,
-            "quant": "fp8-cast", "offload": "cpu"}
+    # A100 40: offload a RAM NO entra. Medido 20/12 (18:56Z): con cpu quedan residentes los 27,1
+    # del transformer y ademas los 50,2 de Gemma al codificar el prompt = 77 sobre 83 totales, y
+    # el proceso muere sin traceback (SIGKILL) durante la carga. Con disk las dos cosas se leen del
+    # safetensors por bloque (StreamingConfig mode="disk"), la RAM no acumula y el precio es I/O.
+    return {"name": "ampere-fp8-cast-disk", "ckpt": "ltx-2-19b-distilled-fp8.safetensors", "ckpt_gb": 27.1,
+            "quant": "fp8-cast", "offload": os.environ.get("L2_OFFLOAD", "disk")}
 
 
 GEMMA_GB = 50.2
@@ -606,6 +651,9 @@ def main():
     ck, gem, ups = paths
 
     # --- una carga, y la carga se mide APARTE ---
+    trail = start_mem_trail()
+    a0 = mem_avail_gb()
+    log(f"LOAD start · offload={plan['offload']} · quant={plan['quant']} · disponible {a0} GB")
     try:
         pipe, args, t_load, _params = build_pipeline(ck, gem, ups, plan)
     except Exception as e:
@@ -614,8 +662,10 @@ def main():
         metrics["verdict"] = f"la carga del pipeline falló: {type(e).__name__}"
         save()
         return 10
-    metrics["stages"]["load"] = {"ok": True, "s": t_load, "rss_peak_gb": rss_gb(), "mem_after": mem_line()}
-    log(f"CARGA {t_load}s · rss pico {rss_gb()} GB · {mem_line()}")
+    metrics["stages"]["load"] = {"ok": True, "s": t_load, "rss_peak_gb": rss_gb(), "mem_after": mem_line(),
+                                 "mem_avail_before_gb": a0, "mem_avail_min_gb": trail["min_avail_gb"],
+                                 "offload": plan["offload"]}
+    log(f"CARGA {t_load}s · rss pico {rss_gb()} GB · ram disponible min {trail['min_avail_gb']} GB · {mem_line()}")
     save()
 
     # --- escalera: la unidad chica, con su propio reloj ---
