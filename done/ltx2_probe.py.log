@@ -1,0 +1,43 @@
+=== LTX2 PROBE start 2026-12-20T18:16:56Z dry= False ===
+ENV {"gpus": [{"name": "NVIDIA A100-SXM4-40GB", "vram_gb": 40.0, "cc": 8.0}], "free_gb": 252.9, "total_gb": 253.1, "sys": "total        used        free      shared  buff/cache   available\nMem:              83           1          79           0           3          81\nPython 3.13.18\nFilesystem      Size  Used Avail Use% Mounted on\noverlay         236G   86M  236G   1% /\noverlay         236G   86M  236G   1% /"}
+plan ampere-fp8-cast · libre 252.9 GB · modelos piden 80.3 GB (el install va aparte)
+$ git clone --depth 1 https://github.com/Lightricks/LTX-2.git /content/ltx2/LTX-2
+  ok (0.9s)
+$ python3 -m pip install -q uv
+  ok (7.3s)
+$ uv sync --frozen
+  rc=1 (0.0s) stderr tail:
+error: Unable to find lockfile at `uv.lock`, but `--frozen` was provided. To create a lockfile, run `uv lock` or `uv sync` without the flag.
+
+$ python3 -m pip install -q -e packages/ltx-core -e packages/ltx-pipelines
+  ok (25.7s)
+disco ok: 252.5 GB libres, 80.3 GB de modelos
+descargando ['ltx-2-19b-distilled-fp8.safetensors', 'ltx-2-spatial-upscaler-x2-1.0.safetensors', 'text_encoder/model-*.safetensors', 'text_encoder/*.json', 'tokenizer/*']
+fetch {"s": 215, "ckpt_gb": 27.08, "gemma_files": 11, "ok": true, "free_after_gb": 175.6}
+
+--- STDERR ---
+
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 25 files:   4%|▍         | 1/25 [00:00<00:04,  5.73it/s]
+Fetching 25 files:  16%|█▌        | 4/25 [00:21<01:59,  5.68s/it]
+Fetching 25 files:  20%|██        | 5/25 [00:34<02:37,  7.89s/it]
+Fetching 25 files:  24%|██▍       | 6/25 [01:26<06:29, 20.52s/it]
+Fetching 25 files:  28%|██▊       | 7/25 [01:35<05:07, 17.09s/it]
+Fetching 25 files:  32%|███▏      | 8/25 [01:43<04:03, 14.33s/it]
+Fetching 25 files:  36%|███▌      | 9/25 [01:43<02:44, 10.29s/it]
+Fetching 25 files:  40%|████      | 10/25 [01:44<01:49,  7.28s/it]
+Fetching 25 files:  48%|████▊     | 12/25 [01:44<00:51,  3.99s/it]
+Fetching 25 files:  52%|█████▏    | 13/25 [01:44<00:36,  3.04s/it]
+Fetching 25 files:  60%|██████    | 15/25 [01:44<00:18,  1.82s/it]
+Fetching 25 files:  64%|██████▍   | 16/25 [01:47<00:18,  2.01s/it]
+Fetching 25 files:  68%|██████▊   | 17/25 [01:47<00:13,  1.69s/it]
+Fetching 25 files:  72%|███████▏  | 18/25 [01:47<00:08,  1.28s/it]
+Fetching 25 files:  76%|███████▌  | 19/25 [01:57<00:20,  3.48s/it]
+Fetching 25 files:  80%|████████  | 20/25 [02:03<00:21,  4.33s/it]
+Fetching 25 files:  84%|████████▍ | 21/25 [02:04<00:13,  3.38s/it]
+Fetching 25 files:  88%|████████▊ | 22/25 [02:23<00:22,  7.65s/it]
+Fetching 25 files:  92%|█████████▏| 23/25 [02:37<00:19,  9.68s/it]
+Fetching 25 files:  96%|█████████▌| 24/25 [02:39<00:07,  7.41s/it]
+Fetching 25 files: 100%|██████████| 25/25 [03:34<00:00, 21.58s/it]
+Fetching 25 files: 100%|██████████| 25/25 [03:34<00:00,  8.60s/it]
