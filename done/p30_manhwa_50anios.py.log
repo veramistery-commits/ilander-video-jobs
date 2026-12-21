@@ -1,8 +1,25 @@
+[13:49:12] === INICIANDO JOB: MANHWA ANIVERSARIO DE ORO (FÉLIX, SONIA Y JESSY) ===
+[13:49:13] Descargado desde repo: proyectos/manhwa_felix_sonia/guion_felix_sonia.json (14 KB)
+[13:49:14] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F1_boda.jpg (202 KB)
+[13:49:15] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F2_ninos_mesa.png (503 KB)
+[13:49:16] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F3_familia_cuatro.png (500 KB)
+[13:49:17] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F4_escuela_servicio.png (509 KB)
+[13:49:18] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F5_festejo_50.jpg (1746 KB)
+[13:49:18] Clonando ComfyUI en /content/ComfyUI ...
+[13:49:57] Descargando modelo flux1-kontext-dev-fp8-e4m3fn.safetensors ...
+[13:49:58] Descargando modelo clip_l.safetensors ...
+[13:50:03] Descargando modelo t5xxl_fp8_e4m3fn_scaled.safetensors ...
+[13:51:25] Descargando modelo ae.safetensors ...
+[13:51:32] Iniciando servidor ComfyUI (22.5 GB VRAM, flag --normalvram) ...
 
 --- STDERR ---
+Cloning into '/content/ComfyUI'...
 Traceback (most recent call last):
-  File "/content/p30_manhwa_50anios.py", line 35, in <module>
-    GITHUB_TOKEN = obtener_token_github()
-  File "/content/p30_manhwa_50anios.py", line 32, in obtener_token_github
-    raise RuntimeError("No se encontró GITHUB_TOKEN en userdata ni en variables de entorno.")
-RuntimeError: No se encontró GITHUB_TOKEN en userdata ni en variables de entorno.
+  File "/content/p30_manhwa_50anios.py", line 465, in <module>
+    main()
+    ~~~~^^
+  File "/content/p30_manhwa_50anios.py", line 420, in main
+    comfy_proc = iniciar_comfyui(vram_gb)
+  File "/content/p30_manhwa_50anios.py", line 198, in iniciar_comfyui
+    raise RuntimeError("Timeout esperando a que ComfyUI levante en puerto 8188.")
+RuntimeError: Timeout esperando a que ComfyUI levante en puerto 8188.
