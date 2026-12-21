@@ -1,0 +1,8 @@
+
+--- STDERR ---
+Traceback (most recent call last):
+  File "/content/p30_manhwa_50anios.py", line 35, in <module>
+    GITHUB_TOKEN = obtener_token_github()
+  File "/content/p30_manhwa_50anios.py", line 32, in obtener_token_github
+    raise RuntimeError("No se encontró GITHUB_TOKEN en userdata ni en variables de entorno.")
+RuntimeError: No se encontró GITHUB_TOKEN en userdata ni en variables de entorno.
