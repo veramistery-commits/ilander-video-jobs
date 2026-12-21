@@ -1,0 +1,6 @@
+
+--- STDERR ---
+  File "/content/ejecutar_script.py", line 96
+    "urls": [
+            ^
+SyntaxError: '[' was never closed
