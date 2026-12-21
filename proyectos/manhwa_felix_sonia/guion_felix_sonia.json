@@ -1,52 +1,67 @@
 {
   "titulo": "Aniversario de Oro — Félix & Sonia",
-  "estilo_positivo": "masterpiece, best quality, korean webtoon style, manhwa illustration, clean dark ink lineart, soft luminous cel shading, warm sunlit palette, expressive detailed eyes, consistent semi-realistic adult proportions, cinematic framing, open space at top for speech bubbles",
-  "estilo_negativo": "photorealistic, 3d render, photo filter, horror, glowing eyes, dark shadows, creepy, chibi, childlike face on adult, loli, multiple heads, extra fingers, deformed hands, watermark, signature, speech bubble, text",
+  "estilo_positivo": "high quality modern Korean manhwa webtoon illustration, consistent semi-realistic 2D hand-drawn artwork, clean confident dark ink lineart, soft controlled cel shading, warm luminous natural palette, expressive but adult faces, realistic adult proportions, coherent facial anatomy, subtle painterly finish, cinematic storytelling composition, consistent character model design",
+  "estilo_negativo": "photorealistic, photograph, photo filter, 3d render, CGI, plastic skin, Japanese anime style, Japanese manga style, chibi, childlike adult face, horror, glowing eyes, harsh dark shadows, multiple heads, extra fingers, deformed hands, deformed face, inconsistent facial features, full beard, goatee, chin beard, cheek beard, beard shadow, stubble, watermark, signature, speech bubble, text, letters, Hangul, Japanese text, kanji",
   "personajes": {
     "felix_joven": {
       "foto": "F1_boda.jpg",
       "lado": "izq",
-      "desc": "handsome 26-year-old Hispanic man with thick neat dark hair, thick dark mustache, clean-shaven chin without goatee, warm brown eyes"
+      "desc": "Hispanic man, same recognizable facial identity throughout all life stages, thick neat dark hair, thick dark mustache only, clean-shaven cheeks and chin, no beard, no goatee, warm brown eyes",
+      "identidad_base": "felix",
+      "rasgos_fijos": "mustache_only; no_beard; no_goatee; clean_shaven_chin"
     },
     "sonia_joven": {
       "foto": "F1_boda.jpg",
       "lado": "der",
-      "desc": "beautiful 23-year-old Hispanic woman with long wavy dark brown hair, warm dark eyes, gentle radiant smile"
+      "desc": "Hispanic woman, same recognizable facial identity throughout all life stages, long wavy dark brown hair, warm dark eyes, gentle radiant smile",
+      "identidad_base": "sonia",
+      "rasgos_fijos": "same_facial_identity; no_facial_hair"
     },
     "nino_mayor": {
       "foto": "F2_ninos_mesa.png",
       "lado": "izq",
-      "desc": "cute 7-year-old boy with short dark brown hair and bright dark eyes"
+      "desc": "Hispanic boy, older of the two brothers, short dark brown hair, bright dark eyes",
+      "identidad_base": "hijo_mayor"
     },
     "nino_menor": {
       "foto": "F2_ninos_mesa.png",
       "lado": "der",
-      "desc": "cute 5-year-old boy with short brown hair and cheerful smile"
+      "desc": "Hispanic boy, younger of the two brothers, short brown hair, cheerful smile",
+      "identidad_base": "hijo_menor"
     },
     "felix_40": {
       "foto": "F4_escuela_servicio.png",
       "lado": "izq",
-      "desc": "45-year-old Hispanic man with dark hair with slight silver temples, neat dark mustache, clean-shaven chin"
+      "desc": "Same man as felix_joven, recognizable facial structure and warm brown eyes, dark hair with slight silver at the temples, neat dark mustache only, clean-shaven cheeks and chin, no beard, no goatee",
+      "identidad_base": "felix",
+      "rasgos_fijos": "mustache_only; no_beard; no_goatee; clean_shaven_chin"
     },
     "sonia_40": {
       "foto": "F4_escuela_servicio.png",
       "lado": "der",
-      "desc": "42-year-old Hispanic woman with shoulder-length dark brown hair and warm maternal smile"
+      "desc": "Same woman as sonia_joven, recognizable facial structure and warm dark eyes, shoulder-length dark brown hair, warm maternal smile",
+      "identidad_base": "sonia",
+      "rasgos_fijos": "same_facial_identity; no_facial_hair"
     },
     "jessy": {
       "foto": "F5_festejo_50.jpg",
       "lado": "izq",
-      "desc": "32-year-old Hispanic woman with dark hair tied back, stylish black-rimmed glasses, warm affectionate smile"
+      "desc": "Hispanic adult woman, dark hair tied back, stylish black-rimmed glasses, warm affectionate smile",
+      "identidad_base": "jessy"
     },
     "felix_mayor": {
       "foto": "F5_festejo_50.jpg",
       "lado": "centro",
-      "desc": "75-year-old elderly Hispanic man with neatly combed silver-white hair, full white mustache, clean-shaven chin, kind wrinkled eyes"
+      "desc": "Same man as felix_joven and felix_40, recognizable facial structure and warm brown eyes, neatly combed silver-white hair, full white mustache only, clean-shaven cheeks and chin, no beard, no goatee, kind wrinkled eyes",
+      "identidad_base": "felix",
+      "rasgos_fijos": "mustache_only; no_beard; no_goatee; clean_shaven_chin"
     },
     "sonia_mayor": {
       "foto": "F5_festejo_50.jpg",
       "lado": "der",
-      "desc": "72-year-old elderly Hispanic woman with short wavy silver-grey hair, thin-rimmed glasses, mature graceful features, warm smile"
+      "desc": "Same woman as sonia_joven and sonia_40, recognizable facial structure and warm dark eyes, short wavy silver-grey hair, thin-rimmed glasses, mature graceful features, warm smile",
+      "identidad_base": "sonia",
+      "rasgos_fijos": "same_facial_identity; no_facial_hair"
     }
   },
   "paginas": [
@@ -56,254 +71,26 @@
         {
           "id": "p01_v1",
           "aspect": "3:4",
-          "actores": ["felix_joven", "sonia_joven"],
+          "actores": [
+            "felix_joven",
+            "sonia_joven"
+          ],
           "prompt": "romantic Korean webtoon cover illustration, sunny 1976 morning outside a classic stone church, groom Felix in tailored navy suit and tie holding hands with bride Sonia in vintage white lace wedding dress and sheer tulle veil, floating white flower petals, bright golden sunlight, blue sky at top",
           "globos": [
-            {"tipo": "narracion", "texto": "Hace cincuenta años no teníamos mucho, pero teníamos la certeza de caminar juntos.", "pos": [0.06, 0.03]},
-            {"tipo": "dialogo", "texto": "¿Listo para todo lo que venga, Félix?", "pos": [0.52, 0.14], "cola": [0.64, 0.28]},
-            {"tipo": "dialogo", "texto": "Mientras no me sueltes la mano, Sonia, siempre.", "pos": [0.06, 0.20], "cola": [0.28, 0.32]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 2,
-      "vinetas": [
-        {
-          "id": "p02_v1",
-          "aspect": "4:3",
-          "actores": ["felix_joven", "sonia_joven"],
-          "prompt": "medium shot inside a bright sunlit 1970s kitchen, morning light through window, young husband Felix in crisp white shirt with rolled sleeves holding a mate cup, talking warmly with young wife Sonia in cream blouse and beige cardigan at a wooden table",
-          "globos": [
-            {"tipo": "dialogo", "texto": "No va a ser fácil empezar de cero.", "pos": [0.06, 0.05], "cola": [0.26, 0.24]}
-          ]
-        },
-        {
-          "id": "p02_v2",
-          "aspect": "4:3",
-          "actores": ["felix_joven", "sonia_joven"],
-          "prompt": "warm close-up manhwa panel at a sunlit wooden table with a small notebook and house keys, young wife Sonia smiling tenderly while resting her hand over her husband Felix's hand, soft golden sunlight, clean ink lineart",
-          "globos": [
-            {"tipo": "dialogo", "texto": "De a dos pesa la mitad, mi amor.", "pos": [0.46, 0.06], "cola": [0.62, 0.25]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 3,
-      "vinetas": [
-        {
-          "id": "p03_v1",
-          "aspect": "4:3",
-          "actores": ["felix_joven", "sonia_joven"],
-          "prompt": "two characters walking side by side along a bright tree-lined Mendoza avenue in sunny afternoon light, Felix in white button-down shirt carrying a brown leather briefcase, Sonia in a modest light pastel summer dress, cheerful expressions",
-          "globos": [
-            {"tipo": "narracion", "texto": "La calle, el sol y la palabra compartida se volvieron el latido de cada día.", "pos": [0.05, 0.04]}
-          ]
-        },
-        {
-          "id": "p03_v2",
-          "aspect": "4:3",
-          "actores": ["felix_joven", "sonia_joven"],
-          "prompt": "romantic golden hour medium shot on a quiet tree-lined street, warm sunlit sky, Felix in casual navy jacket standing beside Sonia in floral everyday dress, looking toward the bright horizon with hopeful smiles",
-          "globos": [
-            {"tipo": "dialogo", "texto": "Pase lo que pase, este es nuestro rumbo.", "pos": [0.44, 0.06], "cola": [0.58, 0.25]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 4,
-      "vinetas": [
-        {
-          "id": "p04_v1",
-          "aspect": "4:3",
-          "actores": ["felix_joven", "sonia_joven"],
-          "prompt": "bright cozy family dining room lit by warm ceiling light, father Felix in casual shirt and mother Sonia sitting at a wooden table with their two little boys eating dinner together happily, warm domestic atmosphere",
-          "globos": [
-            {"tipo": "narracion", "texto": "Y entonces la casa se llenó de risas pequeñas.", "pos": [0.05, 0.04]}
-          ]
-        },
-        {
-          "id": "p04_v2",
-          "aspect": "4:3",
-          "actores": ["sonia_joven", "nino_mayor"],
-          "prompt": "bright sunny kitchen morning scene, mother Sonia smiling affectionately while watching her two young boys sitting at a wooden table peeling fresh bright oranges together, natural daylight",
-          "globos": [
-            {"tipo": "dialogo", "texto": "Mirá cómo comparten su naranja... por ellos vale cada desvelo.", "pos": [0.05, 0.05], "cola": [0.24, 0.25]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 5,
-      "vinetas": [
-        {
-          "id": "p05_v1",
-          "aspect": "4:3",
-          "actores": ["felix_joven", "nino_menor"],
-          "prompt": "bright sunlit living room entrance in the afternoon, father Felix in light blue work shirt kneeling with a big warm smile and open arms as his two young boys run happily to hug him, cheerful bright indoor lighting",
-          "globos": [
-            {"tipo": "dialogo", "texto": "¡Papá llegó!", "pos": [0.56, 0.08], "cola": [0.64, 0.30]}
-          ]
-        },
-        {
-          "id": "p05_v2",
-          "aspect": "4:3",
-          "actores": ["felix_joven", "sonia_joven"],
-          "prompt": "sunny autumn park family portrait, four family members standing together under golden trees: father Felix in white polo shirt, mother Sonia in modest grey dress, and their two young boys smiling brightly",
-          "globos": [
-            {"tipo": "narracion", "texto": "Fueron años de lucha, de estirar cada moneda y de crecer los cuatro bajo el mismo techo.", "pos": [0.05, 0.04]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 6,
-      "vinetas": [
-        {
-          "id": "p06_v1",
-          "aspect": "4:3",
-          "actores": ["felix_40", "sonia_40"],
-          "prompt": "sunny morning walk along a green park path, four family members: 45-year-old father Felix in smart-casual shirt, 42-year-old mother Sonia in modest dress, and their two pre-teen boys carrying school books, bright daylight",
-          "globos": [
-            {"tipo": "dialogo", "texto": "Lo más importante que les podemos dejar no se compra.", "pos": [0.05, 0.04], "cola": [0.25, 0.24]}
-          ]
-        },
-        {
-          "id": "p06_v2",
-          "aspect": "4:3",
-          "actores": ["sonia_40", "nino_mayor"],
-          "prompt": "bright sunlit living room sofa scene, 42-year-old mother Sonia hugging her two pre-teen sons during an afternoon study break with open notebooks on the coffee table, warm cheerful light",
-          "globos": [
-            {"tipo": "dialogo", "texto": "Siempre juntos, pase lo que pase.", "pos": [0.46, 0.06], "cola": [0.58, 0.26]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 7,
-      "vinetas": [
-        {
-          "id": "p07_v1",
-          "aspect": "4:3",
-          "actores": ["felix_40", "sonia_40"],
-          "prompt": "sunny afternoon front garden gate surrounded by golden autumn leaves, 48-year-old father Felix and 45-year-old mother Sonia standing side by side smiling proudly as their grown children walk down the tree-lined street",
-          "globos": [
-            {"tipo": "narracion", "texto": "Los años corrieron sin pedir permiso, y los chicos dejaron de ser chicos.", "pos": [0.05, 0.04]}
-          ]
-        },
-        {
-          "id": "p07_v2",
-          "aspect": "4:3",
-          "actores": ["felix_40", "sonia_40"],
-          "prompt": "warm afternoon medium shot on a sunny neighborhood sidewalk, 48-year-old Felix and 45-year-old Sonia holding hands peacefully while looking ahead with calm proud smiles, bright natural daylight",
-          "globos": [
-            {"tipo": "dialogo", "texto": "Cada uno empieza a escribir su propia historia...", "pos": [0.06, 0.06], "cola": [0.24, 0.28]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 8,
-      "vinetas": [
-        {
-          "id": "p08_v1",
-          "aspect": "4:3",
-          "actores": ["felix_mayor", "sonia_mayor"],
-          "prompt": "bright sunlit dining room, 70-year-old elderly silver-haired man Felix with white mustache and 68-year-old elderly silver-haired woman Sonia with short grey wavy hair sitting together at a wooden table sharing mate, peaceful afternoon light",
-          "globos": [
-            {"tipo": "narracion", "texto": "La vida llevó a cada uno por su rumbo. Algunos caminos se alejaron...", "pos": [0.05, 0.04]}
-          ]
-        },
-        {
-          "id": "p08_v2",
-          "aspect": "4:3",
-          "actores": ["felix_mayor", "sonia_mayor", "jessy"],
-          "prompt": "bright sunlit living room group portrait of three adults hugging warmly: 72-year-old silver-haired father Felix, 70-year-old silver-haired mother Sonia with short grey hair, and their 32-year-old daughter Jessy with dark hair and glasses in a black blouse",
-          "globos": [
-            {"tipo": "narracion", "texto": "...pero el amor verdadero se mide por quienes eligen quedarse.", "pos": [0.05, 0.03]},
-            {"tipo": "dialogo", "texto": "Yo estoy acá con ustedes, viejos. Siempre.", "pos": [0.46, 0.14], "cola": [0.68, 0.30]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 9,
-      "vinetas": [
-        {
-          "id": "p09_v1",
-          "aspect": "4:3",
-          "actores": ["felix_mayor", "sonia_mayor"],
-          "prompt": "bright sunlit home foyer in the morning, 74-year-old elderly silver-haired man Felix in neat dark blazer and beige sweater holding a study folder beside his 71-year-old elderly silver-haired wife Sonia in a neat dark turtleneck sweater",
-          "globos": [
-            {"tipo": "dialogo", "texto": "¿Vamos, Sonia? No queremos llegar tarde.", "pos": [0.06, 0.05], "cola": [0.26, 0.25]}
-          ]
-        },
-        {
-          "id": "p09_v2",
-          "aspect": "4:3",
-          "actores": ["felix_mayor", "sonia_mayor"],
-          "prompt": "sunny outdoor walkway outside a clean modern community study hall, 74-year-old elderly silver-haired man Felix and 71-year-old elderly silver-haired woman Sonia walking together holding notebooks and smiling warmly",
-          "globos": [
-            {"tipo": "narracion", "texto": "Cincuenta años después y seguimos aprendiendo juntos.", "pos": [0.05, 0.04]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 10,
-      "vinetas": [
-        {
-          "id": "p10_v1",
-          "aspect": "4:3",
-          "actores": ["jessy", "felix_mayor", "sonia_mayor"],
-          "prompt": "bright warm living room celebration prep, 32-year-old daughter Jessy with dark hair and glasses in black blouse placing her hands affectionately on the shoulders of her 75-year-old silver-haired father Felix and 72-year-old silver-haired mother Sonia with glasses",
-          "globos": [
-            {"tipo": "dialogo", "texto": "Hoy no se preocupan por nada, hoy los celebramos a ustedes.", "pos": [0.05, 0.04], "cola": [0.22, 0.25]}
-          ]
-        },
-        {
-          "id": "p10_v2",
-          "aspect": "4:3",
-          "actores": ["felix_mayor", "sonia_mayor", "jessy"],
-          "prompt": "joyful bright close-up embrace in a sunlit party room with golden banners, 75-year-old silver-haired father Felix, 72-year-old elderly silver-haired mother Sonia in black-and-white patterned blouse, and adult daughter Jessy with glasses smiling together",
-          "globos": [
-            {"tipo": "dialogo", "texto": "Qué bendición tenerte a nuestro lado, Jessy.", "pos": [0.42, 0.05], "cola": [0.54, 0.26]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 11,
-      "vinetas": [
-        {
-          "id": "p11_v1",
-          "aspect": "3:4",
-          "actores": ["jessy", "felix_mayor", "sonia_mayor"],
-          "prompt": "full-page celebratory Korean webtoon illustration at a bright 50th Golden Wedding Anniversary party: 75-year-old silver-haired father Felix in light button-down shirt and 72-year-old elderly silver-haired mother Sonia with glasses and black-and-white patterned top holding shiny golden number 50 foil balloons, with 32-year-old daughter Jessy in black blouse standing beside them, gold and white balloons, generous open space at top",
-          "globos": [
-            {"tipo": "dialogo", "texto": "¡Feliz aniversario de oro, papá y mamá!", "pos": [0.06, 0.04], "cola": [0.22, 0.22]},
-            {"tipo": "narracion", "texto": "Cincuenta años de lealtad, fe y familia.", "pos": [0.08, 0.90]}
-          ]
-        }
-      ]
-    },
-    {
-      "pagina": 12,
-      "vinetas": [
-        {
-          "id": "p12_v1",
-          "aspect": "3:4",
-          "actores": ["felix_mayor", "sonia_mayor"],
-          "prompt": "full-page emotional closing Korean webtoon illustration: 75-year-old elderly silver-haired man Felix with white mustache in smart navy blazer and 72-year-old elderly silver-haired woman Sonia with short grey wavy hair in an elegant cream lace dress standing hand-in-hand in warm golden daylight, looking at each other with deep love, open space at top and bottom",
-          "globos": [
-            {"tipo": "dialogo", "texto": "¿Viste, Sonia? Te dije que no te iba a soltar.", "pos": [0.06, 0.04], "cola": [0.28, 0.22]},
-            {"tipo": "dialogo", "texto": "Y volvería a elegirte cincuenta años más.", "pos": [0.46, 0.80], "cola": [0.64, 0.65]},
-            {"tipo": "narracion", "texto": "Félix & Sonia — Bodas de Oro (1976 – 2026).", "pos": [0.14, 0.91]}
-          ]
-        }
-      ]
-    }
-  ]
-}
+            {
+              "tipo": "narracion",
+              "texto": "Hace cincuenta años no teníamos mucho, pero teníamos la certeza de caminar juntos.",
+              "pos": [
+                0.06,
+                0.03
+              ]
+            },
+            {
+              "tipo": "dialogo",
+              "texto": "¿Listo para todo lo que venga, Félix?",
+              "pos": [
+                0.52,
+                0.14
+              ],
+              "cola": [
+                0.64,
