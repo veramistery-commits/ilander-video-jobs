@@ -1,16 +1,53 @@
 {
   "titulo": "Aniversario de Oro — Félix & Sonia",
-  "estilo_base": "korean webtoon, manhwa style illustration, clean crisp dark ink lineart, luminous digital cel-shading, dramatic golden rim lighting, detailed expressive webtoon eyes with specular highlights, soft painterly background bokeh, dynamic cinematic composition, open headroom at top, completely new scene and pose, NOT a photo filter",
-  "recortes_faciales": {
-    "felix_joven.jpg": {"origen": "F1_boda.jpg", "box": [0.16, 0.12, 0.50, 0.54]},
-    "sonia_joven.jpg": {"origen": "F1_boda.jpg", "box": [0.46, 0.16, 0.78, 0.58]},
-    "nino_mayor.jpg": {"origen": "F2_ninos_mesa.png", "box": [0.10, 0.15, 0.48, 0.62]},
-    "nino_menor.jpg": {"origen": "F2_ninos_mesa.png", "box": [0.52, 0.15, 0.90, 0.62]},
-    "felix_40.jpg": {"origen": "F4_escuela_servicio.png", "box": [0.15, 0.10, 0.52, 0.52]},
-    "sonia_40.jpg": {"origen": "F4_escuela_servicio.png", "box": [0.48, 0.14, 0.84, 0.56]},
-    "jessy.jpg": {"origen": "F5_festejo_50.jpg", "box": [0.06, 0.10, 0.38, 0.50]},
-    "felix_mayor.jpg": {"origen": "F5_festejo_50.jpg", "box": [0.33, 0.22, 0.65, 0.64]},
-    "sonia_mayor.jpg": {"origen": "F5_festejo_50.jpg", "box": [0.60, 0.20, 0.94, 0.64]}
+  "estilo_positivo": "masterpiece, best quality, korean webtoon style, manhwa illustration, clean dark ink lineart, soft luminous cel shading, warm sunlit palette, expressive detailed eyes, consistent semi-realistic adult proportions, cinematic framing, open space at top for speech bubbles",
+  "estilo_negativo": "photorealistic, 3d render, photo filter, horror, glowing eyes, dark shadows, creepy, chibi, childlike face on adult, loli, multiple heads, extra fingers, deformed hands, watermark, signature, speech bubble, text",
+  "personajes": {
+    "felix_joven": {
+      "foto": "F1_boda.jpg",
+      "lado": "izq",
+      "desc": "handsome 26-year-old Hispanic man with thick neat dark hair, thick dark mustache, clean-shaven chin without goatee, warm brown eyes"
+    },
+    "sonia_joven": {
+      "foto": "F1_boda.jpg",
+      "lado": "der",
+      "desc": "beautiful 23-year-old Hispanic woman with long wavy dark brown hair, warm dark eyes, gentle radiant smile"
+    },
+    "nino_mayor": {
+      "foto": "F2_ninos_mesa.png",
+      "lado": "izq",
+      "desc": "cute 7-year-old boy with short dark brown hair and bright dark eyes"
+    },
+    "nino_menor": {
+      "foto": "F2_ninos_mesa.png",
+      "lado": "der",
+      "desc": "cute 5-year-old boy with short brown hair and cheerful smile"
+    },
+    "felix_40": {
+      "foto": "F4_escuela_servicio.png",
+      "lado": "izq",
+      "desc": "45-year-old Hispanic man with dark hair with slight silver temples, neat dark mustache, clean-shaven chin"
+    },
+    "sonia_40": {
+      "foto": "F4_escuela_servicio.png",
+      "lado": "der",
+      "desc": "42-year-old Hispanic woman with shoulder-length dark brown hair and warm maternal smile"
+    },
+    "jessy": {
+      "foto": "F5_festejo_50.jpg",
+      "lado": "izq",
+      "desc": "32-year-old Hispanic woman with dark hair tied back, stylish black-rimmed glasses, warm affectionate smile"
+    },
+    "felix_mayor": {
+      "foto": "F5_festejo_50.jpg",
+      "lado": "centro",
+      "desc": "75-year-old elderly Hispanic man with neatly combed silver-white hair, full white mustache, clean-shaven chin, kind wrinkled eyes"
+    },
+    "sonia_mayor": {
+      "foto": "F5_festejo_50.jpg",
+      "lado": "der",
+      "desc": "72-year-old elderly Hispanic woman with short wavy silver-grey hair, thin-rimmed glasses, mature graceful features, warm smile"
+    }
   },
   "paginas": [
     {
@@ -19,12 +56,12 @@
         {
           "id": "p01_v1",
           "aspect": "3:4",
-          "refs": ["felix_joven.jpg", "sonia_joven.jpg"],
-          "prompt": "Full-page romantic Korean webtoon cover art, 1976 golden hour outside a classic brick church. Young 25-year-old groom Felix with thick dark hair and neat dark mustache in a tailored navy suit walking hand-in-hand down stone steps with young 22-year-old bride Sonia with long wavy dark brown hair, vintage lace wedding dress and sheer tulle veil. Drifting white petals, glowing sunbeams, generous sky space at top",
+          "actores": ["felix_joven", "sonia_joven"],
+          "prompt": "romantic Korean webtoon cover illustration, sunny 1976 morning outside a classic stone church, groom Felix in tailored navy suit and tie holding hands with bride Sonia in vintage white lace wedding dress and sheer tulle veil, floating white flower petals, bright golden sunlight, blue sky at top",
           "globos": [
             {"tipo": "narracion", "texto": "Hace cincuenta años no teníamos mucho, pero teníamos la certeza de caminar juntos.", "pos": [0.06, 0.03]},
-            {"tipo": "dialogo", "texto": "¿Listo para todo lo que venga, Félix?", "pos": [0.54, 0.14], "cola": [0.64, 0.29]},
-            {"tipo": "dialogo", "texto": "Mientras no me sueltes la mano, Sonia, siempre.", "pos": [0.06, 0.20], "cola": [0.28, 0.33]}
+            {"tipo": "dialogo", "texto": "¿Listo para todo lo que venga, Félix?", "pos": [0.52, 0.14], "cola": [0.64, 0.28]},
+            {"tipo": "dialogo", "texto": "Mientras no me sueltes la mano, Sonia, siempre.", "pos": [0.06, 0.20], "cola": [0.28, 0.32]}
           ]
         }
       ]
@@ -35,8 +72,8 @@
         {
           "id": "p02_v1",
           "aspect": "4:3",
-          "refs": ["felix_joven.jpg", "sonia_joven.jpg"],
-          "prompt": "Wide cinematic webtoon panel inside a cozy sunlit 1970s modest kitchen, warm morning rays through a wooden window. Young 26-year-old man with dark mustache wearing a rolled-up white shirt and dark trousers holding a mate gourd, talking earnestly with young 23-year-old woman with long dark wavy hair wearing a simple cream blouse and knit cardigan. Clear ceiling space above heads",
+          "actores": ["felix_joven", "sonia_joven"],
+          "prompt": "medium shot inside a bright sunlit 1970s kitchen, morning light through window, young husband Felix in crisp white shirt with rolled sleeves holding a mate cup, talking warmly with young wife Sonia in cream blouse and beige cardigan at a wooden table",
           "globos": [
             {"tipo": "dialogo", "texto": "No va a ser fácil empezar de cero.", "pos": [0.06, 0.05], "cola": [0.26, 0.24]}
           ]
@@ -44,8 +81,8 @@
         {
           "id": "p02_v2",
           "aspect": "4:3",
-          "refs": ["felix_joven.jpg", "sonia_joven.jpg"],
-          "prompt": "Dramatic close-up Korean manhwa panel of young 23-year-old woman with long wavy dark hair and luminous warm eyes smiling tenderly as she places her hand over the hand of her young mustachioed husband at a wooden table with a small notebook and house keys. Soft golden rim light, delicate ink linework",
+          "actores": ["felix_joven", "sonia_joven"],
+          "prompt": "warm close-up manhwa panel at a sunlit wooden table with a small notebook and house keys, young wife Sonia smiling tenderly while resting her hand over her husband Felix's hand, soft golden sunlight, clean ink lineart",
           "globos": [
             {"tipo": "dialogo", "texto": "De a dos pesa la mitad, mi amor.", "pos": [0.46, 0.06], "cola": [0.62, 0.25]}
           ]
@@ -58,8 +95,8 @@
         {
           "id": "p03_v1",
           "aspect": "4:3",
-          "refs": ["felix_joven.jpg", "sonia_joven.jpg"],
-          "prompt": "Dynamic street-level Korean webtoon panel, only two characters walking side by side along a tree-lined Mendoza avenue in golden afternoon sun. Young 28-year-old man with dark mustache in crisp white shirt carrying a worn brown leather briefcase beside young 25-year-old woman with long dark wavy hair in a flowing everyday summer dress. Empty sunlit sidewalk",
+          "actores": ["felix_joven", "sonia_joven"],
+          "prompt": "two characters walking side by side along a bright tree-lined Mendoza avenue in sunny afternoon light, Felix in white button-down shirt carrying a brown leather briefcase, Sonia in a modest light pastel summer dress, cheerful expressions",
           "globos": [
             {"tipo": "narracion", "texto": "La calle, el sol y la palabra compartida se volvieron el latido de cada día.", "pos": [0.05, 0.04]}
           ]
@@ -67,8 +104,8 @@
         {
           "id": "p03_v2",
           "aspect": "4:3",
-          "refs": ["felix_joven.jpg", "sonia_joven.jpg"],
-          "prompt": "Romantic sunset medium shot on a quiet neighborhood street under glowing amber clouds, Korean manhwa aesthetic. Young 28-year-old mustachioed man in casual jacket hugging young 25-year-old woman with long dark wavy hair in casual floral dress, both looking toward the horizon with hopeful smiles",
+          "actores": ["felix_joven", "sonia_joven"],
+          "prompt": "romantic golden hour medium shot on a quiet tree-lined street, warm sunlit sky, Felix in casual navy jacket standing beside Sonia in floral everyday dress, looking toward the bright horizon with hopeful smiles",
           "globos": [
             {"tipo": "dialogo", "texto": "Pase lo que pase, este es nuestro rumbo.", "pos": [0.44, 0.06], "cola": [0.58, 0.25]}
           ]
@@ -81,8 +118,8 @@
         {
           "id": "p04_v1",
           "aspect": "4:3",
-          "refs": ["felix_joven.jpg", "sonia_joven.jpg", "nino_mayor.jpg", "nino_menor.jpg"],
-          "prompt": "Warm evening dining room scene in Korean webtoon style: four family members around a wooden dinner table under a warm pendant lamp. Father in his 30s with dark hair and dark mustache, mother in her early 30s with dark hair, and two young boys around 6 and 4 years old with short brown hair eating dinner happily",
+          "actores": ["felix_joven", "sonia_joven"],
+          "prompt": "bright cozy family dining room lit by warm ceiling light, father Felix in casual shirt and mother Sonia sitting at a wooden table with their two little boys eating dinner together happily, warm domestic atmosphere",
           "globos": [
             {"tipo": "narracion", "texto": "Y entonces la casa se llenó de risas pequeñas.", "pos": [0.05, 0.04]}
           ]
@@ -90,8 +127,8 @@
         {
           "id": "p04_v2",
           "aspect": "4:3",
-          "refs": ["sonia_joven.jpg", "nino_mayor.jpg", "nino_menor.jpg"],
-          "prompt": "Heartwarming Korean manhwa medium shot of mother in her early 30s with dark brown shoulder-length hair smiling gently while watching her two little boys aged 6 and 4 sitting at a wooden table peeling fresh bright oranges together. Bright sunny kitchen window",
+          "actores": ["sonia_joven", "nino_mayor"],
+          "prompt": "bright sunny kitchen morning scene, mother Sonia smiling affectionately while watching her two young boys sitting at a wooden table peeling fresh bright oranges together, natural daylight",
           "globos": [
             {"tipo": "dialogo", "texto": "Mirá cómo comparten su naranja... por ellos vale cada desvelo.", "pos": [0.05, 0.05], "cola": [0.24, 0.25]}
           ]
@@ -104,8 +141,8 @@
         {
           "id": "p05_v1",
           "aspect": "4:3",
-          "refs": ["felix_joven.jpg", "nino_mayor.jpg", "nino_menor.jpg"],
-          "prompt": "Dynamic emotional Korean webtoon panel at the front door at dusk: 35-year-old father with dark mustache in rolled-up work shirt kneeling down with open arms as his two young boys aged 7 and 5 run joyfully to hug him. Warm golden hallway backlighting",
+          "actores": ["felix_joven", "nino_menor"],
+          "prompt": "bright sunlit living room entrance in the afternoon, father Felix in light blue work shirt kneeling with a big warm smile and open arms as his two young boys run happily to hug him, cheerful bright indoor lighting",
           "globos": [
             {"tipo": "dialogo", "texto": "¡Papá llegó!", "pos": [0.56, 0.08], "cola": [0.64, 0.30]}
           ]
@@ -113,8 +150,8 @@
         {
           "id": "p05_v2",
           "aspect": "4:3",
-          "refs": ["felix_joven.jpg", "sonia_joven.jpg", "nino_mayor.jpg", "nino_menor.jpg"],
-          "prompt": "Outdoor park portrait in autumn sunlight, Korean webtoon art style, exactly four family members standing together: 36-year-old father with dark mustache in white polo shirt, 33-year-old mother with dark hair in modest grey dress, and their two boys aged 8 and 6 smiling together under golden trees",
+          "actores": ["felix_joven", "sonia_joven"],
+          "prompt": "sunny autumn park family portrait, four family members standing together under golden trees: father Felix in white polo shirt, mother Sonia in modest grey dress, and their two young boys smiling brightly",
           "globos": [
             {"tipo": "narracion", "texto": "Fueron años de lucha, de estirar cada moneda y de crecer los cuatro bajo el mismo techo.", "pos": [0.05, 0.04]}
           ]
@@ -127,8 +164,8 @@
         {
           "id": "p06_v1",
           "aspect": "4:3",
-          "refs": ["felix_40.jpg", "sonia_40.jpg", "nino_mayor.jpg", "nino_menor.jpg"],
-          "prompt": "Sunny weekend morning walk along a tree-lined path, Korean manhwa style, exactly four family members: 42-year-old father with dark mustache in smart-casual shirt, 39-year-old mother with dark hair in modest dress, and their two pre-teen boys aged 12 and 10 walking together carrying books",
+          "actores": ["felix_40", "sonia_40"],
+          "prompt": "sunny morning walk along a green park path, four family members: 45-year-old father Felix in smart-casual shirt, 42-year-old mother Sonia in modest dress, and their two pre-teen boys carrying school books, bright daylight",
           "globos": [
             {"tipo": "dialogo", "texto": "Lo más importante que les podemos dejar no se compra.", "pos": [0.05, 0.04], "cola": [0.25, 0.24]}
           ]
@@ -136,8 +173,8 @@
         {
           "id": "p06_v2",
           "aspect": "4:3",
-          "refs": ["sonia_40.jpg", "nino_mayor.jpg", "nino_menor.jpg"],
-          "prompt": "Warm close-up Korean webtoon scene on a living room sofa: 40-year-old mother with dark hair hugging her two boys aged 12 and 10 during an afternoon study break, warm golden bokeh sparkles, affectionate family bond",
+          "actores": ["sonia_40", "nino_mayor"],
+          "prompt": "bright sunlit living room sofa scene, 42-year-old mother Sonia hugging her two pre-teen sons during an afternoon study break with open notebooks on the coffee table, warm cheerful light",
           "globos": [
             {"tipo": "dialogo", "texto": "Siempre juntos, pase lo que pase.", "pos": [0.46, 0.06], "cola": [0.58, 0.26]}
           ]
@@ -150,8 +187,8 @@
         {
           "id": "p07_v1",
           "aspect": "4:3",
-          "refs": ["felix_40.jpg", "sonia_40.jpg"],
-          "prompt": "Poetic time-transition Korean webtoon panel: 48-year-old father with graying dark mustache and 45-year-old mother with dark shoulder-length hair standing side by side at their front porch gate surrounded by swirling autumn maple leaves, looking proudly down the road",
+          "actores": ["felix_40", "sonia_40"],
+          "prompt": "sunny afternoon front garden gate surrounded by golden autumn leaves, 48-year-old father Felix and 45-year-old mother Sonia standing side by side smiling proudly as their grown children walk down the tree-lined street",
           "globos": [
             {"tipo": "narracion", "texto": "Los años corrieron sin pedir permiso, y los chicos dejaron de ser chicos.", "pos": [0.05, 0.04]}
           ]
@@ -159,8 +196,8 @@
         {
           "id": "p07_v2",
           "aspect": "4:3",
-          "refs": ["felix_40.jpg", "sonia_40.jpg"],
-          "prompt": "Emotional medium shot from slightly behind 48-year-old father with salt-and-pepper mustache and 45-year-old mother holding hands by their garden fence at sunset, Korean webtoon art, watching two young adults walking away down a golden tree-lined street",
+          "actores": ["felix_40", "sonia_40"],
+          "prompt": "warm afternoon medium shot on a sunny neighborhood sidewalk, 48-year-old Felix and 45-year-old Sonia holding hands peacefully while looking ahead with calm proud smiles, bright natural daylight",
           "globos": [
             {"tipo": "dialogo", "texto": "Cada uno empieza a escribir su propia historia...", "pos": [0.06, 0.06], "cola": [0.24, 0.28]}
           ]
@@ -173,8 +210,8 @@
         {
           "id": "p08_v1",
           "aspect": "4:3",
-          "refs": ["felix_mayor.jpg", "sonia_mayor.jpg"],
-          "prompt": "Quiet, reflective Korean manhwa panel inside a peaceful dining room: 68-year-old silver-haired man with white mustache and 65-year-old silver-haired woman with short wavy grey hair sitting together at a wooden table with two cups of mate and two empty chairs opposite them. Gentle afternoon sunbeams",
+          "actores": ["felix_mayor", "sonia_mayor"],
+          "prompt": "bright sunlit dining room, 70-year-old elderly silver-haired man Felix with white mustache and 68-year-old elderly silver-haired woman Sonia with short grey wavy hair sitting together at a wooden table sharing mate, peaceful afternoon light",
           "globos": [
             {"tipo": "narracion", "texto": "La vida llevó a cada uno por su rumbo. Algunos caminos se alejaron...", "pos": [0.05, 0.04]}
           ]
@@ -182,8 +219,8 @@
         {
           "id": "p08_v2",
           "aspect": "4:3",
-          "refs": ["felix_mayor.jpg", "sonia_mayor.jpg", "jessy.jpg"],
-          "prompt": "Warm uplifting Korean webtoon portrait of three people hugging in a bright living room: 70-year-old silver-haired man with white mustache, 67-year-old woman with short wavy grey hair and warm smile, and their loyal adult daughter Jessy in her 30s with dark hair and glasses standing beside them with a loving smile",
+          "actores": ["felix_mayor", "sonia_mayor", "jessy"],
+          "prompt": "bright sunlit living room group portrait of three adults hugging warmly: 72-year-old silver-haired father Felix, 70-year-old silver-haired mother Sonia with short grey hair, and their 32-year-old daughter Jessy with dark hair and glasses in a black blouse",
           "globos": [
             {"tipo": "narracion", "texto": "...pero el amor verdadero se mide por quienes eligen quedarse.", "pos": [0.05, 0.03]},
             {"tipo": "dialogo", "texto": "Yo estoy acá con ustedes, viejos. Siempre.", "pos": [0.46, 0.14], "cola": [0.68, 0.30]}
@@ -197,8 +234,8 @@
         {
           "id": "p09_v1",
           "aspect": "4:3",
-          "refs": ["felix_mayor.jpg", "sonia_mayor.jpg"],
-          "prompt": "Warm morning hallway scene in Korean webtoon style: 72-year-old silver-haired man with white mustache wearing a neat dark blazer and beige sweater holding a study folder, smiling beside his 69-year-old wife with short wavy silver-grey hair wearing a neat dark turtleneck as they prepare to head out",
+          "actores": ["felix_mayor", "sonia_mayor"],
+          "prompt": "bright sunlit home foyer in the morning, 74-year-old elderly silver-haired man Felix in neat dark blazer and beige sweater holding a study folder beside his 71-year-old elderly silver-haired wife Sonia in a neat dark turtleneck sweater",
           "globos": [
             {"tipo": "dialogo", "texto": "¿Vamos, Sonia? No queremos llegar tarde.", "pos": [0.06, 0.05], "cola": [0.26, 0.25]}
           ]
@@ -206,8 +243,8 @@
         {
           "id": "p09_v2",
           "aspect": "4:3",
-          "refs": ["felix_mayor.jpg", "sonia_mayor.jpg"],
-          "prompt": "Bright sunny entrance of a modern community study hall, Korean manhwa illustration, 72-year-old silver-haired man with white mustache and 69-year-old woman with short wavy grey hair walking together holding notebooks and smiling warmly at each other",
+          "actores": ["felix_mayor", "sonia_mayor"],
+          "prompt": "sunny outdoor walkway outside a clean modern community study hall, 74-year-old elderly silver-haired man Felix and 71-year-old elderly silver-haired woman Sonia walking together holding notebooks and smiling warmly",
           "globos": [
             {"tipo": "narracion", "texto": "Cincuenta años después y seguimos aprendiendo juntos.", "pos": [0.05, 0.04]}
           ]
@@ -220,8 +257,8 @@
         {
           "id": "p10_v1",
           "aspect": "4:3",
-          "refs": ["felix_mayor.jpg", "sonia_mayor.jpg", "jessy.jpg"],
-          "prompt": "Cozy living room celebration preparation in Korean webtoon style: adult daughter Jessy in her 30s with dark hair in a ponytail and glasses wearing a black blouse, placing her hands warmly on the shoulders of her 75-year-old silver-haired father with white mustache and her 72-year-old mother with short wavy silver-grey hair and glasses",
+          "actores": ["jessy", "felix_mayor", "sonia_mayor"],
+          "prompt": "bright warm living room celebration prep, 32-year-old daughter Jessy with dark hair and glasses in black blouse placing her hands affectionately on the shoulders of her 75-year-old silver-haired father Felix and 72-year-old silver-haired mother Sonia with glasses",
           "globos": [
             {"tipo": "dialogo", "texto": "Hoy no se preocupan por nada, hoy los celebramos a ustedes.", "pos": [0.05, 0.04], "cola": [0.22, 0.25]}
           ]
@@ -229,8 +266,8 @@
         {
           "id": "p10_v2",
           "aspect": "4:3",
-          "refs": ["felix_mayor.jpg", "sonia_mayor.jpg", "jessy.jpg"],
-          "prompt": "Emotional close-up group embrace in a warmly lit room decorated with gold banners, Korean webtoon art: 75-year-old silver-haired man with white mustache, 72-year-old silver-haired woman with short wavy grey hair and black-and-white patterned blouse beaming with joy, and adult daughter Jessy with glasses smiling beside them",
+          "actores": ["felix_mayor", "sonia_mayor", "jessy"],
+          "prompt": "joyful bright close-up embrace in a sunlit party room with golden banners, 75-year-old silver-haired father Felix, 72-year-old elderly silver-haired mother Sonia in black-and-white patterned blouse, and adult daughter Jessy with glasses smiling together",
           "globos": [
             {"tipo": "dialogo", "texto": "Qué bendición tenerte a nuestro lado, Jessy.", "pos": [0.42, 0.05], "cola": [0.54, 0.26]}
           ]
@@ -243,8 +280,8 @@
         {
           "id": "p11_v1",
           "aspect": "3:4",
-          "refs": ["felix_mayor.jpg", "sonia_mayor.jpg", "jessy.jpg"],
-          "prompt": "Full-page celebratory Korean webtoon portrait at a 50th Golden Wedding Anniversary party: 75-year-old silver-haired father with white mustache in light button-down shirt and 72-year-old mother with short wavy grey hair, glasses and black-and-white patterned top holding shiny golden number 50 foil balloons together, with adult daughter Jessy with dark hair and glasses standing proudly beside them. Warm fairy lights and gold-and-white balloons, generous open space at top",
+          "actores": ["jessy", "felix_mayor", "sonia_mayor"],
+          "prompt": "full-page celebratory Korean webtoon illustration at a bright 50th Golden Wedding Anniversary party: 75-year-old silver-haired father Felix in light button-down shirt and 72-year-old elderly silver-haired mother Sonia with glasses and black-and-white patterned top holding shiny golden number 50 foil balloons, with 32-year-old daughter Jessy in black blouse standing beside them, gold and white balloons, generous open space at top",
           "globos": [
             {"tipo": "dialogo", "texto": "¡Feliz aniversario de oro, papá y mamá!", "pos": [0.06, 0.04], "cola": [0.22, 0.22]},
             {"tipo": "narracion", "texto": "Cincuenta años de lealtad, fe y familia.", "pos": [0.08, 0.90]}
@@ -258,8 +295,8 @@
         {
           "id": "p12_v1",
           "aspect": "3:4",
-          "refs": ["felix_mayor.jpg", "sonia_mayor.jpg"],
-          "prompt": "Full-page emotional closing Korean webtoon illustration: 75-year-old silver-haired man with white mustache in smart navy blazer and 72-year-old silver-haired woman with short wavy grey hair in an elegant cream lace dress standing hand-in-hand under golden bokeh lights, recreating their wedding pose fifty years later with deep tenderness and joy. Generous open space at top and bottom",
+          "actores": ["felix_mayor", "sonia_mayor"],
+          "prompt": "full-page emotional closing Korean webtoon illustration: 75-year-old elderly silver-haired man Felix with white mustache in smart navy blazer and 72-year-old elderly silver-haired woman Sonia with short grey wavy hair in an elegant cream lace dress standing hand-in-hand in warm golden daylight, looking at each other with deep love, open space at top and bottom",
           "globos": [
             {"tipo": "dialogo", "texto": "¿Viste, Sonia? Te dije que no te iba a soltar.", "pos": [0.06, 0.04], "cola": [0.28, 0.22]},
             {"tipo": "dialogo", "texto": "Y volvería a elegirte cincuenta años más.", "pos": [0.46, 0.80], "cola": [0.64, 0.65]},
