@@ -1,0 +1,5 @@
+
+--- STDERR ---
+  File "/content/probando_script.py", line 1
+    log("=== INICIANDO JOB V5: MANHWA 2D + IDENTIDAD FACIAL INDIVIDUAL ===")
+IndentationError: unexpected indent
