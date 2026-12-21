@@ -1,70 +1,68 @@
-[14:08:05] === INICIANDO JOB: MANHWA ANIVERSARIO DE ORO (FÉLIX, SONIA Y JESSY) ===
-[14:08:06] Descargado desde repo: proyectos/manhwa_felix_sonia/guion_felix_sonia.json (14 KB)
-[14:08:07] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F1_boda.jpg (202 KB)
-[14:08:08] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F2_ninos_mesa.png (503 KB)
-[14:08:09] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F3_familia_cuatro.png (500 KB)
-[14:08:11] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F4_escuela_servicio.png (509 KB)
-[14:08:12] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F5_festejo_50.jpg (1746 KB)
-[14:08:12] Clonando ComfyUI en /content/ComfyUI ...
-[14:08:14] Instalando dependencias de ComfyUI (sin alterar numpy/torch de Colab) ...
-[14:08:50] Descargando flux1-dev-kontext_fp8_scaled.safetensors (fuente 1/2) ...
-[14:12:07] Descarga verificada: flux1-dev-kontext_fp8_scaled.safetensors (11353 MB)
-[14:12:07] Descargando clip_l.safetensors (fuente 1/1) ...
-[14:12:11] Descarga verificada: clip_l.safetensors (235 MB)
-[14:12:11] Descargando t5xxl_fp8_e4m3fn_scaled.safetensors (fuente 1/1) ...
-[14:13:39] Descarga verificada: t5xxl_fp8_e4m3fn_scaled.safetensors (4918 MB)
-[14:13:39] Descargando ae.safetensors (fuente 1/1) ...
-[14:13:45] Descarga verificada: ae.safetensors (320 MB)
-[14:13:45] Iniciando servidor ComfyUI (22.5 GB VRAM, flag --normalvram) ...
+[14:20:08] === INICIANDO JOB: MANHWA ANIVERSARIO DE ORO (FÉLIX, SONIA Y JESSY) ===
+[14:20:09] Descargado desde repo: proyectos/manhwa_felix_sonia/guion_felix_sonia.json (14 KB)
+[14:20:10] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F1_boda.jpg (202 KB)
+[14:20:11] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F2_ninos_mesa.png (503 KB)
+[14:20:12] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F3_familia_cuatro.png (500 KB)
+[14:20:13] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F4_escuela_servicio.png (509 KB)
+[14:20:14] Descargado desde repo: proyectos/manhwa_felix_sonia/refs/F5_festejo_50.jpg (1746 KB)
+[14:20:14] Clonando ComfyUI en /content/ComfyUI ...
+[14:20:16] Instalando dependencias de ComfyUI (sin alterar numpy/torch de Colab) ...
+[14:20:52] Descargando flux1-dev-kontext_fp8_scaled.safetensors (fuente 1/2) ...
+[14:24:06] Descarga verificada: flux1-dev-kontext_fp8_scaled.safetensors (11353 MB)
+[14:24:06] Descargando clip_l.safetensors (fuente 1/1) ...
+[14:24:11] Descarga verificada: clip_l.safetensors (235 MB)
+[14:24:11] Descargando t5xxl_fp8_e4m3fn_scaled.safetensors (fuente 1/1) ...
+[14:25:30] Descarga verificada: t5xxl_fp8_e4m3fn_scaled.safetensors (4918 MB)
+[14:25:30] Descargando ae.safetensors (fuente 1/1) ...
+[14:25:36] Descarga verificada: ae.safetensors (320 MB)
+[14:25:36] Iniciando servidor ComfyUI (22.5 GB VRAM) ...
+[14:25:58] Servidor ComfyUI operativo y respondiendo en 127.0.0.1:8188.
+[14:25:58] --- Procesando Página 01/12 ---
+[14:25:58] Generando viñeta p01_v1 (refs: ['F1_boda.jpg']) ...
+[14:27:15] Página 01 compilada: pagina_01.png
+[14:27:15] --- Procesando Página 02/12 ---
+[14:27:15] Generando viñeta p02_v1 (refs: ['F1_boda.jpg']) ...
+[14:28:21] Generando viñeta p02_v2 (refs: ['F1_boda.jpg']) ...
+[14:29:30] Página 02 compilada: pagina_02.png
+[14:29:30] --- Procesando Página 03/12 ---
+[14:29:30] Generando viñeta p03_v1 (refs: ['F1_boda.jpg', 'F3_familia_cuatro.png']) ...
+[14:30:47] Generando viñeta p03_v2 (refs: ['F1_boda.jpg']) ...
+[14:31:55] Página 03 compilada: pagina_03.png
+[14:31:55] --- Procesando Página 04/12 ---
+[14:31:55] Generando viñeta p04_v1 (refs: ['F2_ninos_mesa.png']) ...
+[14:32:39] Generando viñeta p04_v2 (refs: ['F2_ninos_mesa.png']) ...
+[14:33:23] Página 04 compilada: pagina_04.png
+[14:33:23] --- Procesando Página 05/12 ---
+[14:33:23] Generando viñeta p05_v1 (refs: ['F3_familia_cuatro.png']) ...
+[14:34:06] Generando viñeta p05_v2 (refs: ['F3_familia_cuatro.png']) ...
+[14:34:49] Página 05 compilada: pagina_05.png
+[14:34:49] --- Procesando Página 06/12 ---
+[14:34:49] Generando viñeta p06_v1 (refs: ['F3_familia_cuatro.png']) ...
+[14:35:31] Generando viñeta p06_v2 (refs: ['F3_familia_cuatro.png']) ...
+[14:36:14] Página 06 compilada: pagina_06.png
+[14:36:14] --- Procesando Página 07/12 ---
+[14:36:14] Generando viñeta p07_v1 (refs: ['F1_boda.jpg', 'F4_escuela_servicio.png']) ...
+[14:37:33] Generando viñeta p07_v2 (refs: ['F4_escuela_servicio.png']) ...
+[14:38:18] Página 07 compilada: pagina_07.png
+[14:38:18] --- Procesando Página 08/12 ---
+[14:38:18] Generando viñeta p08_v1 (refs: ['F4_escuela_servicio.png']) ...
+[14:39:02] Generando viñeta p08_v2 (refs: ['F5_festejo_50.jpg']) ...
+[14:47:23] Página 08 compilada: pagina_08.png
+[14:47:23] --- Procesando Página 09/12 ---
+[14:47:23] Generando viñeta p09_v1 (refs: ['F4_escuela_servicio.png']) ...
+[14:48:06] Generando viñeta p09_v2 (refs: ['F4_escuela_servicio.png']) ...
+[14:48:51] Página 09 compilada: pagina_09.png
+[14:48:51] --- Procesando Página 10/12 ---
+[14:48:51] Generando viñeta p10_v1 (refs: ['F5_festejo_50.jpg']) ...
+[14:57:11] Generando viñeta p10_v2 (refs: ['F5_festejo_50.jpg']) ...
+[15:05:27] Página 10 compilada: pagina_10.png
+[15:05:27] --- Procesando Página 11/12 ---
+[15:05:27] Generando viñeta p11_v1 (refs: ['F5_festejo_50.jpg']) ...
+[15:13:58] Página 11 compilada: pagina_11.png
+[15:13:58] --- Procesando Página 12/12 ---
+[15:13:58] Generando viñeta p12_v1 (refs: ['F1_boda.jpg', 'F5_festejo_50.jpg']) ...
+[15:24:00] Página 12 compilada: pagina_12.png
+[15:24:00] === ÉXITO TOTAL: PDF generado en /content/out/manhwa_felix_sonia/02_paginas_finales/Felix_y_Sonia_50_Anios_Manhwa.pdf ===
 
 --- STDERR ---
 Cloning into '/content/ComfyUI'...
-Traceback (most recent call last):
-  File "/content/p30_manhwa_50anios.py", line 513, in <module>
-    main()
-    ~~~~^^
-  File "/content/p30_manhwa_50anios.py", line 468, in main
-    comfy_proc = iniciar_comfyui(vram_gb)
-  File "/content/p30_manhwa_50anios.py", line 236, in iniciar_comfyui
-    raise RuntimeError(f"ComfyUI se cerró inesperadamente (código {proc.returncode}):\n{detalle}")
-RuntimeError: ComfyUI se cerró inesperadamente (código 2):
-]
-               [--disable-triton-backend]
-               [--preview-method [none,auto,latent2rgb,taesd]]
-               [--preview-size PREVIEW_SIZE] [--cache-ram [GB ...] |
-               --cache-classic | --cache-lru CACHE_LRU | --cache-none |
-               --high-ram] [--force-output-rerun]
-               [--max-concurrent-workflows N] [--use-split-cross-attention |
-               --use-quad-cross-attention | --use-pytorch-cross-attention |
-               --use-sage-attention | --use-flash-attention |
-               --use-ck-attention] [--disable-xformers]
-               [--force-upcast-attention | --dont-upcast-attention]
-               [--enable-manager] [--enable-agent] [--disable-manager-ui |
-               --enable-manager-legacy-ui] [--gpu-only | --highvram |
-               --lowvram | --novram | --cpu] [--reserve-vram RESERVE_VRAM]
-               [--vram-headroom VRAM_HEADROOM] [--disable-nvml-pressure]
-               [--async-offload [NUM_STREAMS]] [--disable-async-offload]
-               [--disable-dynamic-vram] [--enable-dynamic-vram] [--fast-disk]
-               [--disable-fast-disk] [--disable-cuda-graphs]
-               [--disable-comfy-compiler] [--assert-graph-breaks]
-               [--force-non-blocking]
-               [--default-hashing-function {md5,sha1,sha256,sha512}]
-               [--disable-smart-memory] [--deterministic] [--fast [FAST ...]]
-               [--debug-hang] [--disable-pinned-memory] [--mmap-torch-files]
-               [--disable-mmap] [--dont-print-server] [--disable-product-tips]
-               [--quick-test-for-ci] [--windows-standalone-build]
-               [--disable-metadata] [--disable-all-custom-nodes]
-               [--whitelist-custom-nodes WHITELIST_CUSTOM_NODES [WHITELIST_CUSTOM_NODES ...]]
-               [--disabled-nodes-config PATH] [--disable-partner-nodes]
-               [--offline] [--disable-api-nodes] [--multi-user]
-               [--verbose [LEVEL FILE ...]] [--log-stdout]
-               [--front-end-version FRONT_END_VERSION]
-               [--front-end-root FRONT_END_ROOT]
-               [--user-directory USER_DIRECTORY]
-               [--models-directory MODELS_DIRECTORY]
-               [--enable-compress-response-body]
-               [--comfy-api-base COMFY_API_BASE] [--database-url DATABASE_URL]
-               [--enable-assets] [--disable-assets] [--enable-asset-hashing]
-               [--feature-flag KEY[=VALUE]] [--list-feature-flags]
-main.py: error: unrecognized arguments: --normalvram
-
