@@ -1,0 +1,295 @@
+{
+  "titulo": "50 Años, Un Mismo Paso — Félix & Sonia",
+  "estilo_base": "Korean manhwa webtoon full color, warm golden cinematic lighting, expressive eyes, clean crisp lineart, soft cel-shading, tactile fabric folds, no speech bubbles, no text, clean negative space at top for dialogue",
+  "personajes": {
+    "felix_joven": {
+      "ref": "F1_boda.jpg",
+      "desc": "young Argentine man in his late 20s, dark wavy hair, thick dark handlebar mustache, warm bright smile, dark navy suit with geometric tie"
+    },
+    "sonia_joven": {
+      "ref": "F1_boda.jpg",
+      "desc": "young Argentine woman in her mid 20s, long dark wavy hair, warm brown eyes, white lace wedding dress with floral headpiece and veil"
+    },
+    "felix_mayor": {
+      "ref": "F4_escuela_servicio.png",
+      "desc": "elderly Argentine man in his 70s, short silver-grey hair, thick grey mustache, kind weathered face, dark blazer over cream sweater vest or light short-sleeve button shirt"
+    },
+    "sonia_mayor": {
+      "ref": "F5_festejo_50.jpg",
+      "desc": "elderly Argentine woman in her 70s, dark reddish-brown hair with bangs, warm radiant smile, black patterned blouse"
+    },
+    "jessy_adulta": {
+      "ref": "F5_festejo_50.jpg",
+      "desc": "Argentine woman in her 40s named Jessy, brown hair tied back, rectangular glasses, affectionate smile, black sleeveless top"
+    }
+  },
+  "paginas": [
+    {
+      "pagina": 1,
+      "layout": "1_panel_splash",
+      "vinetas": [
+        {
+          "id": "p01_v1",
+          "aspect": "3:4",
+          "refs": ["F1_boda.jpg"],
+          "prompt": "Faithful Korean manhwa adaptation of wedding portrait in front of white sheer lace curtains and burgundy drapes, young man with thick dark mustache in navy suit and young bride in white lace dress and veil holding his arm, warm sepia-gold nostalgic glow, copy space at top and bottom",
+          "globos": [
+            {"tipo": "narracion", "texto": "Hace cincuenta años no teníamos mucho, pero teníamos la certeza de caminar juntos.", "pos": [0.06, 0.04]},
+            {"tipo": "dialogo", "hablante": "Sonia", "texto": "¿Listo para todo lo que venga, Félix?", "pos": [0.55, 0.76], "cola": [0.65, 0.62]},
+            {"tipo": "dialogo", "hablante": "Félix", "texto": "Mientras no me sueltes el brazo, Sonia, siempre.", "pos": [0.08, 0.85], "cola": [0.35, 0.60]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 2,
+      "layout": "2_panels_vertical",
+      "vinetas": [
+        {
+          "id": "p02_v1",
+          "aspect": "4:3",
+          "refs": ["F1_boda.jpg"],
+          "prompt": "1970s modest sunlit Argentine home interior, young couple in casual vintage clothes painting walls and setting up a simple wooden table together, joyful determined expressions, warm afternoon sunbeams",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Félix", "texto": "No va a ser fácil empezar de cero.", "pos": [0.08, 0.06], "cola": [0.32, 0.35]}
+          ]
+        },
+        {
+          "id": "p02_v2",
+          "aspect": "4:3",
+          "refs": ["F1_boda.jpg"],
+          "prompt": "Close-up emotional manhwa shot of young husband and wife clasping hands over a worn Bible and ministry leaflets on a wooden table before heading out, soft golden rim light",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Sonia", "texto": "De a dos pesa la mitad, mi amor.", "pos": [0.45, 0.74], "cola": [0.60, 0.55]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 3,
+      "layout": "2_panels_vertical",
+      "vinetas": [
+        {
+          "id": "p03_v1",
+          "aspect": "4:3",
+          "refs": ["F1_boda.jpg", "F3_familia_cuatro.png"],
+          "prompt": "Wide luminous manhwa scene of young husband with dark mustache in white button shirt carrying a ministry briefcase and wife in modest 1980s dress walking side by side down a tree-lined Argentine sidewalk in morning sunlight, talking warmly with a neighbor at a front gate",
+          "globos": [
+            {"tipo": "narracion", "texto": "La calle, el sol y la palabra compartida se volvieron el latido de cada semana.", "pos": [0.06, 0.04]}
+          ]
+        },
+        {
+          "id": "p03_v2",
+          "aspect": "4:3",
+          "refs": ["F1_boda.jpg"],
+          "prompt": "Medium shot from behind and side of young couple looking toward a golden sunrise horizon down a quiet neighborhood street, peaceful determined posture, gentle wind in hair",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Félix", "texto": "Pase lo que pase, este es nuestro rumbo.", "pos": [0.48, 0.12], "cola": [0.42, 0.42]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 4,
+      "layout": "2_panels_vertical",
+      "vinetas": [
+        {
+          "id": "p04_v1",
+          "aspect": "4:3",
+          "refs": ["F2_ninos_mesa.png"],
+          "prompt": "Cozy warm kitchen at night while gentle rain falls outside the window, warm amber lamp light illuminating a family dinner table",
+          "globos": [
+            {"tipo": "narracion", "texto": "Y entonces la casa se llenó de risas pequeñas.", "pos": [0.06, 0.06]}
+          ]
+        },
+        {
+          "id": "p04_v2",
+          "aspect": "4:3",
+          "refs": ["F2_ninos_mesa.png"],
+          "prompt": "Faithful warm manhwa recreation of vintage family photo: dark-haired mother in striped blouse leaning affectionately over her baby daughter Jessy eating an orange slice and her young son with bangs eating beside her at the table, golden nostalgic palette",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Sonia", "texto": "Mirá a Jessy con su naranja... por ellos vale cada desvelo.", "pos": [0.08, 0.06], "cola": [0.25, 0.35]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 5,
+      "layout": "2_panels_vertical",
+      "vinetas": [
+        {
+          "id": "p05_v1",
+          "aspect": "4:3",
+          "refs": ["F3_familia_cuatro.png"],
+          "prompt": "Young father with dark mustache returning home from work tired, doorway glowing with warm light as his two small children run to hug his legs happily",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Jessy niña", "texto": "¡Papá llegó!", "pos": [0.55, 0.15], "cola": [0.52, 0.55]}
+          ]
+        },
+        {
+          "id": "p05_v2",
+          "aspect": "4:3",
+          "refs": ["F3_familia_cuatro.png"],
+          "prompt": "Faithful manhwa recreation of outdoor family portrait of four: father in white short-sleeve shirt and dark trousers, mother in silver-grey dress, little girl Jessy in jumper dress with heart pocket, and young boy in white shirt and light pants standing together outdoors",
+          "globos": [
+            {"tipo": "narracion", "texto": "Fueron años de lucha, de estirar cada moneda y de crecer los cuatro bajo el mismo techo.", "pos": [0.06, 0.78]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 6,
+      "layout": "2_panels_vertical",
+      "vinetas": [
+        {
+          "id": "p06_v1",
+          "aspect": "4:3",
+          "refs": ["F3_familia_cuatro.png"],
+          "prompt": "Family of four dressed neatly walking together down a sunny neighborhood avenue on Sunday morning, father holding little daughter Jessy by the hand while mother walks beside the young boy carrying a small Bible",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Félix", "texto": "Lo más importante que les podemos dejar no se compra.", "pos": [0.08, 0.06], "cola": [0.35, 0.36]}
+          ]
+        },
+        {
+          "id": "p06_v2",
+          "aspect": "4:3",
+          "refs": ["F3_familia_cuatro.png"],
+          "prompt": "Close warm moment of mother crouching to straighten her children's collars with a gentle proud smile, golden bokeh background",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Sonia", "texto": "Siempre juntos, pase lo que pase.", "pos": [0.48, 0.12], "cola": [0.42, 0.45]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 7,
+      "layout": "2_panels_vertical",
+      "vinetas": [
+        {
+          "id": "p07_v1",
+          "aspect": "4:3",
+          "refs": ["F1_boda.jpg", "F4_escuela_servicio.png"],
+          "prompt": "Poetic split visual transition showing a couple's clasped hands aging gracefully over decades, from smooth youthful hands to weathered hands with silver wedding bands, warm autumn leaves drifting",
+          "globos": [
+            {"tipo": "narracion", "texto": "Los años corrieron sin pedir permiso, y los chicos dejaron de ser chicos.", "pos": [0.06, 0.06]}
+          ]
+        },
+        {
+          "id": "p07_v2",
+          "aspect": "4:3",
+          "refs": ["F4_escuela_servicio.png"],
+          "prompt": "Two grown young adults seen from behind walking out the front gate into the bright world as their middle-aged parents watch from the porch with bittersweet pride",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Sonia", "texto": "Cada uno empieza a escribir su propia historia...", "pos": [0.08, 0.76], "cola": [0.30, 0.55]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 8,
+      "layout": "2_panels_vertical",
+      "vinetas": [
+        {
+          "id": "p08_v1",
+          "aspect": "4:3",
+          "refs": ["F4_escuela_servicio.png"],
+          "prompt": "Quiet emotional scene at a warm wooden dining table with three occupied places and one empty chair in soft evening light, elderly husband and wife looking at each other with serene acceptance and quiet strength",
+          "globos": [
+            {"tipo": "narracion", "texto": "La vida llevó a cada uno por su rumbo. Algunos caminos se alejaron...", "pos": [0.06, 0.06]}
+          ]
+        },
+        {
+          "id": "p08_v2",
+          "aspect": "4:3",
+          "refs": ["F5_festejo_50.jpg"],
+          "prompt": "Adult daughter Jessy in her 40s with glasses and dark tied-back hair entering warmly with a mate gourd and thermos, resting a loving hand on her elderly parents' shoulders",
+          "globos": [
+            {"tipo": "narracion", "texto": "...pero el amor verdadero se mide por quienes eligen quedarse.", "pos": [0.06, 0.04]},
+            {"tipo": "dialogo", "hablante": "Jessy", "texto": "Yo estoy acá con ustedes, viejos. Siempre.", "pos": [0.42, 0.74], "cola": [0.55, 0.48]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 9,
+      "layout": "2_panels_vertical",
+      "vinetas": [
+        {
+          "id": "p09_v1",
+          "aspect": "4:3",
+          "refs": ["F4_escuela_servicio.png"],
+          "prompt": "Elderly man with grey mustache in dark blazer, cream sweater vest and ministry shoulder bag waiting by the front door with a gentle smile",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Félix", "texto": "¿Vamos, Sonia? No queremos llegar tarde.", "pos": [0.08, 0.08], "cola": [0.35, 0.38]}
+          ]
+        },
+        {
+          "id": "p09_v2",
+          "aspect": "4:3",
+          "refs": ["F4_escuela_servicio.png"],
+          "prompt": "Faithful manhwa recreation of elderly couple embracing proudly in front of a vertical banner reading 'BIENVENIDOS Escuela del Servicio de Precursores' beside a wooden bookcase, man in dark jacket and beige sweater with grey mustache, woman in black coat with dark bangs smiling warmly",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Sonia", "texto": "Cincuenta años después y seguimos aprendiendo juntos.", "pos": [0.08, 0.76], "cola": [0.65, 0.52]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 10,
+      "layout": "2_panels_vertical",
+      "vinetas": [
+        {
+          "id": "p10_v1",
+          "aspect": "4:3",
+          "refs": ["F5_festejo_50.jpg"],
+          "prompt": "Morning of the 50th anniversary: adult daughter Jessy with glasses smiling brightly as she helps her mother adjust her earrings in front of a warm bedroom mirror while elderly father adjusts his shirt collar in the background",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Jessy", "texto": "Hoy no se preocupan por nada, hoy los celebramos a ustedes.", "pos": [0.08, 0.06], "cola": [0.35, 0.38]}
+          ]
+        },
+        {
+          "id": "p10_v2",
+          "aspect": "4:3",
+          "refs": ["F5_festejo_50.jpg"],
+          "prompt": "Trio of elderly father in light short-sleeve shirt, elderly mother in black patterned blouse, and adult daughter Jessy in black top walking arm-in-arm toward a decorated celebration hall with joyful anticipation",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Sonia", "texto": "Qué bendición tenerte a nuestro lado, Jessy.", "pos": [0.45, 0.10], "cola": [0.55, 0.42]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 11,
+      "layout": "1_panel_splash",
+      "vinetas": [
+        {
+          "id": "p11_v1",
+          "aspect": "3:4",
+          "refs": ["F5_festejo_50.jpg"],
+          "prompt": "Faithful celebratory manhwa recreation of 50th anniversary photo: white sheer curtain backdrop with warm fairy lights, blue, white and gold balloon arch, cursive banner reading 'Félix & Sonia 50', elderly father and mother seated holding giant shiny gold foil '5' and '0' balloons while adult daughter Jessy with glasses stands behind embracing both their shoulders with radiant joy",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Jessy", "texto": "¡Feliz aniversario de oro, papá y mamá!", "pos": [0.10, 0.04], "cola": [0.28, 0.36]},
+            {"tipo": "narracion", "texto": "Cincuenta años de lealtad, fe y familia.", "pos": [0.15, 0.88]}
+          ]
+        }
+      ]
+    },
+    {
+      "pagina": 12,
+      "layout": "1_panel_splash",
+      "vinetas": [
+        {
+          "id": "p12_v1",
+          "aspect": "3:4",
+          "refs": ["F1_boda.jpg", "F5_festejo_50.jpg"],
+          "prompt": "Emotional close-up manhwa portrait mirroring their original wedding pose 50 years later: elderly Félix and Sonia gazing into each other's eyes with glistening tears of happiness, warm golden light particles and soft wedding memory silhouette subtly glowing behind them",
+          "globos": [
+            {"tipo": "dialogo", "hablante": "Félix", "texto": "¿Viste, Sonia? Te dije que no te iba a soltar.", "pos": [0.08, 0.06], "cola": [0.35, 0.38]},
+            {"tipo": "dialogo", "hablante": "Sonia", "texto": "Y volvería a elegirte cincuenta años más.", "pos": [0.45, 0.76], "cola": [0.65, 0.55]},
+            {"tipo": "narracion", "texto": "Félix & Sonia — Bodas de Oro (1976 – 2026).", "pos": [0.12, 0.90]}
+          ]
+        }
+      ]
+    }
+  ]
+}
