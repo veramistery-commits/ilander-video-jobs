@@ -1,96 +1,95 @@
-{
-  "titulo": "Aniversario de Oro — Félix & Sonia",
-  "estilo_positivo": "high quality modern Korean manhwa webtoon illustration, consistent semi-realistic 2D hand-drawn artwork, clean confident dark ink lineart, soft controlled cel shading, warm luminous natural palette, expressive but adult faces, realistic adult proportions, coherent facial anatomy, subtle painterly finish, cinematic storytelling composition, consistent character model design",
-  "estilo_negativo": "photorealistic, photograph, photo filter, 3d render, CGI, plastic skin, Japanese anime style, Japanese manga style, chibi, childlike adult face, horror, glowing eyes, harsh dark shadows, multiple heads, extra fingers, deformed hands, deformed face, inconsistent facial features, full beard, goatee, chin beard, cheek beard, beard shadow, stubble, watermark, signature, speech bubble, text, letters, Hangul, Japanese text, kanji",
-  "personajes": {
-    "felix_joven": {
-      "foto": "F1_boda.jpg",
-      "lado": "izq",
-      "desc": "Hispanic man, same recognizable facial identity throughout all life stages, thick neat dark hair, thick dark mustache only, clean-shaven cheeks and chin, no beard, no goatee, warm brown eyes",
-      "identidad_base": "felix",
-      "rasgos_fijos": "mustache_only; no_beard; no_goatee; clean_shaven_chin"
+          "zonas": {
+            "felix_mayor": [
+              0.0,
+              0.0,
+              0.38,
+              1.0
+            ],
+            "jessy": [
+              0.28,
+              0.0,
+              0.72,
+              1.0
+            ],
+            "sonia_mayor": [
+              0.62,
+              0.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
     },
-    "sonia_joven": {
-      "foto": "F1_boda.jpg",
-      "lado": "der",
-      "desc": "Hispanic woman, same recognizable facial identity throughout all life stages, long wavy dark brown hair, warm dark eyes, gentle radiant smile",
-      "identidad_base": "sonia",
-      "rasgos_fijos": "same_facial_identity; no_facial_hair"
-    },
-    "nino_mayor": {
-      "foto": "F2_ninos_mesa.png",
-      "lado": "izq",
-      "desc": "Hispanic boy, older of the two brothers, short dark brown hair, bright dark eyes",
-      "identidad_base": "hijo_mayor"
-    },
-    "nino_menor": {
-      "foto": "F2_ninos_mesa.png",
-      "lado": "der",
-      "desc": "Hispanic boy, younger of the two brothers, short brown hair, cheerful smile",
-      "identidad_base": "hijo_menor"
-    },
-    "felix_40": {
-      "foto": "F4_escuela_servicio.png",
-      "lado": "izq",
-      "desc": "Same man as felix_joven, recognizable facial structure and warm brown eyes, dark hair with slight silver at the temples, neat dark mustache only, clean-shaven cheeks and chin, no beard, no goatee",
-      "identidad_base": "felix",
-      "rasgos_fijos": "mustache_only; no_beard; no_goatee; clean_shaven_chin"
-    },
-    "sonia_40": {
-      "foto": "F4_escuela_servicio.png",
-      "lado": "der",
-      "desc": "Same woman as sonia_joven, recognizable facial structure and warm dark eyes, shoulder-length dark brown hair, warm maternal smile",
-      "identidad_base": "sonia",
-      "rasgos_fijos": "same_facial_identity; no_facial_hair"
-    },
-    "jessy": {
-      "foto": "F5_festejo_50.jpg",
-      "lado": "izq",
-      "desc": "Hispanic adult woman, dark hair tied back, stylish black-rimmed glasses, warm affectionate smile",
-      "identidad_base": "jessy"
-    },
-    "felix_mayor": {
-      "foto": "F5_festejo_50.jpg",
-      "lado": "centro",
-      "desc": "Same man as felix_joven and felix_40, recognizable facial structure and warm brown eyes, neatly combed silver-white hair, full white mustache only, clean-shaven cheeks and chin, no beard, no goatee, kind wrinkled eyes",
-      "identidad_base": "felix",
-      "rasgos_fijos": "mustache_only; no_beard; no_goatee; clean_shaven_chin"
-    },
-    "sonia_mayor": {
-      "foto": "F5_festejo_50.jpg",
-      "lado": "der",
-      "desc": "Same woman as sonia_joven and sonia_40, recognizable facial structure and warm dark eyes, short wavy silver-grey hair, thin-rimmed glasses, mature graceful features, warm smile",
-      "identidad_base": "sonia",
-      "rasgos_fijos": "same_facial_identity; no_facial_hair"
-    }
-  },
-  "paginas": [
     {
-      "pagina": 1,
+      "pagina": 12,
       "vinetas": [
         {
-          "id": "p01_v1",
+          "id": "p12_v1",
           "aspect": "3:4",
           "actores": [
-            "felix_joven",
-            "sonia_joven"
+            "felix_mayor",
+            "sonia_mayor"
           ],
-          "prompt": "romantic Korean webtoon cover illustration, sunny 1976 morning outside a classic stone church, groom Felix in tailored navy suit and tie holding hands with bride Sonia in vintage white lace wedding dress and sheer tulle veil, floating white flower petals, bright golden sunlight, blue sky at top",
+          "prompt": "full-page emotional closing Korean webtoon illustration: 76-year-old elderly silver-haired man Felix with white mustache in smart navy blazer and 73-year-old elderly silver-haired woman Sonia with short grey wavy hair in an elegant cream lace dress standing hand-in-hand in warm golden daylight, looking at each other with deep love, open space at top and bottom",
           "globos": [
             {
-              "tipo": "narracion",
-              "texto": "Hace cincuenta años no teníamos mucho, pero teníamos la certeza de caminar juntos.",
+              "tipo": "dialogo",
+              "texto": "¿Viste, Sonia? Te dije que no te iba a soltar.",
               "pos": [
                 0.06,
-                0.03
+                0.04
+              ],
+              "cola": [
+                0.28,
+                0.22
               ]
             },
             {
               "tipo": "dialogo",
-              "texto": "¿Listo para todo lo que venga, Félix?",
+              "texto": "Y volvería a elegirte cincuenta años más.",
               "pos": [
-                0.52,
-                0.14
+                0.46,
+                0.8
               ],
               "cola": [
                 0.64,
+                0.65
+              ]
+            },
+            {
+              "tipo": "narracion",
+              "texto": "Félix & Sonia — Bodas de Oro (1976 – 2026).",
+              "pos": [
+                0.14,
+                0.91
+              ]
+            }
+          ],
+          "zonas": {
+            "felix_mayor": [
+              0.0,
+              0.0,
+              0.55,
+              1.0
+            ],
+            "sonia_mayor": [
+              0.45,
+              0.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "config_generacion": {
+    "estilo_objetivo": "manhwa_coreano_semi_realista_2d",
+    "idioma_globos": "es-AR",
+    "aniversario": "1976-2026",
+    "nota": "Las edades son aproximadas por escena; las identidades base no cambian entre etapas.",
+    "regla_felix": "bigote solamente; nunca barba ni perilla; menton y mejillas afeitados.",
+    "regla_estilo": "Una sola estética ilustrada 2D para todas las viñetas; no fotorealismo, no 3D, no anime japones."
+  }
+}
